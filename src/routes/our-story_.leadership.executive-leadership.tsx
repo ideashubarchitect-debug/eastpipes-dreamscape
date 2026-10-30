@@ -4,12 +4,17 @@ import { InfoPage, Section } from "@/components/site/InfoPage";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Parallax } from "@/components/site/Parallax";
 import { Reveal } from "@/components/site/Reveal";
-import { EP_MEDIA } from "@/lib/media";
+import { CEO, EP_MEDIA } from "@/lib/media";
 
 const CDN = "https://www.eastpipes.com/wp-content/uploads";
 
-const team = [
-  { name: "Mr. Mohammed Saleh Darweesh", role: "CEO Interim & CFO", img: `${CDN}/2025/11/Darweesh-1.webp` },
+const team: {
+  name: string;
+  role: string;
+  img: string;
+  note?: typeof CEO;
+}[] = [
+  { name: CEO.name, role: CEO.role, img: `${CDN}/2025/11/Darweesh-1.webp`, note: CEO },
   { name: "Mr. Sanjay K Shrivastava", role: "VP Operation", img: `${CDN}/2021/12/01-2Sanjay-Shrivastava-VP-Operations-1024x1024.jpg` },
   { name: "Mr. Khalid Babakri", role: "VP QHSE", img: `${CDN}/2021/12/01-2Khalid-Babakri-VP-QHSE-400x400.jpg` },
   { name: "Mr. Yashwant Kr. Gautam", role: "GM Coating", img: `${CDN}/2021/12/01-2-Yashwant-Gautam-Coating-Plant-GM-400x400.jpg` },
@@ -87,6 +92,16 @@ function Exec() {
                 <div className="p-6">
                   <h3 className="text-lg font-semibold leading-snug text-foreground">{m.name}</h3>
                   <p className="mt-1 text-sm text-brand">{m.role}</p>
+                  {m.note && (
+                    <a
+                      href={m.note.recognitionUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 block text-xs leading-relaxed text-muted-foreground hover:text-brand"
+                    >
+                      {m.note.recognition} ↗
+                    </a>
+                  )}
                 </div>
               </div>
             </Reveal>

@@ -4,7 +4,7 @@ import { InfoPage, Section } from "@/components/site/InfoPage";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Reveal } from "@/components/site/Reveal";
 import { Counter } from "@/components/site/Counter";
-import { EP_MEDIA } from "@/lib/media";
+import { CEO, EP_MEDIA } from "@/lib/media";
 
 export const Route = createFileRoute("/our-story_/ceo-message")({
   head: () => ({
@@ -13,7 +13,7 @@ export const Route = createFileRoute("/our-story_/ceo-message")({
       {
         name: "description",
         content:
-          "A message from Mr. Mohammed Saleh Darweesh, CEO Interim & CFO of East Pipes Integrated Company for Industry.",
+          "A message from Dr. Mohammed Saleh Ali Darweesh, CEO Interim & CFO of East Pipes Integrated Company for Industry.",
       },
     ],
   }),
@@ -42,13 +42,13 @@ function CeoMessage() {
               <div className="aspect-[4/5]">
                 <img
                   src={EP_MEDIA.ceo}
-                  alt="Mr. Mohammed Saleh Darweesh"
+                  alt={CEO.name}
                   className="absolute inset-0 h-full w-full object-cover object-top"
                 />
               </div>
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/70 to-transparent p-7 pt-20">
-                <div className="text-xl font-semibold text-white">Mr. Mohammed Saleh Darweesh</div>
-                <div className="text-sm text-brand">CEO Interim & CFO</div>
+                <div className="text-xl font-semibold text-white">{CEO.name}</div>
+                <div className="text-sm text-brand">{CEO.role}</div>
               </div>
             </div>
           </Reveal>
@@ -86,8 +86,18 @@ function CeoMessage() {
               </p>
             </div>
             <div className="mt-8 border-t border-border pt-6">
-              <div className="text-lg font-semibold text-foreground">Mr. Mohammed Saleh Darweesh</div>
-              <div className="text-sm text-muted-foreground">CEO Interim & CFO, East Pipes Integrated Company</div>
+              <div className="text-lg font-semibold text-foreground">{CEO.name}</div>
+              <div className="text-sm text-muted-foreground">
+                {CEO.role}, East Pipes Integrated Company
+              </div>
+              <a
+                href={CEO.recognitionUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-brand"
+              >
+                {CEO.recognition} ↗
+              </a>
             </div>
           </div>
         </div>

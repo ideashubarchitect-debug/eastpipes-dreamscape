@@ -38,3 +38,11 @@ export const EP_MEDIA = {
   // Investors
   ipo: `${CDN}/2021/10/2.jpg`,
 } as const;
+
+/** Current CEO (EPIC feedback V2, item 3 — final biography to be confirmed by East Pipes). */
+export const CEO = {
+  name: "Dr. Mohammed Saleh Ali Darweesh",
+  role: "CEO Interim & CFO",
+  recognition: "Named among CNBC Arabia's Top 100 Business Leaders",
+  recognitionUrl: "https://www.cnbcarabia.com/top100",
+} as const;
