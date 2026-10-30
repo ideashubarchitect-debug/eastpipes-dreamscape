@@ -1,12 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import type { LinkProps } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Menu, X, Globe, Search, ArrowUpRight, ChevronDown, Plus, Minus } from "lucide-react";
+import { Menu, X, Globe, ArrowUpRight, ChevronDown, Plus, Minus } from "lucide-react";
 import logo from "@/assets/east-pipes-logo.png";
 import { StockTicker } from "./StockTicker";
 import { TickerTape } from "./TickerTape";
 import { MEGA_MENU, SIMPLE_NAV, UTILITY_NAV, exploreSlug } from "@/lib/nav";
 import { useLanguage } from "@/hooks/use-language";
+import { SearchDialog } from "./SearchDialog";
 
 type To = LinkProps["to"];
 const to = (p: string) => p as To;
@@ -56,12 +57,9 @@ export function Header({ overlay = true }: { overlay?: boolean }) {
                 {u.label}
               </Link>
             ))}
-            <button
-              aria-label="Search"
-              className={`transition ${solid ? "text-foreground/60 hover:text-brand" : "text-white/60 hover:text-white"}`}
-            >
-              <Search className="h-3.5 w-3.5" />
-            </button>
+            <SearchDialog
+              triggerClassName={`transition ${solid ? "text-foreground/60 hover:text-brand" : "text-white/60 hover:text-white"}`}
+            />
             <button
               onClick={toggleLang}
               aria-label="Switch language"
@@ -132,6 +130,10 @@ export function Header({ overlay = true }: { overlay?: boolean }) {
           </Link>
         </div>
 
+        <SearchDialog
+          iconClassName="h-5 w-5"
+          triggerClassName={`md:hidden ms-auto p-2 ${solid ? "text-foreground" : "text-white"}`}
+        />
         <button
           aria-label="Menu"
           onClick={() => setOpen((o) => !o)}
