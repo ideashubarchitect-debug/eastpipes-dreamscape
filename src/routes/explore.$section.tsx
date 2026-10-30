@@ -30,7 +30,7 @@ const HERO: Record<string, { image: string; sub: string }> = {
   },
   "investor-relations": {
     image: EP_MEDIA.ipo,
-    sub: "The full investor picture — share information, analyst coverage, resources and more.",
+    sub: "The full investor picture — share information, disclosures, resources and more.",
   },
 };
 

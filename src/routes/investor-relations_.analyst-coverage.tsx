@@ -1,13 +1,17 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { ArrowUpRight, TrendingUp, Target, BadgeCheck } from "lucide-react";
 import { InfoPage, Section } from "@/components/site/InfoPage";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Parallax } from "@/components/site/Parallax";
 import { Reveal } from "@/components/site/Reveal";
-import { ANALYST } from "@/lib/market";
+import { ANALYST, SHOW_ANALYST_RATING } from "@/lib/market";
 import { EP_MEDIA } from "@/lib/media";
 
 export const Route = createFileRoute("/investor-relations_/analyst-coverage")({
+  // Hidden until East Pipes IR/Legal approve publishing the rating.
+  beforeLoad: () => {
+    if (!SHOW_ANALYST_RATING) throw redirect({ to: "/investor-relations" });
+  },
   head: () => ({
     meta: [
       { title: "Analyst Coverage — East Pipes" },

@@ -1,3 +1,4 @@
+import { SHOW_ANALYST_RATING } from "@/lib/market";
 /**
  * Site navigation model — mirrors the eastpipes.com information architecture.
  * Shared by the header mega menu and the footer.
@@ -205,11 +206,15 @@ export const MEGA_MENU: MegaSection[] = [
             to: "/investor-relations/stock-information",
             blurb: "Live share price, performance and listing details for Tadawul: 1321.",
           },
-          {
-            label: "Analyst Coverage",
-            to: "/investor-relations/analyst-coverage",
-            blurb: "Third-party analyst ratings and price targets covering East Pipes.",
-          },
+          ...(SHOW_ANALYST_RATING
+            ? [
+                {
+                  label: "Analyst Coverage",
+                  to: "/investor-relations/analyst-coverage",
+                  blurb: "Third-party analyst ratings and price targets covering East Pipes.",
+                },
+              ]
+            : []),
           {
             label: "IR Resources",
             to: "/investor-relations/ir-resources",

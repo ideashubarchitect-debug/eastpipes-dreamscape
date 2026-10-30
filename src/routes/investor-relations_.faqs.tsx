@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { InfoPage, Section } from "@/components/site/InfoPage";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Parallax } from "@/components/site/Parallax";
-import { IR_EMAIL } from "@/lib/market";
+import { IR_EMAIL, ANALYST, SHOW_ANALYST_RATING } from "@/lib/market";
 import { EP_MEDIA } from "@/lib/media";
 
 export const Route = createFileRoute("/investor-relations_/faqs")({
@@ -51,7 +51,9 @@ function Faqs() {
         { value: "Tadawul 1321", label: "Listing" },
         { value: "500K MT", label: "Capacity" },
         { value: "50%+", label: "Market share" },
-        { value: "EFG Hermes", label: "Coverage" },
+        SHOW_ANALYST_RATING
+          ? { value: ANALYST.firm, label: "Coverage" }
+          : { value: "50+", label: "Countries" },
       ]}
     >
       <Section>

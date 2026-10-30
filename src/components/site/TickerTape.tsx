@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { TrendingDown, TrendingUp } from "lucide-react";
-import { LISTING, formatNumber } from "@/lib/market";
+import { LISTING, formatNumber, ANALYST, SHOW_ANALYST_RATING } from "@/lib/market";
 import { useStockQuote } from "@/hooks/use-stock-quote";
 
 /**
@@ -22,7 +22,9 @@ export function TickerTape() {
     { label: "Annual capacity 500,000 MT" },
     { label: ">50% Saudi market share" },
     { label: "API 5L · ISO 9001 · ISO 45001 · ISO 14001" },
-    { label: "EFG Hermes: BUY · Target SAR 185" },
+    ...(SHOW_ANALYST_RATING
+      ? [{ label: `${ANALYST.firm}: ${ANALYST.rating} · Target ${ANALYST.target}` }]
+      : []),
     { label: "Supplying Saudi Aramco & SWCC" },
   ];
 

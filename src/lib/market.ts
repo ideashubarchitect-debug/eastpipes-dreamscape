@@ -73,6 +73,13 @@ export const COMPANY_HIGHLIGHTS = [
   { value: 16, suffix: "M+ m²", prefix: "", decimals: 0, label: "Coating supplied" },
 ] as const;
 
+/**
+ * Third-party analyst rating. Hidden until East Pipes IR/Legal approve it
+ * (EPIC feedback V2, item 11). To show it again, set
+ * VITE_SHOW_ANALYST_RATING=true at build time — no code change needed.
+ */
+export const SHOW_ANALYST_RATING = import.meta.env.VITE_SHOW_ANALYST_RATING === "true";
+
 /** Real analyst coverage (per corporate profile). */
 export const ANALYST = {
   firm: "EFG Hermes",

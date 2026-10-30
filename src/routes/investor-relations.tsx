@@ -17,7 +17,7 @@ import { StorySection } from "@/components/site/StorySection";
 import { Reveal } from "@/components/site/Reveal";
 import { Counter } from "@/components/site/Counter";
 import { StockChart } from "@/components/site/StockChart";
-import { LISTING, IR_EMAIL, ANALYST, formatNumber } from "@/lib/market";
+import { LISTING, IR_EMAIL, ANALYST, SHOW_ANALYST_RATING, formatNumber } from "@/lib/market";
 import { useStockQuote } from "@/hooks/use-stock-quote";
 import { EP_MEDIA } from "@/lib/media";
 import story from "@/assets/spiral-mill.jpg";
@@ -40,7 +40,16 @@ export const Route = createFileRoute("/investor-relations")({
   component: Investors,
 });
 
-const investmentCase = [
+type CaseItem = {
+  to: number;
+  prefix?: string;
+  suffix: string;
+  decimals?: number;
+  headline: string;
+  label: string;
+};
+
+const investmentCase: CaseItem[] = [
   {
     to: 50,
     prefix: "",
@@ -60,13 +69,20 @@ const investmentCase = [
     headline: "Proven delivery",
     label: "HSAW pipe supplied to date across 75+ projects",
   },
-  {
-    to: 30,
-    suffix: "%",
-    prefix: "~",
-    headline: "Analyst upside",
-    label: "EFG Hermes BUY, target price SAR 185",
-  },
+  SHOW_ANALYST_RATING
+    ? {
+        to: 30,
+        suffix: "%",
+        prefix: "~",
+        headline: "Analyst upside",
+        label: `${ANALYST.firm} ${ANALYST.rating}, target price ${ANALYST.target}`,
+      }
+    : {
+        to: 50,
+        suffix: "+",
+        headline: "Global reach",
+        label: "Countries supplied with East Pipes products",
+      },
 ];
 
 const reasons = [
@@ -282,50 +298,52 @@ function Investors() {
           </div>
         </section>
 
-        {/* Analyst coverage */}
-        <section className="bg-secondary py-24 md:py-32">
-          <div className="container-wide">
-            <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-              <SectionHeading
-                eyebrow="Analyst Coverage"
-                title="The street is positive."
-                intro="East Pipes has received initiating analyst coverage reflecting confidence in the company's market position and growth."
-              />
-              <Reveal delay={1}>
-                <div className="rounded-2xl border border-border bg-card p-8">
-                  <div className="flex items-center justify-between">
-                    <span className="text-lg font-semibold text-foreground">{ANALYST.firm}</span>
-                    <span className="rounded-full bg-emerald-500/10 px-3 py-1 text-sm font-semibold text-emerald-700">
-                      {ANALYST.rating}
-                    </span>
-                  </div>
-                  <div className="mt-6 grid grid-cols-2 gap-6">
-                    <div>
-                      <div className="text-xs uppercase tracking-widest text-muted-foreground">
-                        Target price
+        {/* Analyst coverage (hidden until IR/Legal approval — see SHOW_ANALYST_RATING) */}
+        {SHOW_ANALYST_RATING && (
+          <section className="bg-secondary py-24 md:py-32">
+            <div className="container-wide">
+              <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+                <SectionHeading
+                  eyebrow="Analyst Coverage"
+                  title="The street is positive."
+                  intro="East Pipes has received initiating analyst coverage reflecting confidence in the company's market position and growth."
+                />
+                <Reveal delay={1}>
+                  <div className="rounded-2xl border border-border bg-card p-8">
+                    <div className="flex items-center justify-between">
+                      <span className="text-lg font-semibold text-foreground">{ANALYST.firm}</span>
+                      <span className="rounded-full bg-emerald-500/10 px-3 py-1 text-sm font-semibold text-emerald-700">
+                        {ANALYST.rating}
+                      </span>
+                    </div>
+                    <div className="mt-6 grid grid-cols-2 gap-6">
+                      <div>
+                        <div className="text-xs uppercase tracking-widest text-muted-foreground">
+                          Target price
+                        </div>
+                        <div className="mt-1 text-2xl font-semibold tabular-nums text-foreground">
+                          {ANALYST.target}
+                        </div>
                       </div>
-                      <div className="mt-1 text-2xl font-semibold tabular-nums text-foreground">
-                        {ANALYST.target}
+                      <div>
+                        <div className="text-xs uppercase tracking-widest text-muted-foreground">
+                          Implied upside
+                        </div>
+                        <div className="mt-1 text-2xl font-semibold tabular-nums text-brand">
+                          {ANALYST.upside}
+                        </div>
                       </div>
                     </div>
-                    <div>
-                      <div className="text-xs uppercase tracking-widest text-muted-foreground">
-                        Implied upside
-                      </div>
-                      <div className="mt-1 text-2xl font-semibold tabular-nums text-brand">
-                        {ANALYST.upside}
-                      </div>
-                    </div>
+                    <p className="mt-6 border-t border-border pt-4 text-xs leading-relaxed text-muted-foreground">
+                      {ANALYST.note}. Source: {ANALYST.source}. Analyst views are third-party
+                      opinions and do not constitute investment advice.
+                    </p>
                   </div>
-                  <p className="mt-6 border-t border-border pt-4 text-xs leading-relaxed text-muted-foreground">
-                    {ANALYST.note}. Source: {ANALYST.source}. Analyst views are third-party opinions
-                    and do not constitute investment advice.
-                  </p>
-                </div>
-              </Reveal>
+                </Reveal>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
 
         {/* Editorial growth story */}
         <StorySection

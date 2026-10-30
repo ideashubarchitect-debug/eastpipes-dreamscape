@@ -5,7 +5,7 @@ import { SectionHeading } from "@/components/site/SectionHeading";
 import { Parallax } from "@/components/site/Parallax";
 import { Reveal } from "@/components/site/Reveal";
 import { StockChart } from "@/components/site/StockChart";
-import { LISTING, ANALYST, formatNumber } from "@/lib/market";
+import { LISTING, ANALYST, SHOW_ANALYST_RATING, formatNumber } from "@/lib/market";
 import { useStockQuote } from "@/hooks/use-stock-quote";
 import { EP_MEDIA } from "@/lib/media";
 
@@ -99,13 +99,23 @@ function StockBody() {
         </div>
       </Section>
 
-      <Parallax
-        image={EP_MEDIA.ipo}
-        eyebrow="Analyst View"
-        title={`${ANALYST.firm}: ${ANALYST.rating}, target ${ANALYST.target}.`}
-        body={`${ANALYST.upside} — see the full analyst coverage and the East Pipes investment case.`}
-        cta={{ label: "Analyst coverage", to: "/investor-relations/analyst-coverage" }}
-      />
+      {SHOW_ANALYST_RATING ? (
+        <Parallax
+          image={EP_MEDIA.ipo}
+          eyebrow="Analyst View"
+          title={`${ANALYST.firm}: ${ANALYST.rating}, target ${ANALYST.target}.`}
+          body={`${ANALYST.upside} — see the full analyst coverage and the East Pipes investment case.`}
+          cta={{ label: "Analyst coverage", to: "/investor-relations/analyst-coverage" }}
+        />
+      ) : (
+        <Parallax
+          image={EP_MEDIA.ipo}
+          eyebrow="Official Disclosures"
+          title="Every announcement, as filed on Tadawul."
+          body="Results, dividends, contracts and general assembly announcements from East Pipes."
+          cta={{ label: "Latest disclosures", to: "/news" }}
+        />
+      )}
 
       <Section>
         <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-secondary p-10 md:flex-row md:items-center md:p-14">

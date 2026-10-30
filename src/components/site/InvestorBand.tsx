@@ -4,7 +4,7 @@ import { SectionHeading } from "./SectionHeading";
 import { Reveal } from "./Reveal";
 import { Counter } from "./Counter";
 import { StockChart } from "./StockChart";
-import { COMPANY_HIGHLIGHTS, LISTING } from "@/lib/market";
+import { COMPANY_HIGHLIGHTS, LISTING, ANALYST, SHOW_ANALYST_RATING } from "@/lib/market";
 
 /**
  * Homepage investor moment — frames East Pipes as a compelling, publicly
@@ -20,7 +20,11 @@ export function InvestorBand() {
             tone="dark"
             eyebrow={`Invest · ${LISTING.exchangeShort} ${LISTING.ticker}`}
             title="A listed leader, built for the long term."
-            intro="More than 50% Saudi market share, 500,000 MT annual capacity and a BUY rating from EFG Hermes — discover the East Pipes investment story."
+            intro={
+              SHOW_ANALYST_RATING
+                ? `More than 50% Saudi market share, 500,000 MT annual capacity and a ${ANALYST.rating} rating from ${ANALYST.firm} — discover the East Pipes investment story.`
+                : "More than 50% Saudi market share and 500,000 MT annual capacity — discover the East Pipes investment story."
+            }
           />
           <Reveal delay={1} className="flex flex-wrap gap-3">
             <Link
