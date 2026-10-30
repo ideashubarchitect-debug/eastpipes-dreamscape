@@ -5,7 +5,6 @@ import { Footer } from "@/components/site/Footer";
 import { PageHero } from "@/components/site/PageHero";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Reveal } from "@/components/site/Reveal";
-import { Counter } from "@/components/site/Counter";
 import { EP_MEDIA } from "@/lib/media";
 
 export const Route = createFileRoute("/sustainability")({
@@ -22,13 +21,6 @@ export const Route = createFileRoute("/sustainability")({
   component: Sustainability,
 });
 
-const targets = [
-  { to: 30, suffix: "%", label: "Carbon intensity reduction target by 2030" },
-  { to: 85, suffix: "%", label: "Process water recycled" },
-  { to: 95, suffix: "%", label: "Steel scrap recovered & reused" },
-  { to: 0, suffix: "", prefix: "Net ", label: "Zero ambition aligned to 2060" },
-];
-
 const pillars = [
   {
     icon: Leaf,
@@ -38,7 +30,7 @@ const pillars = [
   {
     icon: Droplets,
     title: "Water stewardship",
-    desc: "Closed-loop water systems that recycle the vast majority of process water in a water-scarce region.",
+    desc: "Responsible use and reuse of process water in a water-scarce region.",
   },
   {
     icon: Recycle,
@@ -63,20 +55,6 @@ function Sustainability() {
           title="Building the future without compromising it."
           sub="Sustainability is engineered into our operations — from the energy we use to the water we recycle and the steel we recover."
         />
-
-        {/* Targets */}
-        <section className="bg-ink py-16 text-white">
-          <div className="container-wide grid grid-cols-2 gap-8 lg:grid-cols-4">
-            {targets.map((t, i) => (
-              <Reveal key={t.label} delay={((i % 4) + 1) as 1 | 2 | 3 | 4}>
-                <div className="text-4xl font-semibold tabular-nums text-white md:text-5xl">
-                  {t.to === 0 ? <span>Net 0</span> : <Counter to={t.to} suffix={t.suffix} />}
-                </div>
-                <div className="mt-3 text-sm text-white/60">{t.label}</div>
-              </Reveal>
-            ))}
-          </div>
-        </section>
 
         {/* Pillars */}
         <section className="py-24 md:py-32">
@@ -113,17 +91,17 @@ function Sustainability() {
             <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-secondary p-10 md:flex-row md:items-center md:p-14">
               <div>
                 <h2 className="text-2xl font-semibold text-foreground md:text-3xl">
-                  Read our ESG disclosures
+                  Our approach in detail
                 </h2>
                 <p className="mt-2 text-muted-foreground">
-                  Detailed metrics and governance are published in our annual ESG report.
+                  How sustainability, quality and HSE are managed across our operations.
                 </p>
               </div>
               <Link
-                to="/investors"
+                to="/sustainability/our-approach"
                 className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium text-white transition hover:bg-brand"
               >
-                Go to Investor Relations <ArrowUpRight className="h-4 w-4" />
+                Explore our approach <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
           </div>
