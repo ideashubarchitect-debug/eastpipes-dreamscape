@@ -34,7 +34,7 @@ const groups = [
   {
     heading: "Investor Contact",
     items: [
-      { q: "How can I contact Investor Relations?", a: `You can reach our Board Nominations & Investor Relations team at ${IR_EMAIL}.` },
+      { q: "How can I contact Investor Relations?", a: `You can reach our Investor Relations team at ${IR_EMAIL}.` },
       { q: "Where can I find financial reports?", a: "Reports, presentations and results are available in the IR Resources section." },
     ],
   },

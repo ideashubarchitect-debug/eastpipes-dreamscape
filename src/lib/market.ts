@@ -13,7 +13,10 @@ export const LISTING = {
   sector: "Materials — Capital Goods",
 } as const;
 
-export const IR_EMAIL = "Nomination@eastpipes.com";
+/** Investor Relations mailbox (EPIC feedback V2, item 4). */
+export const IR_EMAIL = "IR@eastpipes.com";
+/** Board nominations mailbox — used only on the Nominations page. */
+export const NOMINATIONS_EMAIL = "Nomination@eastpipes.com";
 
 export const HQ = {
   line1: "Second Industrial City",

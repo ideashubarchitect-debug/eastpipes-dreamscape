@@ -4,7 +4,7 @@ import { InfoPage, Section } from "@/components/site/InfoPage";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Parallax } from "@/components/site/Parallax";
 import { Reveal } from "@/components/site/Reveal";
-import { IR_EMAIL } from "@/lib/market";
+import { NOMINATIONS_EMAIL } from "@/lib/market";
 import { EP_MEDIA } from "@/lib/media";
 
 export const Route = createFileRoute("/investor-relations_/nominations")({
@@ -89,13 +89,13 @@ function Nominations() {
               <SectionHeading tone="dark" eyebrow="Get in Touch" title="Board Nominations & IR." />
             </div>
             <a
-              href={`mailto:${IR_EMAIL}`}
+              href={`mailto:${NOMINATIONS_EMAIL}`}
               className="group flex items-center gap-4 rounded-xl border border-white/15 bg-white/5 p-6 transition hover:border-brand/60"
             >
               <Mail className="h-7 w-7 text-brand" />
               <div>
                 <div className="text-sm text-white/55">Email us</div>
-                <div className="font-medium text-white">{IR_EMAIL}</div>
+                <div className="font-medium text-white">{NOMINATIONS_EMAIL}</div>
               </div>
             </a>
           </div>

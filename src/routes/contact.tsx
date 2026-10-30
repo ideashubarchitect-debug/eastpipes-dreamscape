@@ -38,7 +38,7 @@ const field =
 const departments = [
   { dept: "Sales & Enquiries", email: "sales@eastpipes.com" },
   { dept: "General Information", email: "info@eastpipes.com" },
-  { dept: "Investor Relations", email: "Nomination@eastpipes.com" },
+  { dept: "Investor Relations", email: "IR@eastpipes.com" },
   { dept: "Careers", email: "careers@eastpipes.com" },
 ];
 
