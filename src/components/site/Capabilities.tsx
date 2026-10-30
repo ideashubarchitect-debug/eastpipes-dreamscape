@@ -1,27 +1,36 @@
-import { Link } from "@tanstack/react-router";
+import { Link, type LinkProps } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import banner from "@/assets/hero-banner.png";
 import manufacturing from "@/assets/hero-manufacturing.png";
 import facility from "@/assets/hero-facility.png";
 
-const items = [
-  {
-    img: banner,
-    tag: "LSAW Pipes",
-    title: "Longitudinal submerged-arc welded pipes",
-    desc: "Heavy-wall line pipe for oil &amp; gas transmission, structural and offshore applications.",
-  },
+const items: {
+  img: string;
+  tag: string;
+  title: string;
+  desc: string;
+  to: LinkProps["to"];
+}[] = [
   {
     img: manufacturing,
     tag: "HSAW Pipes",
     title: "Helical submerged-arc welded pipes",
-    desc: "Large-diameter pipes engineered for water transmission and infrastructure mega-projects.",
+    desc: "Large-diameter pipes engineered for water, oil and gas transmission and infrastructure mega-projects.",
+    to: "/what-we-do/products-and-services/hsaw-pipes",
+  },
+  {
+    img: banner,
+    tag: "Double Jointing",
+    title: "Double-jointed pipe strings",
+    desc: "Two pipes joined in the mill to cut field welds and speed up pipeline installation.",
+    to: "/what-we-do/products-and-services/double-jointing",
   },
   {
     img: facility,
-    tag: "Coatings & Linings",
-    title: "Internal & external pipe coatings",
-    desc: "FBE, 3LPE and cement mortar lining for long-life corrosion protection.",
+    tag: "Coating",
+    title: "External pipe coatings",
+    desc: "3LPE, 3LPP, FBE, DFBE, ARO and rough coating systems for long-life corrosion protection.",
+    to: "/what-we-do/products-and-services/coating",
   },
 ];
 
@@ -39,7 +48,7 @@ export function Capabilities() {
             </h2>
           </div>
           <Link
-            to="/products"
+            to="/what-we-do/products-and-services"
             className="inline-flex items-center gap-2 text-ink font-medium hover:text-brand transition"
           >
             View all products <ArrowUpRight className="h-4 w-4" />
@@ -50,7 +59,7 @@ export function Capabilities() {
           {items.map((it) => (
             <Link
               key={it.tag}
-              to="/products"
+              to={it.to}
               className="group relative block overflow-hidden bg-ink aspect-[4/5]"
             >
               <img
@@ -62,10 +71,7 @@ export function Capabilities() {
               <div className="relative h-full p-8 flex flex-col justify-end text-white">
                 <span className="text-xs uppercase tracking-[0.3em] text-brand">{it.tag}</span>
                 <h3 className="mt-3 text-2xl font-semibold leading-tight">{it.title}</h3>
-                <p
-                  className="mt-3 text-white/75 text-sm leading-relaxed"
-                  dangerouslySetInnerHTML={{ __html: it.desc }}
-                />
+                <p className="mt-3 text-white/75 text-sm leading-relaxed">{it.desc}</p>
                 <ArrowUpRight className="mt-6 h-5 w-5 text-white/70 group-hover:text-brand group-hover:translate-x-1 group-hover:-translate-y-1 transition" />
               </div>
             </Link>

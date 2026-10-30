@@ -24,7 +24,7 @@ const slides = [
     image: manufacturing,
     eyebrow: "Precision Manufacturing",
     title: "Crafted with Fire. Forged for Performance.",
-    sub: "Advanced LSAW and HSAW manufacturing lines, certified to the world's most demanding standards.",
+    sub: "Advanced HSAW manufacturing lines, certified to the world's most demanding standards.",
     cta: { label: "Our capabilities", to: "/products" as const },
   },
 ];

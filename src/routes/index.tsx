@@ -19,13 +19,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "East Pipes Integrated Company — world-class LSAW and HSAW steel pipe manufacturing from Saudi Arabia, delivering to 50+ countries.",
+          "East Pipes Integrated Company — world-class HSAW steel pipe manufacturing from Saudi Arabia, delivering to 50+ countries.",
       },
       { property: "og:title", content: "East Pipes — Engineering Strength. Building Tomorrow." },
       {
         property: "og:description",
         content:
-          "Precision-engineered LSAW and HSAW steel pipes for oil & gas, water and infrastructure.",
+          "Precision-engineered HSAW steel pipes for oil & gas, water and infrastructure.",
       },
     ],
   }),

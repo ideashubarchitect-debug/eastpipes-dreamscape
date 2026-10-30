@@ -3,7 +3,7 @@ import manufacturing from "@/assets/hero-manufacturing.png";
 
 const pillars = [
   { icon: Crosshair, title: "Precision Manufacturing", desc: "Tolerances measured in microns, every joint engineered to perform." },
-  { icon: Settings, title: "Advanced Technology", desc: "Modern LSAW and HSAW lines built to global API and ISO standards." },
+  { icon: Settings, title: "Advanced Technology", desc: "Modern HSAW lines built to global API and ISO standards." },
   { icon: ShieldCheck, title: "Superior Quality", desc: "Multi-stage inspection — ultrasonic, X-ray, hydrostatic." },
   { icon: TrendingUp, title: "Built for Performance", desc: "Pipes that endure decades of pressure, corrosion and the field." },
 ];

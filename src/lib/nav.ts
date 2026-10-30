@@ -114,7 +114,7 @@ export const MEGA_MENU: MegaSection[] = [
             label: "Coating",
             to: "/what-we-do/products-and-services/coating",
             blurb:
-              "Internal and external coatings — FBE, 3LPE and cement lining — for long-life protection.",
+              "External coatings — 3LPE, 3LPP, FBE, DFBE, ARO and rough coating — for long-life protection.",
           },
           {
             label: "Ancillary Services",

@@ -15,9 +15,9 @@ const cols = [
   {
     title: "Products",
     links: [
-      { label: "LSAW Pipes", href: "/products" as const },
+      { label: "Double Jointing", href: "/products" as const },
       { label: "HSAW Pipes", href: "/products" as const },
-      { label: "Coatings & Linings", href: "/products" as const },
+      { label: "Coating", href: "/products" as const },
       { label: "Specifications", href: "/products" as const },
     ],
   },

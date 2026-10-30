@@ -22,7 +22,7 @@ const tabs = [
     key: "capabilities",
     label: "Our Capabilities",
     image: lab,
-    body: "Two state-of-the-art mills produce LSAW and HSAW pipe across the full diameter range. A fully equipped metallurgical and NDT laboratory ensures every pipe we ship is independently certified to API, ISO, and project-specific standards.",
+    body: "State-of-the-art HSAW mills produce spiral-welded pipe across a wide diameter range. A fully equipped metallurgical and NDT laboratory ensures every pipe we ship is independently certified to API, ISO, and project-specific standards.",
   },
 ] as const;
 

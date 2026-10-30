@@ -15,7 +15,7 @@ const blocks = [
   {
     eyebrow: "Manufacturing",
     title: "Open for projects",
-    body: "Our mills run 24/7, producing LSAW and HSAW pipe across the full diameter and wall-thickness range. Whether your project is an inland water artery or an offshore gas line, we engineer for the spec — not around it.",
+    body: "Our mills run 24/7, producing HSAW pipe across the full diameter and wall-thickness range. Whether your project is an inland water artery or an offshore gas line, we engineer for the spec — not around it.",
     image: pipeInterior,
     cta: "Discover capabilities",
     invert: true,
