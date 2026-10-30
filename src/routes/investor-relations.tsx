@@ -1,7 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowUpRight,
   CalendarClock,
+  ExternalLink,
   Globe2,
   Mail,
   ShieldCheck,
@@ -20,6 +21,9 @@ import { LISTING, IR_EMAIL, ANALYST, formatNumber } from "@/lib/market";
 import { useStockQuote } from "@/hooks/use-stock-quote";
 import { EP_MEDIA } from "@/lib/media";
 import story from "@/assets/spiral-mill.jpg";
+import { listDisclosures } from "@/lib/disclosures";
+import { SAUDI_EXCHANGE, categoryLabel, formatDisplayDate } from "@/lib/news";
+import { useLanguage } from "@/hooks/use-language";
 
 export const Route = createFileRoute("/investor-relations")({
   head: () => ({
@@ -32,6 +36,7 @@ export const Route = createFileRoute("/investor-relations")({
       },
     ],
   }),
+  loader: () => listDisclosures(),
   component: Investors,
 });
 
@@ -83,6 +88,9 @@ const reasons = [
 ];
 
 function Investors() {
+  const disclosures = Route.useLoaderData();
+  const { lang, t } = useLanguage();
+  const latest = disclosures[lang].slice(0, 5);
   const quote = useStockQuote();
   const up = quote.change >= 0;
   const Trend = up ? TrendingUp : TrendingDown;
@@ -158,6 +166,66 @@ function Investors() {
                 <StockChart />
               </div>
             </Reveal>
+          </div>
+        </section>
+
+        {/* Latest Tadawul disclosures */}
+        <section id="disclosures" className="scroll-mt-24 border-b border-border py-16 md:py-20">
+          <div className="container-wide">
+            <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+              <SectionHeading
+                eyebrow={t("Tadawul · 1321", "تداول · 1321")}
+                title={t("Latest disclosures", "آخر الإعلانات")}
+                intro={t(
+                  "Official announcements filed by East Pipes on the Saudi Exchange.",
+                  "الإعلانات الرسمية التي نشرتها أنابيب الشرق على السوق المالية السعودية.",
+                )}
+              />
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  to="/news"
+                  className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-medium text-foreground transition hover:border-brand hover:text-brand"
+                >
+                  {t("All announcements", "جميع الإعلانات")}
+                  <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" />
+                </Link>
+                <a
+                  href={SAUDI_EXCHANGE.profile}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white transition hover:bg-brand"
+                >
+                  {t("Company profile on Saudi Exchange", "صفحة الشركة على تداول السعودية")}
+                  <ExternalLink className="h-4 w-4" />
+                </a>
+              </div>
+            </div>
+            <ul className="mt-10 divide-y divide-border border-y border-border">
+              {latest.map((d) => (
+                <li key={d.slug}>
+                  <Link
+                    to="/news/$slug"
+                    params={{ slug: d.slug }}
+                    dir={d.lang === "ar" ? "rtl" : "ltr"}
+                    className="group grid gap-2 py-5 md:grid-cols-12 md:items-center md:gap-6"
+                  >
+                    <time
+                      dateTime={d.iso}
+                      className="text-sm tabular-nums text-muted-foreground md:col-span-2"
+                    >
+                      {formatDisplayDate(d.iso, d.lang)}
+                    </time>
+                    <span className="text-xs font-medium uppercase tracking-widest text-brand md:col-span-2">
+                      {categoryLabel(d.category, d.lang)}
+                    </span>
+                    <span className="font-medium leading-snug text-foreground transition group-hover:text-brand md:col-span-7">
+                      {d.title}
+                    </span>
+                    <ArrowUpRight className="hidden h-5 w-5 justify-self-end text-muted-foreground transition group-hover:text-brand md:col-span-1 md:block rtl:-scale-x-100" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -297,7 +365,7 @@ function Investors() {
                     <ArrowUpRight className="h-5 w-5 text-white/40 transition group-hover:text-white" />
                   </a>
                   <a
-                    href="#"
+                    href={`mailto:${IR_EMAIL}?subject=${encodeURIComponent("Investor meeting request")}`}
                     className="group flex items-center justify-between gap-4 rounded-xl border border-white/15 bg-white/5 p-6 transition hover:border-brand/60"
                   >
                     <div className="flex items-center gap-4">
