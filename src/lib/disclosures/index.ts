@@ -20,6 +20,9 @@ import {
   type Disclosure,
   type DisclosureLang,
 } from "@/lib/disclosures/parse";
+import { extractContracts, type ContractAward } from "@/lib/disclosures/contracts";
+
+export type { ContractAward } from "@/lib/disclosures/contracts";
 
 export type {
   Disclosure,
@@ -92,3 +95,11 @@ export const getDisclosure = createServerFn({ method: "GET" })
       .map(summarize);
     return { item, related };
   });
+
+/** Contract awards parsed from the official "Contract Sign Off" disclosures. */
+export const listContracts = createServerFn({ method: "GET" }).handler(
+  async (): Promise<Record<DisclosureLang, ContractAward[]>> => {
+    const [en, ar] = await Promise.all([all("en"), all("ar")]);
+    return { en: extractContracts(en), ar: extractContracts(ar) };
+  },
+);

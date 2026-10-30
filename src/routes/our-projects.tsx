@@ -6,6 +6,8 @@ import { PageHero } from "@/components/site/PageHero";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Reveal } from "@/components/site/Reveal";
 import { Counter } from "@/components/site/Counter";
+import { MajorProjects } from "@/components/site/MajorProjects";
+import { listContracts } from "@/lib/disclosures";
 import hero from "@/assets/welding-sparks.jpg";
 import p1 from "@/assets/hero-facility.png";
 import p2 from "@/assets/spiral-mill.jpg";
@@ -23,6 +25,7 @@ export const Route = createFileRoute("/our-projects")({
       },
     ],
   }),
+  loader: () => listContracts(),
   component: Projects,
 });
 
@@ -69,6 +72,7 @@ const projects = [
 ];
 
 function Projects() {
+  const contracts = Route.useLoaderData();
   return (
     <div className="bg-background">
       <Header />
@@ -94,8 +98,15 @@ function Projects() {
           </div>
         </section>
 
+        {/* Major projects — disclosed contract awards */}
+        <section id="major-projects" className="scroll-mt-24 py-24 md:py-32">
+          <div className="container-wide">
+            <MajorProjects contracts={contracts} />
+          </div>
+        </section>
+
         {/* Project stories */}
-        <section className="py-24 md:py-32">
+        <section className="bg-secondary py-24 md:py-32">
           <div className="container-wide">
             <SectionHeading
               eyebrow="Case Studies"

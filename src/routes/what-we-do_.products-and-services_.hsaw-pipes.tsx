@@ -1,10 +1,22 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, Droplets, Flame, Factory, Check, Ruler, Layers3, Gauge, Award } from "lucide-react";
+import {
+  ArrowUpRight,
+  Droplets,
+  Flame,
+  Factory,
+  Check,
+  Ruler,
+  Layers3,
+  Gauge,
+  Award,
+} from "lucide-react";
 import { InfoPage, Section, SpecTable } from "@/components/site/InfoPage";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Reveal } from "@/components/site/Reveal";
 import { Counter } from "@/components/site/Counter";
 import { EP_MEDIA } from "@/lib/media";
+import { MajorProjects } from "@/components/site/MajorProjects";
+import { listContracts } from "@/lib/disclosures";
 
 export const Route = createFileRoute("/what-we-do_/products-and-services_/hsaw-pipes")({
   head: () => ({
@@ -17,8 +29,16 @@ export const Route = createFileRoute("/what-we-do_/products-and-services_/hsaw-p
       },
     ],
   }),
+  loader: () => listContracts(),
   component: HsawPipes,
 });
+
+/**
+ * Basic handling / installation guidance (EPIC feedback V2, item 5).
+ * Layout is ready; the section stays hidden until East Pipes provides the
+ * approved technical text, e.g. { title: "Storage & stacking", text: "…" }.
+ */
+const HANDLING: { title: string; text: string }[] = [];
 
 const specKpis = [
   { icon: Ruler, value: "20–100", unit: '"', label: "Outer diameter" },
@@ -28,9 +48,21 @@ const specKpis = [
 ];
 
 const applications = [
-  { icon: Droplets, name: "Water", desc: "Potable water distribution and bulk transmission networks across the Kingdom." },
-  { icon: Flame, name: "Oil & Gas", desc: "High-pressure transmission pipelines up to API 5L grade X-80." },
-  { icon: Factory, name: "Industrial", desc: "Structural and process piping engineered to demanding project specifications." },
+  {
+    icon: Droplets,
+    name: "Water",
+    desc: "Potable water distribution and bulk transmission networks across the Kingdom.",
+  },
+  {
+    icon: Flame,
+    name: "Oil & Gas",
+    desc: "High-pressure transmission pipelines up to API 5L grade X-80.",
+  },
+  {
+    icon: Factory,
+    name: "Industrial",
+    desc: "Structural and process piping engineered to demanding project specifications.",
+  },
 ];
 
 const advantages = [
@@ -43,6 +75,7 @@ const advantages = [
 const standards = ["API 5L (to X-80)", "API Spec Q1", "ASTM", "AWWA", "EN", "ISO", "Saudi Aramco"];
 
 function HsawPipes() {
+  const contracts = Route.useLoaderData();
   return (
     <InfoPage
       image={EP_MEDIA.hsaw}
@@ -61,15 +94,13 @@ function HsawPipes() {
       <Section>
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
           <div>
-            <SectionHeading
-              eyebrow="Overview"
-              title="500,000 MT a year, across four lines."
-            />
+            <SectionHeading eyebrow="Overview" title="500,000 MT a year, across four lines." />
             <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
               The factory has an annual production capacity of 500,000 metric tons across four
               production lines capable of producing steel pipes for water, oil and gas applications,
               powered by state-of-the-art capabilities to meet our customers' expectations. East
-              Pipes is American Petroleum Institute (API) approved to produce high-grade steel pipes.
+              Pipes is American Petroleum Institute (API) approved to produce high-grade steel
+              pipes.
             </p>
             <div className="mt-8 flex items-center gap-3 rounded-xl border border-border bg-secondary p-5">
               <Award className="h-8 w-8 shrink-0 text-brand" />
@@ -103,7 +134,10 @@ function HsawPipes() {
 
       {/* Applications */}
       <Section tone="muted">
-        <SectionHeading eyebrow="Applications" title="Built for the Kingdom's critical infrastructure." />
+        <SectionHeading
+          eyebrow="Applications"
+          title="Built for the Kingdom's critical infrastructure."
+        />
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {applications.map((a, i) => {
             const Icon = a.icon;
@@ -122,43 +156,55 @@ function HsawPipes() {
         </div>
       </Section>
 
-      {/* Notable projects */}
+      {/* Project references — real contract awards from Tadawul disclosures */}
       <Section tone="dark">
-        <SectionHeading
-          tone="dark"
-          eyebrow="Notable Projects"
-          title="Pipe that carries the Kingdom's water and energy."
-        />
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {[
-            { client: "Saline Water Conversion Corporation (SWCC)", scope: "Large-diameter HSAW for potable water transmission networks." },
-            { client: "Saudi Aramco", scope: "API 5L line pipe up to grade X-80 for oil & gas transmission." },
-            { client: "National Infrastructure", scope: "HSAW pipe supplied to irrigation and major infrastructure programmes." },
-          ].map((p, i) => (
-            <Reveal key={p.client} delay={((i % 3) + 1) as 1 | 2 | 3}>
-              <div className="lift h-full rounded-2xl border border-white/10 bg-white/5 p-7">
-                <div className="text-xs font-medium uppercase tracking-widest text-brand">Client</div>
-                <h3 className="mt-2 font-semibold text-white">{p.client}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-white/65">{p.scope}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+        <MajorProjects contracts={contracts} tone="dark" limit={6} />
       </Section>
-
+      {/* Handling & installation guidance — renders once East Pipes provides it */}
+      {HANDLING.length > 0 && (
+        <Section tone="muted">
+          <SectionHeading
+            eyebrow="Handling & Installation"
+            title="Getting the best from HSAW pipe."
+          />
+          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {HANDLING.map((h, i) => (
+              <Reveal key={h.title} delay={((i % 3) + 1) as 1 | 2 | 3}>
+                <div className="h-full rounded-2xl border border-border bg-card p-7">
+                  <div className="text-xs font-medium uppercase tracking-widest text-brand">
+                    {String(i + 1).padStart(2, "0")}
+                  </div>
+                  <h3 className="mt-3 font-semibold text-foreground">{h.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{h.text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </Section>
+      )}
       {/* Technical advantages + image */}
       <Section tone="dark">
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
           <Reveal>
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
-              <img src={EP_MEDIA.hsawAlt} alt="HSAW pipe production" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+              <img
+                src={EP_MEDIA.hsawAlt}
+                alt="HSAW pipe production"
+                loading="lazy"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
             </div>
           </Reveal>
           <div>
             <SectionHeading tone="dark" eyebrow="The HSAW Edge" title="Engineered to outperform." />
             <ul className="mt-8 space-y-4">
               {advantages.map((a, i) => (
-                <Reveal key={i} as="li" delay={((i % 4) + 1) as 1 | 2 | 3 | 4} className="flex gap-3">
+                <Reveal
+                  key={i}
+                  as="li"
+                  delay={((i % 4) + 1) as 1 | 2 | 3 | 4}
+                  className="flex gap-3"
+                >
                   <Check className="mt-1 h-5 w-5 shrink-0 text-brand" />
                   <span className="text-white/80">{a}</span>
                 </Reveal>

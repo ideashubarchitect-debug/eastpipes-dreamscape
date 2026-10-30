@@ -111,7 +111,9 @@ export function categorize(title: string): DisclosureCategory {
   if (/dividend|توزيع|أرباح نقدية/.test(t)) return "Dividends";
   if (/financial results|financial statements|النتائج المالية|القوائم المالية/.test(t))
     return "Financial Results";
-  if (/contract|award|agreement|عقد|ترسية|اتفاقي/.test(t)) return "Contracts";
+  // "عقد اجتماع" = "holding a meeting" (earnings calls), not a contract.
+  if (/earnings call|conference call|اجتماع عبر الاتصال|مؤتمر/.test(t)) return "Investor Relations";
+  if (/contract|award|agreement|عقد|عقود|ترسية|اتفاقي/.test(t)) return "Contracts";
   if (/general assembly|الجمعية العامة/.test(t)) return "General Assembly";
   if (/earnings call|conference call|investor|analyst|مؤتمر|المستثمرين/.test(t))
     return "Investor Relations";
