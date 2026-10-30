@@ -73,27 +73,27 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Eastpipes" },
+      { title: "East Pipes Integrated Company for Industry" },
       {
         name: "description",
         content:
-          "Eastpipes NEOM Vision is a website designed to mirror the aesthetic and user experience of neom.com.",
+          "East Pipes Integrated Company for Industry (Tadawul: 1321) — HSAW steel pipe manufacturing, double jointing and coating from Dammam, Saudi Arabia.",
       },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Eastpipes" },
+      { name: "author", content: "East Pipes Integrated Company for Industry" },
+      { property: "og:title", content: "East Pipes" },
       {
         property: "og:description",
         content:
-          "Eastpipes NEOM Vision is a website designed to mirror the aesthetic and user experience of neom.com.",
+          "East Pipes Integrated Company for Industry (Tadawul: 1321) — HSAW steel pipe manufacturing, double jointing and coating from Dammam, Saudi Arabia.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
-      { name: "twitter:title", content: "Eastpipes" },
+      { name: "twitter:site", content: "@EastPipes" },
+      { name: "twitter:title", content: "East Pipes" },
       {
         name: "twitter:description",
         content:
-          "Eastpipes NEOM Vision is a website designed to mirror the aesthetic and user experience of neom.com.",
+          "East Pipes Integrated Company for Industry (Tadawul: 1321) — HSAW steel pipe manufacturing, double jointing and coating from Dammam, Saudi Arabia.",
       },
       {
         property: "og:image",
