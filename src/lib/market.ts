@@ -1,7 +1,7 @@
 /**
  * Centralised investor / company data — sourced from the East Pipes
- * Corporate Profile. Share-price figures are representative placeholders for
- * the live feed (see src/lib/quote.ts); operational figures are factual.
+ * Corporate Profile. Share-price data comes only from the live feed
+ * (see src/lib/quote.ts); operational figures are factual.
  */
 
 export const LISTING = {
@@ -23,47 +23,23 @@ export const HQ = {
   line2: "Dammam, Kingdom of Saudi Arabia",
 } as const;
 
+/**
+ * A share-price quote. There is deliberately NO static fallback price: EPIC
+ * (feedback V2, item 3) saw a hard-coded 142.80 next to the live 175.40. When
+ * no live source answers, the UI shows "—" and links to the Saudi Exchange.
+ */
 export type Quote = {
   price: number;
   change: number;
   changePct: number;
-  open: number;
-  high: number;
-  low: number;
-  prevClose: number;
-  volume: number;
-  marketCap: number; // in SAR billions
+  open?: number;
+  high?: number;
+  low?: number;
+  prevClose?: number;
+  volume?: number;
+  marketCap?: number; // in SAR billions
   updatedAt: string;
 };
-
-export const QUOTE: Quote = {
-  price: 142.8,
-  change: 2.6,
-  changePct: 1.85,
-  open: 140.4,
-  high: 143.6,
-  low: 139.8,
-  prevClose: 140.2,
-  volume: 318_540,
-  marketCap: 7.14,
-  updatedAt: "Delayed 15 min",
-};
-
-/** 12-month indexed performance series (representative). */
-export const PERFORMANCE: { month: string; price: number }[] = [
-  { month: "Jul", price: 88.2 },
-  { month: "Aug", price: 92.5 },
-  { month: "Sep", price: 97.1 },
-  { month: "Oct", price: 101.4 },
-  { month: "Nov", price: 99.8 },
-  { month: "Dec", price: 108.6 },
-  { month: "Jan", price: 115.2 },
-  { month: "Feb", price: 121.0 },
-  { month: "Mar", price: 118.4 },
-  { month: "Apr", price: 129.7 },
-  { month: "May", price: 136.3 },
-  { month: "Jun", price: 142.8 },
-];
 
 /** Factual operational highlights from the corporate profile. */
 export const COMPANY_HIGHLIGHTS = [
@@ -90,7 +66,9 @@ export const ANALYST = {
   source: "EFG Hermes Research, published 16 December 2025",
 } as const;
 
-export function formatNumber(n: number, decimals = 2) {
+/** Formats a number; missing values render as an em dash. */
+export function formatNumber(n: number | undefined | null, decimals = 2) {
+  if (n == null || !Number.isFinite(n)) return "—";
   return n.toLocaleString("en-US", {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,

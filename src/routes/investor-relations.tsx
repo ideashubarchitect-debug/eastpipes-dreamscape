@@ -108,7 +108,7 @@ function Investors() {
   const { lang, t } = useLanguage();
   const latest = disclosures[lang].slice(0, 5);
   const quote = useStockQuote();
-  const up = quote.change >= 0;
+  const up = (quote?.change ?? 0) >= 0;
   const Trend = up ? TrendingUp : TrendingDown;
 
   return (
@@ -141,10 +141,15 @@ function Investors() {
                 East Pipes is listed on the {LISTING.exchange} under symbol {LISTING.ticker}. Our
                 share price is public and updated through the trading day.
               </p>
+              <p className="mt-2 text-xs text-muted-foreground">
+                {quote
+                  ? `${quote.updatedAt} · Source: ${quote.source}`
+                  : "Live price unavailable right now — see the Saudi Exchange for the latest quote."}
+              </p>
               <div className="mt-8 flex items-end gap-4">
                 <div>
                   <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground">
-                    {quote.live && (
+                    {quote?.live && (
                       <span className="relative flex h-1.5 w-1.5">
                         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
                         <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
@@ -153,22 +158,24 @@ function Investors() {
                     {LISTING.exchangeShort}:{LISTING.ticker}
                   </div>
                   <div className="mt-2 text-4xl font-semibold tabular-nums text-foreground">
-                    {formatNumber(quote.price)}
+                    {formatNumber(quote?.price)}
                     <span className="ml-1 text-base font-normal text-muted-foreground">
                       {LISTING.currency}
                     </span>
                   </div>
                 </div>
-                <span
-                  className={`flex items-center gap-1 pb-1.5 text-sm font-medium tabular-nums ${
-                    up ? "text-emerald-600" : "text-red-600"
-                  }`}
-                >
-                  <Trend className="h-4 w-4" />
-                  {up ? "+" : ""}
-                  {formatNumber(quote.change)} ({up ? "+" : ""}
-                  {formatNumber(quote.changePct)}%)
-                </span>
+                {quote && (
+                  <span
+                    className={`flex items-center gap-1 pb-1.5 text-sm font-medium tabular-nums ${
+                      up ? "text-emerald-600" : "text-red-600"
+                    }`}
+                  >
+                    <Trend className="h-4 w-4" />
+                    {up ? "+" : ""}
+                    {formatNumber(quote.change)} ({up ? "+" : ""}
+                    {formatNumber(quote.changePct)}%)
+                  </span>
+                )}
               </div>
             </div>
             <Reveal className="lg:col-span-3">

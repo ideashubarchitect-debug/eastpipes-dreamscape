@@ -8,10 +8,11 @@ import { StockChart } from "@/components/site/StockChart";
 import { LISTING, ANALYST, SHOW_ANALYST_RATING, formatNumber } from "@/lib/market";
 import { useStockQuote } from "@/hooks/use-stock-quote";
 import { EP_MEDIA } from "@/lib/media";
+import { SAUDI_EXCHANGE } from "@/lib/news";
 
 function StockBody() {
   const quote = useStockQuote();
-  const up = quote.change >= 0;
+  const up = (quote?.change ?? 0) >= 0;
   const Trend = up ? TrendingUp : TrendingDown;
   return (
     <>
@@ -19,7 +20,9 @@ function StockBody() {
         <SectionHeading
           eyebrow="Live Market Data"
           title="Share price & performance."
-          intro={`Listed on the ${LISTING.exchange} under symbol ${LISTING.ticker}. ${quote.updatedAt}.`}
+          intro={`Listed on the ${LISTING.exchange} under symbol ${LISTING.ticker}. ${
+            quote ? `${quote.updatedAt} · Source: ${quote.source}.` : "Live price currently unavailable."
+          }`}
         />
         <div className="mt-12 grid gap-6 lg:grid-cols-3">
           <Reveal>
@@ -30,7 +33,7 @@ function StockBody() {
                     {LISTING.exchangeShort} : {LISTING.ticker}
                   </span>
                   <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-white/45">
-                    {quote.live ? (
+                    {quote?.live ? (
                       <>
                         <span className="relative flex h-1.5 w-1.5">
                           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
@@ -39,28 +42,49 @@ function StockBody() {
                         Live
                       </>
                     ) : (
-                      "Indicative"
+                      "Unavailable"
                     )}
                   </span>
                 </div>
                 <div className="mt-4 flex items-end gap-3">
-                  <span className="text-5xl font-semibold tabular-nums">{formatNumber(quote.price)}</span>
+                  <span className="text-5xl font-semibold tabular-nums">{formatNumber(quote?.price)}</span>
                   <span className="pb-1 text-sm text-white/50">{LISTING.currency}</span>
                 </div>
                 <div className={`mt-3 flex items-center gap-2 text-sm font-medium tabular-nums ${up ? "text-emerald-400" : "text-red-400"}`}>
-                  <Trend className="h-4 w-4" />
-                  {up ? "+" : ""}{formatNumber(quote.change)} ({up ? "+" : ""}{formatNumber(quote.changePct)}%)
+                  {quote ? (
+                    <>
+                      <Trend className="h-4 w-4" />
+                      {up ? "+" : ""}
+                      {formatNumber(quote.change)} ({up ? "+" : ""}
+                      {formatNumber(quote.changePct)}%)
+                    </>
+                  ) : (
+                    <a
+                      href={SAUDI_EXCHANGE.profile}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-brand"
+                    >
+                      View on Saudi Exchange ↗
+                    </a>
+                  )}
                 </div>
               </div>
               <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/10 pt-6 text-sm">
                 {[
-                  ["Open", formatNumber(quote.open)],
-                  ["Prev close", formatNumber(quote.prevClose)],
-                  ["Day high", formatNumber(quote.high)],
-                  ["Day low", formatNumber(quote.low)],
-                  ["Volume", quote.volume.toLocaleString("en-US")],
-                  ["Market cap", `SAR ${formatNumber(quote.marketCap)}B`],
-                ].map(([k, v]) => (
+                  ["Open", formatNumber(quote?.open)],
+                  ["Prev close", formatNumber(quote?.prevClose)],
+                  ["Day high", formatNumber(quote?.high)],
+                  ["Day low", formatNumber(quote?.low)],
+                  ["Volume", formatNumber(quote?.volume, 0)],
+                  [
+                    "Market cap",
+                    quote?.marketCap != null ? `SAR ${formatNumber(quote.marketCap)}B` : "—",
+                  ],
+                ]
+                  // With a live quote, hide fields the source does not provide.
+                  .filter(([, v]) => !quote || v !== "—")
+                  .map(([k, v]) => (
                   <div key={k}>
                     <dt className="text-white/45">{k}</dt>
                     <dd className="mt-0.5 font-medium tabular-nums text-white">{v}</dd>

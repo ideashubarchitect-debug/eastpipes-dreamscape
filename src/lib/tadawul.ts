@@ -17,7 +17,7 @@
  *   TADAWUL_API_URL     (defaults to the endpoint above)
  */
 
-import { QUOTE, type Quote } from "@/lib/market";
+import type { Quote } from "@/lib/market";
 
 const DEFAULT_ENDPOINT =
   "https://webservices.tadawul.com.sa/Tadawul_WebAPI/services/GetDetailQuote";
@@ -106,15 +106,15 @@ export async function getTadawulQuote(): Promise<Partial<Quote> | null> {
 
   return {
     price,
-    prevClose: prevClose ?? price,
+    prevClose,
     change: changeAmount ?? (prevClose !== undefined ? price - prevClose : 0),
     changePct:
       changePct ?? (prevClose && prevClose !== 0 ? ((price - prevClose) / prevClose) * 100 : 0),
-    open: toNum(pick(xml, "open")) ?? prevClose ?? price,
-    high: toNum(pick(xml, "highPrice")) ?? price,
-    low: toNum(pick(xml, "lowPrice")) ?? price,
-    volume: toNum(pick(xml, "volumeTraded")) ?? QUOTE.volume,
-    marketCap: marketCapMillions !== undefined ? marketCapMillions / 1000 : QUOTE.marketCap,
+    open: toNum(pick(xml, "open")),
+    high: toNum(pick(xml, "highPrice")),
+    low: toNum(pick(xml, "lowPrice")),
+    volume: toNum(pick(xml, "volumeTraded")),
+    marketCap: marketCapMillions !== undefined ? marketCapMillions / 1000 : undefined,
     updatedAt: lastUpdate ? `Tadawul · ${lastUpdate}` : "Tadawul · live",
   };
 }

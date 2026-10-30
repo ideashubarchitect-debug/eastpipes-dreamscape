@@ -9,16 +9,21 @@ import { useStockQuote } from "@/hooks/use-stock-quote";
  */
 export function TickerTape() {
   const quote = useStockQuote();
-  const up = quote.change >= 0;
+  const up = (quote?.change ?? 0) >= 0;
   const Trend = up ? TrendingUp : TrendingDown;
 
   const items = [
     { label: `${LISTING.exchangeShort}: ${LISTING.ticker}`, strong: true },
-    {
-      label: `${formatNumber(quote.price)} ${LISTING.currency}`,
-      value: `${up ? "+" : ""}${formatNumber(quote.change)} (${up ? "+" : ""}${formatNumber(quote.changePct)}%)`,
-      up,
-    },
+    // Live price only — no static fallback (omitted until the feed answers).
+    ...(quote
+      ? [
+          {
+            label: `${formatNumber(quote.price)} ${LISTING.currency}`,
+            value: `${up ? "+" : ""}${formatNumber(quote.change)} (${up ? "+" : ""}${formatNumber(quote.changePct)}%)`,
+            up,
+          },
+        ]
+      : []),
     { label: "Annual capacity 500,000 MT" },
     { label: ">50% Saudi market share" },
     { label: "API 5L · ISO 9001 · ISO 45001 · ISO 14001" },
@@ -34,7 +39,7 @@ export function TickerTape() {
         <span key={i} className="flex items-center gap-2 px-6">
           {it.strong && i === 0 && (
             <span className="relative flex h-1.5 w-1.5">
-              {quote.live && (
+              {quote?.live && (
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75" />
               )}
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white/90" />

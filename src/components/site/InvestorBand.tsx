@@ -55,7 +55,7 @@ export function InvestorBand() {
                   Investor hub <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
-              <StockChart />
+              <StockChart tone="dark" />
             </div>
           </Reveal>
 
