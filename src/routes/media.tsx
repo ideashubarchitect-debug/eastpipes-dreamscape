@@ -3,7 +3,10 @@ import { ArrowUpRight, CalendarDays, Download, Newspaper } from "lucide-react";
 import { InfoPage, Section } from "@/components/site/InfoPage";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Reveal } from "@/components/site/Reveal";
-import { ARTICLES } from "@/lib/news";
+import { DisclosureCard } from "@/components/site/DisclosureCard";
+import { listDisclosures } from "@/lib/disclosures";
+import { SAUDI_EXCHANGE } from "@/lib/news";
+import { useLanguage } from "@/hooks/use-language";
 import { EP_MEDIA } from "@/lib/media";
 
 export const Route = createFileRoute("/media")({
@@ -17,6 +20,7 @@ export const Route = createFileRoute("/media")({
       },
     ],
   }),
+  loader: () => listDisclosures(),
   component: Media,
 });
 
@@ -27,9 +31,10 @@ const calendar = [
   { date: "Q3 2026", event: "Investor & analyst briefing", type: "Investor" },
 ];
 
-const press = ARTICLES.slice(0, 4);
-
 function Media() {
+  const data = Route.useLoaderData();
+  const { lang } = useLanguage();
+  const press = data[lang].slice(0, 4);
   return (
     <InfoPage
       image={EP_MEDIA.story1}
@@ -40,39 +45,24 @@ function Media() {
         { value: "Press", label: "Releases" },
         { value: "Events", label: "Calendar" },
         { value: "Media", label: "Resources" },
-        { value: "Tadawul 1321", label: "Disclosures" },
+        { value: "Tadawul 1321", label: "Disclosures", href: SAUDI_EXCHANGE.profile },
       ]}
     >
       {/* Press / news */}
       <Section>
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading eyebrow="Press & News" title="Latest from East Pipes." />
-          <Link to="/news" className="link-underline inline-flex w-fit items-center gap-2 font-medium text-ink">
+          <Link
+            to="/news"
+            className="link-underline inline-flex w-fit items-center gap-2 font-medium text-ink"
+          >
             View all news <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {press.map((a, i) => (
             <Reveal key={a.slug} delay={((i % 4) + 1) as 1 | 2 | 3 | 4}>
-              <Link
-                to="/news/$slug"
-                params={{ slug: a.slug }}
-                className="group lift media-zoom flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card"
-              >
-                <div className="relative aspect-[16/10] overflow-hidden bg-ink">
-                  <img src={a.img} alt={a.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
-                </div>
-                <div className="flex flex-1 flex-col p-5">
-                  <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground">
-                    <span className="text-brand">{a.category}</span>
-                    <span>·</span>
-                    <time dateTime={a.iso}>{a.date}</time>
-                  </div>
-                  <h3 className="mt-2 flex-1 text-sm font-semibold leading-snug text-foreground group-hover:text-brand">
-                    {a.title}
-                  </h3>
-                </div>
-              </Link>
+              <DisclosureCard item={a} compact />
             </Reveal>
           ))}
         </div>
@@ -99,7 +89,9 @@ function Media() {
             </Reveal>
           ))}
         </div>
-        <p className="mt-4 text-xs text-white/45">Indicative calendar — confirm dates via official disclosures.</p>
+        <p className="mt-4 text-xs text-white/45">
+          Indicative calendar — confirm dates via official disclosures.
+        </p>
       </Section>
 
       {/* Media resources */}
@@ -107,9 +99,21 @@ function Media() {
         <SectionHeading eyebrow="Media Resources" title="For journalists & partners." />
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {[
-            { icon: Newspaper, t: "Press kit", d: "Company fact sheet, boilerplate and approved messaging." },
-            { icon: Download, t: "Logo & brand assets", d: "Official East Pipes logos and brand guidelines." },
-            { icon: CalendarDays, t: "Media enquiries", d: "Reach our communications team for interviews and statements." },
+            {
+              icon: Newspaper,
+              t: "Press kit",
+              d: "Company fact sheet, boilerplate and approved messaging.",
+            },
+            {
+              icon: Download,
+              t: "Logo & brand assets",
+              d: "Official East Pipes logos and brand guidelines.",
+            },
+            {
+              icon: CalendarDays,
+              t: "Media enquiries",
+              d: "Reach our communications team for interviews and statements.",
+            },
           ].map((r, i) => {
             const Icon = r.icon;
             return (

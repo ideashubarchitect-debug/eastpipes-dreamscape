@@ -40,7 +40,7 @@ import { Route as OurStoryCeoMessageRouteImport } from './routes/our-story_.ceo-
 import { Route as OurStoryAtAGlanceRouteImport } from './routes/our-story_.at-a-glance'
 import { Route as OurProjectsPotableWaterRouteImport } from './routes/our-projects_.potable-water'
 import { Route as OurProjectsOilAndGasRouteImport } from './routes/our-projects_.oil-and-gas'
-import { Route as NewsSlugRouteImport } from './routes/news.$slug'
+import { Route as NewsSlugRouteImport } from './routes/news_.$slug'
 import { Route as InvestorRelationsStockInformationRouteImport } from './routes/investor-relations_.stock-information'
 import { Route as InvestorRelationsNominationsRouteImport } from './routes/investor-relations_.nominations'
 import { Route as InvestorRelationsIrResourcesRouteImport } from './routes/investor-relations_.ir-resources'
@@ -218,9 +218,9 @@ const OurProjectsOilAndGasRoute = OurProjectsOilAndGasRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const NewsSlugRoute = NewsSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => NewsRoute,
+  id: '/news_/$slug',
+  path: '/news/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const InvestorRelationsStockInformationRoute =
   InvestorRelationsStockInformationRouteImport.update({
@@ -308,7 +308,7 @@ export interface FileRoutesByFullPath {
   '/investor-relations': typeof InvestorRelationsRoute
   '/investors': typeof InvestorsRoute
   '/media': typeof MediaRoute
-  '/news': typeof NewsRouteWithChildren
+  '/news': typeof NewsRoute
   '/our-projects': typeof OurProjectsRoute
   '/our-story': typeof OurStoryRoute
   '/products': typeof ProductsRoute
@@ -355,7 +355,7 @@ export interface FileRoutesByTo {
   '/investor-relations': typeof InvestorRelationsRoute
   '/investors': typeof InvestorsRoute
   '/media': typeof MediaRoute
-  '/news': typeof NewsRouteWithChildren
+  '/news': typeof NewsRoute
   '/our-projects': typeof OurProjectsRoute
   '/our-story': typeof OurStoryRoute
   '/products': typeof ProductsRoute
@@ -403,7 +403,7 @@ export interface FileRoutesById {
   '/investor-relations': typeof InvestorRelationsRoute
   '/investors': typeof InvestorsRoute
   '/media': typeof MediaRoute
-  '/news': typeof NewsRouteWithChildren
+  '/news': typeof NewsRoute
   '/our-projects': typeof OurProjectsRoute
   '/our-story': typeof OurStoryRoute
   '/products': typeof ProductsRoute
@@ -419,7 +419,7 @@ export interface FileRoutesById {
   '/investor-relations_/ir-resources': typeof InvestorRelationsIrResourcesRoute
   '/investor-relations_/nominations': typeof InvestorRelationsNominationsRoute
   '/investor-relations_/stock-information': typeof InvestorRelationsStockInformationRoute
-  '/news/$slug': typeof NewsSlugRoute
+  '/news_/$slug': typeof NewsSlugRoute
   '/our-projects_/oil-and-gas': typeof OurProjectsOilAndGasRoute
   '/our-projects_/potable-water': typeof OurProjectsPotableWaterRoute
   '/our-story_/at-a-glance': typeof OurStoryAtAGlanceRoute
@@ -562,7 +562,7 @@ export interface FileRouteTypes {
     | '/investor-relations_/ir-resources'
     | '/investor-relations_/nominations'
     | '/investor-relations_/stock-information'
-    | '/news/$slug'
+    | '/news_/$slug'
     | '/our-projects_/oil-and-gas'
     | '/our-projects_/potable-water'
     | '/our-story_/at-a-glance'
@@ -594,7 +594,7 @@ export interface RootRouteChildren {
   InvestorRelationsRoute: typeof InvestorRelationsRoute
   InvestorsRoute: typeof InvestorsRoute
   MediaRoute: typeof MediaRoute
-  NewsRoute: typeof NewsRouteWithChildren
+  NewsRoute: typeof NewsRoute
   OurProjectsRoute: typeof OurProjectsRoute
   OurStoryRoute: typeof OurStoryRoute
   ProductsRoute: typeof ProductsRoute
@@ -610,6 +610,7 @@ export interface RootRouteChildren {
   InvestorRelationsIrResourcesRoute: typeof InvestorRelationsIrResourcesRoute
   InvestorRelationsNominationsRoute: typeof InvestorRelationsNominationsRoute
   InvestorRelationsStockInformationRoute: typeof InvestorRelationsStockInformationRoute
+  NewsSlugRoute: typeof NewsSlugRoute
   OurProjectsOilAndGasRoute: typeof OurProjectsOilAndGasRoute
   OurProjectsPotableWaterRoute: typeof OurProjectsPotableWaterRoute
   OurStoryAtAGlanceRoute: typeof OurStoryAtAGlanceRoute
@@ -850,12 +851,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OurProjectsOilAndGasRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/news/$slug': {
-      id: '/news/$slug'
-      path: '/$slug'
+    '/news_/$slug': {
+      id: '/news_/$slug'
+      path: '/news/$slug'
       fullPath: '/news/$slug'
       preLoaderRoute: typeof NewsSlugRouteImport
-      parentRoute: typeof NewsRoute
+      parentRoute: typeof rootRouteImport
     }
     '/investor-relations_/stock-information': {
       id: '/investor-relations_/stock-information'
@@ -951,16 +952,6 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface NewsRouteChildren {
-  NewsSlugRoute: typeof NewsSlugRoute
-}
-
-const NewsRouteChildren: NewsRouteChildren = {
-  NewsSlugRoute: NewsSlugRoute,
-}
-
-const NewsRouteWithChildren = NewsRoute._addFileChildren(NewsRouteChildren)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
@@ -971,7 +962,7 @@ const rootRouteChildren: RootRouteChildren = {
   InvestorRelationsRoute: InvestorRelationsRoute,
   InvestorsRoute: InvestorsRoute,
   MediaRoute: MediaRoute,
-  NewsRoute: NewsRouteWithChildren,
+  NewsRoute: NewsRoute,
   OurProjectsRoute: OurProjectsRoute,
   OurStoryRoute: OurStoryRoute,
   ProductsRoute: ProductsRoute,
@@ -988,6 +979,7 @@ const rootRouteChildren: RootRouteChildren = {
   InvestorRelationsNominationsRoute: InvestorRelationsNominationsRoute,
   InvestorRelationsStockInformationRoute:
     InvestorRelationsStockInformationRoute,
+  NewsSlugRoute: NewsSlugRoute,
   OurProjectsOilAndGasRoute: OurProjectsOilAndGasRoute,
   OurProjectsPotableWaterRoute: OurProjectsPotableWaterRoute,
   OurStoryAtAGlanceRoute: OurStoryAtAGlanceRoute,

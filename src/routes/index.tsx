@@ -10,6 +10,7 @@ import { Sectors } from "@/components/site/Sectors";
 import { LatestNews } from "@/components/site/LatestNews";
 import { GlobalReach } from "@/components/site/GlobalReach";
 import { Newsletter } from "@/components/site/Newsletter";
+import { listDisclosures } from "@/lib/disclosures";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -28,10 +29,12 @@ export const Route = createFileRoute("/")({
       },
     ],
   }),
+  loader: () => listDisclosures(),
   component: Index,
 });
 
 function Index() {
+  const disclosures = Route.useLoaderData();
   return (
     <div className="bg-background">
       <Header />
@@ -42,7 +45,7 @@ function Index() {
         <Spotlight />
         <WhyEastPipes />
         <Sectors />
-        <LatestNews />
+        <LatestNews items={disclosures} />
         <GlobalReach />
         <Newsletter />
       </main>

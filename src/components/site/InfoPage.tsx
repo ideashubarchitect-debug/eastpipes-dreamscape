@@ -24,7 +24,7 @@ export function InfoPage({
   sub?: string;
   children: ReactNode;
   cta?: { label: string; to: string };
-  stats?: { value: string; label: string }[];
+  stats?: { value: string; label: string; href?: string }[];
 }) {
   return (
     <div className="bg-background">

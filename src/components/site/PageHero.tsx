@@ -8,7 +8,7 @@ type PageHeroProps = {
   align?: "left" | "center";
   children?: ReactNode;
   /** optional stat strip pinned to the bottom of the hero */
-  stats?: { value: string; label: string }[];
+  stats?: { value: string; label: string; href?: string }[];
 };
 
 /**
@@ -67,16 +67,34 @@ export function PageHero({
       {stats && stats.length > 0 && (
         <div className="relative z-10 border-t border-white/15 bg-white/5 backdrop-blur-md">
           <div className="container-wide grid grid-cols-2 divide-x divide-white/10 md:grid-cols-4">
-            {stats.map((s) => (
-              <div key={s.label} className="px-2 py-6 text-center md:py-8">
-                <div className="text-2xl font-semibold tabular-nums text-white md:text-3xl">
-                  {s.value}
+            {stats.map((s) => {
+              const body = (
+                <>
+                  <div className="text-2xl font-semibold tabular-nums text-white md:text-3xl">
+                    {s.value}
+                  </div>
+                  <div className="mt-1 text-[11px] uppercase tracking-widest text-white/55">
+                    {s.label}
+                    {s.href && <span aria-hidden="true"> ↗</span>}
+                  </div>
+                </>
+              );
+              return s.href ? (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block px-2 py-6 text-center transition hover:bg-white/5 md:py-8"
+                >
+                  {body}
+                </a>
+              ) : (
+                <div key={s.label} className="px-2 py-6 text-center md:py-8">
+                  {body}
                 </div>
-                <div className="mt-1 text-[11px] uppercase tracking-widest text-white/55">
-                  {s.label}
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       )}
