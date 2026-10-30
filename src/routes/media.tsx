@@ -102,16 +102,19 @@ function Media() {
             {
               icon: Newspaper,
               t: "Press kit",
+              href: "mailto:info@eastpipes.com?subject=Press%20kit%20request",
               d: "Company fact sheet, boilerplate and approved messaging.",
             },
             {
               icon: Download,
               t: "Logo & brand assets",
+              href: "mailto:info@eastpipes.com?subject=Brand%20assets%20request",
               d: "Official East Pipes logos and brand guidelines.",
             },
             {
               icon: CalendarDays,
               t: "Media enquiries",
+              href: "/contact",
               d: "Reach our communications team for interviews and statements.",
             },
           ].map((r, i) => {
@@ -119,7 +122,7 @@ function Media() {
             return (
               <Reveal key={r.t} delay={((i % 3) + 1) as 1 | 2 | 3}>
                 <a
-                  href="#"
+                  href={r.href}
                   className="group lift flex h-full items-start justify-between gap-4 rounded-2xl border border-border bg-card p-7"
                 >
                   <div>

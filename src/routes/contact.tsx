@@ -1,17 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import {
-  Anchor,
-  Mail,
-  MapPin,
-  Phone,
-  Send,
-  Linkedin,
-  Twitter,
-  Facebook,
-  Instagram,
-  ArrowUpRight,
-} from "lucide-react";
+import { Anchor, Mail, MapPin, Phone, Send, ArrowUpRight } from "lucide-react";
+import { SOCIALS } from "@/lib/social";
 import { InfoPage, Section } from "@/components/site/InfoPage";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Reveal } from "@/components/site/Reveal";
@@ -40,16 +30,6 @@ const departments = [
   { dept: "General Information", email: "info@eastpipes.com" },
   { dept: "Investor Relations", email: "IR@eastpipes.com" },
   { dept: "Careers", email: "careers@eastpipes.com" },
-];
-
-const socials = [
-  {
-    icon: Linkedin,
-    href: "https://www.linkedin.com/company/east-pipes-integrated-company-for-industry/",
-  },
-  { icon: Twitter, href: "https://twitter.com/EastPipes" },
-  { icon: Facebook, href: "#" },
-  { icon: Instagram, href: "#" },
 ];
 
 function Contact() {
@@ -138,13 +118,15 @@ function Contact() {
               </p>
             </div>
             <div className="mt-4 flex gap-3">
-              {socials.map((s, i) => {
+              {SOCIALS.map((s) => {
                 const Icon = s.icon;
                 return (
                   <a
-                    key={i}
+                    key={s.label}
                     href={s.href}
-                    aria-label="Social"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.label}
                     className="flex h-11 w-11 items-center justify-center rounded-full border border-border text-muted-foreground transition hover:border-brand hover:bg-brand hover:text-white"
                   >
                     <Icon className="h-4 w-4" />
