@@ -1,6 +1,10 @@
 import { useState } from "react";
+import { useLanguage } from "@/hooks/use-language";
+import { tr } from "@/lib/i18n";
 
 export function Newsletter() {
+  const { lang } = useLanguage();
+  const T = (en: string) => tr(en, lang);
   const [email, setEmail] = useState("");
   const [done, setDone] = useState(false);
 
@@ -9,10 +13,12 @@ export function Newsletter() {
       <div className="container-wide py-16 grid gap-8 md:grid-cols-2 md:items-center">
         <div>
           <h3 className="text-2xl md:text-3xl font-semibold tracking-tight">
-            Get news &amp; updates from East Pipes
+            {T("Get news & updates from East Pipes")}
           </h3>
           <p className="mt-3 text-white/65 max-w-xl">
-            Project announcements, plant news and engineering insights — delivered occasionally, never spammy.
+            {T(
+              "Project announcements, plant news and engineering insights — delivered occasionally, never spammy.",
+            )}
           </p>
         </div>
         <form
@@ -20,14 +26,15 @@ export function Newsletter() {
             e.preventDefault();
             if (email) setDone(true);
           }}
-          className="flex items-center bg-white rounded-full p-1.5 max-w-xl md:ml-auto w-full"
+          className="flex items-center bg-white rounded-full p-1.5 max-w-xl md:ms-auto w-full"
         >
           <input
             type="email"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder={done ? "Subscribed — thank you" : "Your email"}
+            placeholder={done ? T("Subscribed — thank you") : T("Your email")}
+            aria-label={T("Your email")}
             disabled={done}
             className="flex-1 bg-transparent px-5 py-3 text-ink placeholder:text-ink/50 outline-none"
           />
@@ -36,7 +43,7 @@ export function Newsletter() {
             disabled={done}
             className="rounded-full bg-ink text-white px-6 py-3 text-sm font-medium hover:bg-brand transition disabled:opacity-60"
           >
-            {done ? "Done" : "Sign up"}
+            {done ? T("Done") : T("Sign up")}
           </button>
         </form>
       </div>

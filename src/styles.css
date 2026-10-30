@@ -330,3 +330,19 @@
     transition: none;
   }
 }
+
+/*
+ * Arabic / RTL: text that is still English (pending East Pipes' Arabic copy)
+ * keeps its own direction, so punctuation stays at the end of the sentence
+ * (EPIC feedback V2 item 1: ".Performance"). Arabic text is unaffected.
+ */
+html[dir="rtl"] :is(h1, h2, h3, h4, h5, h6, p, li, dt, dd, td, th, label, blockquote) {
+  unicode-bidi: plaintext;
+}
+html[dir="rtl"] body {
+  font-family: "Noto Kufi Arabic", "Inter", system-ui, sans-serif;
+}
+/* Letter-spacing breaks the joining of Arabic letters. */
+html[dir="rtl"] * {
+  letter-spacing: normal !important;
+}

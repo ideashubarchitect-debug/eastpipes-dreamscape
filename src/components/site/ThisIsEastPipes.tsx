@@ -4,6 +4,8 @@ import { ArrowRight } from "lucide-react";
 import facility from "@/assets/facility-flag.jpg";
 import lab from "@/assets/lab-quality.jpg";
 import spiral from "@/assets/spiral-mill.jpg";
+import { useLanguage } from "@/hooks/use-language";
+import { tr } from "@/lib/i18n";
 
 const tabs = [
   {
@@ -34,19 +36,25 @@ const stats = [
 ];
 
 export function ThisIsEastPipes() {
+  const { lang } = useLanguage();
+  const T = (en: string) => tr(en, lang);
   const [active, setActive] = useState<(typeof tabs)[number]["key"]>("about");
   const current = tabs.find((t) => t.key === active)!;
 
   return (
     <section className="relative bg-ink text-white py-32 overflow-hidden">
       <div className="absolute inset-0 opacity-20">
-        <img src={current.image} alt="" className="h-full w-full object-cover transition-opacity duration-700" />
+        <img
+          src={current.image}
+          alt=""
+          className="h-full w-full object-cover transition-opacity duration-700"
+        />
       </div>
       <div className="absolute inset-0 bg-gradient-to-b from-ink via-ink/85 to-ink" />
 
       <div className="relative container-wide">
         <span className="text-xs uppercase tracking-[0.3em] text-brand font-medium">
-          This is East Pipes
+          {T("This is East Pipes")}
         </span>
 
         <div className="mt-16 grid gap-16 lg:grid-cols-12">
@@ -59,7 +67,7 @@ export function ThisIsEastPipes() {
                   <li key={t.key}>
                     <button
                       onClick={() => setActive(t.key)}
-                      className="group block w-full text-left py-5 border-t border-white/15 transition"
+                      className="group block w-full text-start py-5 border-t border-white/15 transition"
                     >
                       <div
                         className={`h-px w-12 mb-4 transition-all ${
@@ -71,7 +79,7 @@ export function ThisIsEastPipes() {
                           isActive ? "text-brand" : "text-white/60 group-hover:text-white"
                         }`}
                       >
-                        {t.label}
+                        {T(t.label)}
                       </span>
                     </button>
                   </li>
@@ -86,7 +94,7 @@ export function ThisIsEastPipes() {
               <img
                 key={current.key}
                 src={current.image}
-                alt={current.label}
+                alt={T(current.label)}
                 className="absolute inset-0 h-full w-full object-cover animate-fade-up"
               />
               <div className="absolute inset-0 ring-1 ring-white/10" />
@@ -97,23 +105,27 @@ export function ThisIsEastPipes() {
           <div className="lg:col-span-4">
             <div className="border-t border-brand/60 pt-6 grid grid-cols-2 gap-x-6 gap-y-10">
               {stats.map((s) => (
-                <div key={s.l}>
-                  <div className="text-3xl md:text-4xl font-semibold text-brand tracking-tight">{s.v}</div>
-                  <div className="mt-2 text-[11px] uppercase tracking-widest text-white/60">{s.l}</div>
+                <div key={T(s.l)}>
+                  <div className="text-3xl md:text-4xl font-semibold text-brand tracking-tight">
+                    {s.v}
+                  </div>
+                  <div className="mt-2 text-[11px] uppercase tracking-widest text-white/60">
+                    {T(s.l)}
+                  </div>
                 </div>
               ))}
             </div>
 
             <p key={current.key} className="mt-10 text-white/75 leading-relaxed animate-fade-up">
-              {current.body}
+              {T(current.body)}
             </p>
 
             <Link
-              to="/about"
+              to="/our-story"
               className="group mt-10 inline-flex items-center gap-3 text-white border-b border-white/40 pb-2 hover:border-brand hover:text-brand transition"
             >
-              About East Pipes
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              {T("About East Pipes")}
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:-scale-x-100" />
             </Link>
           </div>
         </div>

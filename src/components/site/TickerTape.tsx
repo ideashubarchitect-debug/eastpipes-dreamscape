@@ -2,6 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { TrendingDown, TrendingUp } from "lucide-react";
 import { LISTING, formatNumber, ANALYST, SHOW_ANALYST_RATING } from "@/lib/market";
 import { useStockQuote } from "@/hooks/use-stock-quote";
+import { useLanguage } from "@/hooks/use-language";
+import { tr } from "@/lib/i18n";
 
 /**
  * Slim, always-on scrolling market ticker line ("ticker tape").
@@ -9,28 +11,30 @@ import { useStockQuote } from "@/hooks/use-stock-quote";
  */
 export function TickerTape() {
   const quote = useStockQuote();
+  const { lang } = useLanguage();
+  const T = (en: string) => tr(en, lang);
   const up = (quote?.change ?? 0) >= 0;
   const Trend = up ? TrendingUp : TrendingDown;
 
   const items = [
-    { label: `${LISTING.exchangeShort}: ${LISTING.ticker}`, strong: true },
+    { label: `${T(LISTING.exchangeShort)}: ${LISTING.ticker}`, strong: true },
     // Live price only — no static fallback (omitted until the feed answers).
     ...(quote
       ? [
           {
-            label: `${formatNumber(quote.price)} ${LISTING.currency}`,
+            label: `${formatNumber(quote.price)} ${T(LISTING.currency)}`,
             value: `${up ? "+" : ""}${formatNumber(quote.change)} (${up ? "+" : ""}${formatNumber(quote.changePct)}%)`,
             up,
           },
         ]
       : []),
-    { label: "Annual capacity 500,000 MT" },
-    { label: ">50% Saudi market share" },
+    { label: T("Annual capacity 500,000 MT") },
+    { label: T(">50% Saudi market share") },
     { label: "API 5L · ISO 9001 · ISO 45001 · ISO 14001" },
     ...(SHOW_ANALYST_RATING
       ? [{ label: `${ANALYST.firm}: ${ANALYST.rating} · Target ${ANALYST.target}` }]
       : []),
-    { label: "Supplying Saudi Aramco & SWCC" },
+    { label: T("Supplying Saudi Aramco & SWCC") },
   ];
 
   const Row = () => (

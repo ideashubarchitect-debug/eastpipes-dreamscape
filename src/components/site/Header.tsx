@@ -8,6 +8,7 @@ import { TickerTape } from "./TickerTape";
 import { MEGA_MENU, SIMPLE_NAV, UTILITY_NAV, exploreSlug } from "@/lib/nav";
 import { useLanguage } from "@/hooks/use-language";
 import { SearchDialog } from "./SearchDialog";
+import { tr } from "@/lib/i18n";
 
 type To = LinkProps["to"];
 const to = (p: string) => p as To;
@@ -17,7 +18,8 @@ export function Header({ overlay = true }: { overlay?: boolean }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<number | null>(null);
   const [mobileOpen, setMobileOpen] = useState<string | null>(null);
-  const { toggle: toggleLang, switchLabel } = useLanguage();
+  const { lang, toggle: toggleLang, switchLabel } = useLanguage();
+  const T = (en: string) => tr(en, lang);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -44,7 +46,7 @@ export function Header({ overlay = true }: { overlay?: boolean }) {
             <StockTicker variant="bar" />
           ) : (
             <span className="text-white/50 normal-case tracking-normal text-xs">
-              Listed on the Saudi Exchange (Tadawul) · 1321
+              {T("Listed on the Saudi Exchange (Tadawul) · 1321")}
             </span>
           )}
           <div className="flex items-center gap-6">
@@ -54,7 +56,7 @@ export function Header({ overlay = true }: { overlay?: boolean }) {
                 to={to(u.to)}
                 className={`whitespace-nowrap ${solid ? "text-foreground/60 hover:text-brand" : "text-white/60 hover:text-white"}`}
               >
-                {u.label}
+                {T(u.label)}
               </Link>
             ))}
             <SearchDialog
@@ -62,7 +64,7 @@ export function Header({ overlay = true }: { overlay?: boolean }) {
             />
             <button
               onClick={toggleLang}
-              aria-label="Switch language"
+              aria-label={T("Switch language")}
               className={`flex items-center gap-1.5 transition ${solid ? "text-foreground/60 hover:text-brand" : "text-white/60 hover:text-white"}`}
             >
               <Globe className="h-3 w-3" /> {switchLabel}
@@ -85,7 +87,7 @@ export function Header({ overlay = true }: { overlay?: boolean }) {
 
         <nav className="hidden min-[1400px]:flex items-center gap-4 2xl:gap-6">
           {MEGA_MENU.map((m, idx) => (
-            <div key={m.label} onMouseEnter={() => setActive(idx)}>
+            <div key={T(m.label)} onMouseEnter={() => setActive(idx)}>
               <Link
                 to={to(m.to)}
                 className={`flex items-center gap-1 whitespace-nowrap rounded-md px-2 text-sm font-medium uppercase tracking-wide py-2 transition-colors ${
@@ -98,7 +100,7 @@ export function Header({ overlay = true }: { overlay?: boolean }) {
                     : ""
                 }`}
               >
-                {m.label}
+                {T(m.label)}
                 <ChevronDown
                   className={`h-3.5 w-3.5 transition-transform ${active === idx ? "rotate-180" : ""}`}
                 />
@@ -114,7 +116,7 @@ export function Header({ overlay = true }: { overlay?: boolean }) {
                 solid ? "text-foreground/80 hover:text-brand" : "text-white/80 hover:text-white"
               }`}
             >
-              {n.label}
+              {T(n.label)}
             </Link>
           ))}
         </nav>
@@ -125,8 +127,8 @@ export function Header({ overlay = true }: { overlay?: boolean }) {
             onMouseEnter={() => setActive(null)}
             className="group inline-flex items-center gap-1.5 rounded-full bg-brand px-5 py-2.5 text-sm font-medium text-brand-foreground transition hover:bg-brand/90"
           >
-            Connect with our team
-            <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            {T("Connect with our team")}
+            <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100" />
           </Link>
         </div>
 
@@ -135,7 +137,7 @@ export function Header({ overlay = true }: { overlay?: boolean }) {
           triggerClassName={`md:hidden ms-auto p-2 ${solid ? "text-foreground" : "text-white"}`}
         />
         <button
-          aria-label="Menu"
+          aria-label={T("Menu")}
           onClick={() => setOpen((o) => !o)}
           className={`min-[1400px]:hidden p-2 ${solid ? "text-foreground" : "text-white"}`}
         >
@@ -154,25 +156,25 @@ export function Header({ overlay = true }: { overlay?: boolean }) {
                 className="col-span-4 group rounded-2xl bg-ink p-8 text-white transition"
               >
                 <div className="text-xs uppercase tracking-[0.25em] text-brand">
-                  {MEGA_MENU[active].label}
+                  {T(MEGA_MENU[active].label)}
                 </div>
                 <div className="mt-4 text-2xl font-semibold">
-                  {MEGA_MENU[active].feature!.title}
+                  {T(MEGA_MENU[active].feature!.title)}
                 </div>
                 <p className="mt-3 text-sm leading-relaxed text-white/70">
-                  {MEGA_MENU[active].feature!.text}
+                  {T(MEGA_MENU[active].feature!.text)}
                 </p>
                 <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-brand">
-                  Explore all on one page{" "}
-                  <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  {T("Explore all on one page")}{" "}
+                  <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100" />
                 </span>
               </Link>
             )}
             <div className="col-span-8 grid grid-cols-2 gap-10">
               {MEGA_MENU[active].columns.map((col) => (
-                <div key={col.heading}>
+                <div key={T(col.heading)}>
                   <div className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-                    {col.heading}
+                    {T(col.heading)}
                   </div>
                   <ul className="mt-4 space-y-1">
                     {col.links.map((l) => (
@@ -181,7 +183,7 @@ export function Header({ overlay = true }: { overlay?: boolean }) {
                           to={to(l.to)}
                           className="block rounded-lg px-3 py-2 -mx-3 text-[15px] text-foreground transition hover:bg-secondary hover:text-brand"
                         >
-                          {l.label}
+                          {T(l.label)}
                         </Link>
                       </li>
                     ))}
@@ -202,15 +204,15 @@ export function Header({ overlay = true }: { overlay?: boolean }) {
               onClick={() => setOpen(false)}
               className="block py-3 font-medium uppercase tracking-wide"
             >
-              Home
+              {T("Home")}
             </Link>
             {MEGA_MENU.map((m) => (
-              <div key={m.label} className="border-t border-border">
+              <div key={T(m.label)} className="border-t border-border">
                 <button
                   onClick={() => setMobileOpen((s) => (s === m.label ? null : m.label))}
                   className="flex w-full items-center justify-between py-3 font-medium uppercase tracking-wide"
                 >
-                  {m.label}
+                  {T(m.label)}
                   {mobileOpen === m.label ? (
                     <Minus className="h-4 w-4" />
                   ) : (
@@ -224,14 +226,14 @@ export function Header({ overlay = true }: { overlay?: boolean }) {
                       onClick={() => setOpen(false)}
                       className="block py-2 pl-3 text-sm font-medium text-brand"
                     >
-                      Overview
+                      {T("Overview")}
                     </Link>
                     <Link
                       to={to(`/explore/${exploreSlug(m)}`)}
                       onClick={() => setOpen(false)}
                       className="block py-2 pl-3 text-sm font-medium text-brand"
                     >
-                      Explore all on one page
+                      {T("Explore all on one page")}
                     </Link>
                     {m.columns
                       .flatMap((c) => c.links)
@@ -242,7 +244,7 @@ export function Header({ overlay = true }: { overlay?: boolean }) {
                           onClick={() => setOpen(false)}
                           className="block py-2 pl-3 text-sm text-muted-foreground"
                         >
-                          {l.label}
+                          {T(l.label)}
                         </Link>
                       ))}
                   </div>
@@ -256,7 +258,7 @@ export function Header({ overlay = true }: { overlay?: boolean }) {
                 onClick={() => setOpen(false)}
                 className="block border-t border-border py-3 font-medium uppercase tracking-wide"
               >
-                {n.label}
+                {T(n.label)}
               </Link>
             ))}
             <Link
@@ -264,7 +266,7 @@ export function Header({ overlay = true }: { overlay?: boolean }) {
               onClick={() => setOpen(false)}
               className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-full bg-brand text-brand-foreground px-5 py-2.5 text-sm font-medium"
             >
-              Connect with our team <ArrowUpRight className="h-4 w-4" />
+              {T("Connect with our team")} <ArrowUpRight className="h-4 w-4" />
             </Link>
             <button
               onClick={toggleLang}

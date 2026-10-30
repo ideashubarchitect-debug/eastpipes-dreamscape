@@ -2,6 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import lab from "@/assets/lab-quality.jpg";
 import pipeInterior from "@/assets/pipe-interior.jpg";
+import { useLanguage } from "@/hooks/use-language";
+import { tr } from "@/lib/i18n";
 
 const blocks = [
   {
@@ -23,26 +25,36 @@ const blocks = [
 ];
 
 export function Spotlight() {
+  const { lang } = useLanguage();
+  const T = (en: string) => tr(en, lang);
   return (
     <>
       {/* light block */}
       <section className="bg-background py-28">
         <div className="container-wide grid gap-16 md:grid-cols-2 items-center">
           <div className="relative aspect-[4/3] overflow-hidden">
-            <img src={blocks[0].image} alt={blocks[0].title} className="h-full w-full object-cover" />
+            <img
+              src={blocks[0].image}
+              alt={T(blocks[0].title)}
+              className="h-full w-full object-cover"
+            />
           </div>
           <div>
-            <span className="text-xs uppercase tracking-[0.3em] text-brand font-medium">{blocks[0].eyebrow}</span>
+            <span className="text-xs uppercase tracking-[0.3em] text-brand font-medium">
+              {T(blocks[0].eyebrow)}
+            </span>
             <h3 className="mt-5 text-3xl md:text-5xl font-semibold leading-[1.05] text-ink text-balance">
-              {blocks[0].title}
+              {T(blocks[0].title)}
             </h3>
-            <p className="mt-6 text-lg text-muted-foreground leading-relaxed">{blocks[0].body}</p>
+            <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
+              {T(blocks[0].body)}
+            </p>
             <Link
-              to="/about"
+              to="/sustainability/quality-hse-policy"
               className="mt-8 inline-flex items-center gap-2 rounded-full border border-ink/20 px-6 py-3 text-sm font-medium hover:bg-ink hover:text-white transition"
             >
-              {blocks[0].cta}
-              <ArrowRight className="h-4 w-4" />
+              {T(blocks[0].cta)}
+              <ArrowRight className="h-4 w-4 rtl:-scale-x-100" />
             </Link>
           </div>
         </div>
@@ -52,20 +64,26 @@ export function Spotlight() {
       <section className="bg-ink text-white py-28">
         <div className="container-wide grid gap-16 md:grid-cols-2 items-center">
           <div className="md:order-2 relative aspect-[4/3] overflow-hidden">
-            <img src={blocks[1].image} alt={blocks[1].title} className="h-full w-full object-cover" />
+            <img
+              src={blocks[1].image}
+              alt={T(blocks[1].title)}
+              className="h-full w-full object-cover"
+            />
           </div>
           <div>
-            <span className="text-xs uppercase tracking-[0.3em] text-brand font-medium">{blocks[1].eyebrow}</span>
+            <span className="text-xs uppercase tracking-[0.3em] text-brand font-medium">
+              {T(blocks[1].eyebrow)}
+            </span>
             <h3 className="mt-5 text-3xl md:text-5xl font-semibold leading-[1.05] text-balance">
-              {blocks[1].title}
+              {T(blocks[1].title)}
             </h3>
-            <p className="mt-6 text-lg text-white/70 leading-relaxed">{blocks[1].body}</p>
+            <p className="mt-6 text-lg text-white/70 leading-relaxed">{T(blocks[1].body)}</p>
             <Link
-              to="/products"
+              to="/what-we-do/products-and-services"
               className="mt-8 inline-flex items-center gap-2 rounded-full bg-white text-ink px-6 py-3 text-sm font-medium hover:bg-brand hover:text-white transition"
             >
-              {blocks[1].cta}
-              <ArrowRight className="h-4 w-4" />
+              {T(blocks[1].cta)}
+              <ArrowRight className="h-4 w-4 rtl:-scale-x-100" />
             </Link>
           </div>
         </div>
