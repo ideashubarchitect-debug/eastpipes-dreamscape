@@ -54,10 +54,10 @@ function CmsPage() {
       <Header />
       <main className="brand-theme">
         <PageHero
-          image={page.featuredImage ?? heroFallback}
+          image={page.heroImage ?? page.featuredImage ?? heroFallback}
           eyebrow={t("East Pipes", "أنابيب الشرق")}
-          title={page.title}
-          sub={page.excerpt || undefined}
+          title={page.heroHeading || page.title}
+          sub={page.heroSubheading || page.excerpt || undefined}
         />
         <section className="py-16 md:py-24">
           <div className="container-wide max-w-3xl">

@@ -37,6 +37,10 @@ export type WpPage = {
   excerpt: string;
   blocks: WpBlock[];
   featuredImage?: string;
+  /** ACF "Page Content" hero fields (optional overrides for the route). */
+  heroHeading?: string;
+  heroSubheading?: string;
+  heroImage?: string;
   /** ISO timestamp of the last WordPress edit. */
   modified: string;
 };
@@ -51,6 +55,12 @@ type WpRawPage = {
   title?: { rendered?: string };
   excerpt?: { rendered?: string };
   content?: { rendered?: string };
+  acf?: {
+    hero_heading?: string;
+    hero_subheading?: string;
+    hero_image?: string;
+    body?: string;
+  };
   _embedded?: { "wp:featuredmedia"?: Array<{ source_url?: string; alt_text?: string }> };
 };
 
@@ -165,14 +175,20 @@ export function wpHtmlToBlocks(html: string): WpBlock[] {
 /* ------------------------------ data loading ------------------------------ */
 
 function mapPage(raw: WpRawPage, lang: WpLang): WpPage {
+  const acf = raw.acf ?? {};
+  // Prefer the ACF body (WYSIWYG) when present; else the page's main content.
+  const bodyHtml = acf.body?.trim() ? acf.body : (raw.content?.rendered ?? "");
   return {
     id: raw.id,
     slug: raw.slug,
     lang,
     title: text(raw.title?.rendered ?? ""),
     excerpt: text(raw.excerpt?.rendered ?? ""),
-    blocks: wpHtmlToBlocks(raw.content?.rendered ?? ""),
+    blocks: wpHtmlToBlocks(bodyHtml),
     featuredImage: raw._embedded?.["wp:featuredmedia"]?.[0]?.source_url,
+    heroHeading: acf.hero_heading?.trim() || undefined,
+    heroSubheading: acf.hero_subheading?.trim() || undefined,
+    heroImage: acf.hero_image?.trim() || undefined,
     modified: raw.modified,
   };
 }

@@ -4,6 +4,7 @@ import logo from "@/assets/east-pipes-logo.png";
 import { SOCIALS } from "@/lib/social";
 import { SAUDI_EXCHANGE } from "@/lib/news";
 import { useLanguage } from "@/hooks/use-language";
+import { useSiteContent } from "@/hooks/use-site-content";
 
 type FooterLink = { en: string; ar: string; to: LinkProps["to"] };
 
@@ -64,6 +65,8 @@ const cols: { en: string; ar: string; links: FooterLink[] }[] = [
 
 export function Footer() {
   const { t } = useLanguage();
+  // CMS overrides (WordPress "Site Settings"); fall back to built-in copy.
+  const site = useSiteContent();
   return (
     <footer className="bg-ink text-white">
       <div className="container-wide pt-20 pb-10">
@@ -71,19 +74,20 @@ export function Footer() {
           <div className="md:col-span-4">
             <img src={logo} alt="East Pipes" className="h-10 w-auto brightness-0 invert mb-6" />
             <p className="max-w-md text-white/65 leading-relaxed">
-              {t(
-                "Engineering strength. Building tomorrow. World-class steel pipe solutions powering industries across 50+ countries.",
-                "هندسة القوة وبناء المستقبل. حلول أنابيب فولاذية عالمية المستوى تخدم الصناعات في أكثر من 50 دولة.",
-              )}
+              {site.footerTagline ||
+                t(
+                  "Engineering strength. Building tomorrow. World-class steel pipe solutions powering industries across 50+ countries.",
+                  "هندسة القوة وبناء المستقبل. حلول أنابيب فولاذية عالمية المستوى تخدم الصناعات في أكثر من 50 دولة.",
+                )}
             </p>
             <div className="mt-8">
               <div className="text-xs uppercase tracking-[0.3em] text-white/45 mb-3">
                 {t("Headquarters", "المقر الرئيسي")}
               </div>
               <p className="text-white/75 leading-relaxed">
-                {t("Second Industrial City", "المدينة الصناعية الثانية")}
+                {site.hqLine1 || t("Second Industrial City", "المدينة الصناعية الثانية")}
                 <br />
-                {t("Dammam, Kingdom of Saudi Arabia", "الدمام، المملكة العربية السعودية")}
+                {site.hqLine2 || t("Dammam, Kingdom of Saudi Arabia", "الدمام، المملكة العربية السعودية")}
               </p>
             </div>
             <a
@@ -142,10 +146,15 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="container-wide py-5 text-xs text-white/45">
           © {new Date().getFullYear()}{" "}
-          {t(
-            "East Pipes Integrated Company for Industry. All rights reserved.",
-            "شركة أنابيب الشرق المتكاملة للصناعة. جميع الحقوق محفوظة.",
-          )}
+          {site.companyLegalName
+            ? t(
+                `${site.companyLegalName}. All rights reserved.`,
+                `${site.companyLegalName}. جميع الحقوق محفوظة.`,
+              )
+            : t(
+                "East Pipes Integrated Company for Industry. All rights reserved.",
+                "شركة أنابيب الشرق المتكاملة للصناعة. جميع الحقوق محفوظة.",
+              )}
         </div>
       </div>
     </footer>

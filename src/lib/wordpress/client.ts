@@ -13,8 +13,9 @@
  *   WP_APP_PASSWORD  Application Password for WP_USER (Users → Profile →
  *                    Application Passwords). Optional, see above.
  *
- * Requests use the `?rest_route=` form rather than `/wp-json/...` so they work
- * even before pretty permalinks are enabled on a fresh WordPress install.
+ * Requests use the canonical `/wp-json/...` path. The headless mu-plugin
+ * enables pretty permalinks, so this is stable; if a lookup fails we retry with
+ * the `?rest_route=` form, which also works before permalinks are flushed.
  *
  * Published content is public and needs no auth. When WP_URL is unset, every
  * call returns null so callers fall back to the site's built-in content.
@@ -56,18 +57,31 @@ function authHeader(user?: string, appPassword?: string): Record<string, string>
 
 export type WpParams = Record<string, string | number | boolean>;
 
-/** Builds `${base}/?rest_route=/wp/v2/...&k=v` (rest_route path kept raw). */
-function buildUrl(base: string, route: string, params: WpParams): string {
-  const parts = [`rest_route=${route}`];
+function queryString(params: WpParams): string {
+  const parts: string[] = [];
   for (const [k, v] of Object.entries(params)) {
     parts.push(`${encodeURIComponent(k)}=${encodeURIComponent(String(v))}`);
   }
-  return `${base}/?${parts.join("&")}`;
+  return parts.length ? `?${parts.join("&")}` : "";
+}
+
+/** Canonical pretty-permalink URL: `${base}/wp-json/wp/v2/...?k=v`. */
+function prettyUrl(base: string, route: string, params: WpParams): string {
+  return `${base}/wp-json${route}${queryString(params)}`;
+}
+
+/** Fallback URL for installs without pretty permalinks: `${base}/?rest_route=...`. */
+function restRouteUrl(base: string, route: string, params: WpParams): string {
+  const extra = Object.entries(params)
+    .map(([k, v]) => `&${encodeURIComponent(k)}=${encodeURIComponent(String(v))}`)
+    .join("");
+  return `${base}/?rest_route=${route}${extra}`;
 }
 
 /**
  * GETs a WordPress REST route and returns parsed JSON, or null on any failure
- * (unconfigured, network error, timeout, non-2xx).
+ * (unconfigured, network error, timeout, non-2xx). Tries the canonical
+ * /wp-json path first, then the ?rest_route= fallback.
  *
  * @param route  REST route path, e.g. "/wp/v2/pages"
  * @param params query parameters, e.g. { slug: "about", _embed: 1 }
@@ -81,18 +95,19 @@ export async function wpFetch<T>(
   const { base, user, appPassword } = config();
   if (!base) return null;
 
-  try {
-    const res = await fetch(buildUrl(base, route, params), {
-      headers: {
-        Accept: "application/json",
-        "User-Agent": "EastPipesSite/1.0",
-        ...(opts.auth ? authHeader(user, appPassword) : {}),
-      },
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-    });
-    if (!res.ok) return null;
-    return (await res.json()) as T;
-  } catch {
-    return null;
+  const headers = {
+    Accept: "application/json",
+    "User-Agent": "EastPipesSite/1.0",
+    ...(opts.auth ? authHeader(user, appPassword) : {}),
+  };
+
+  for (const url of [prettyUrl(base, route, params), restRouteUrl(base, route, params)]) {
+    try {
+      const res = await fetch(url, { headers, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
+      if (res.ok) return (await res.json()) as T;
+    } catch {
+      // try the next URL form
+    }
   }
+  return null;
 }
