@@ -25,6 +25,7 @@ import { Route as GovernanceRouteImport } from './routes/governance'
 import { Route as GetQuoteRouteImport } from './routes/get-quote'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CareerRouteImport } from './routes/career'
+import { Route as BlogRouteImport } from './routes/blog'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as WhatWeDoProductsAndServicesRouteImport } from './routes/what-we-do_.products-and-services'
@@ -49,6 +50,7 @@ import { Route as InvestorRelationsDisclaimerRouteImport } from './routes/invest
 import { Route as InvestorRelationsAnalystCoverageRouteImport } from './routes/investor-relations_.analyst-coverage'
 import { Route as ExploreSectionRouteImport } from './routes/explore.$section'
 import { Route as CmsSlugRouteImport } from './routes/cms.$slug'
+import { Route as BlogSlugRouteImport } from './routes/blog_.$slug'
 import { Route as WhatWeDoProductsAndServicesHsawPipesRouteImport } from './routes/what-we-do_.products-and-services_.hsaw-pipes'
 import { Route as WhatWeDoProductsAndServicesDoubleJointingRouteImport } from './routes/what-we-do_.products-and-services_.double-jointing'
 import { Route as WhatWeDoProductsAndServicesCoatingRouteImport } from './routes/what-we-do_.products-and-services_.coating'
@@ -134,6 +136,11 @@ const ContactRoute = ContactRouteImport.update({
 const CareerRoute = CareerRouteImport.update({
   id: '/career',
   path: '/career',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogRoute = BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -268,6 +275,11 @@ const CmsSlugRoute = CmsSlugRouteImport.update({
   path: '/cms/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog_/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WhatWeDoProductsAndServicesHsawPipesRoute =
   WhatWeDoProductsAndServicesHsawPipesRouteImport.update({
     id: '/what-we-do_/products-and-services_/hsaw-pipes',
@@ -307,6 +319,7 @@ const OurStoryLeadershipBodRoute = OurStoryLeadershipBodRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/blog': typeof BlogRoute
   '/career': typeof CareerRoute
   '/contact': typeof ContactRoute
   '/get-quote': typeof GetQuoteRoute
@@ -323,6 +336,7 @@ export interface FileRoutesByFullPath {
   '/sustainability': typeof SustainabilityRoute
   '/vendors': typeof VendorsRoute
   '/what-we-do': typeof WhatWeDoRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/cms/$slug': typeof CmsSlugRoute
   '/explore/$section': typeof ExploreSectionRoute
   '/investor-relations/analyst-coverage': typeof InvestorRelationsAnalystCoverageRoute
@@ -355,6 +369,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/blog': typeof BlogRoute
   '/career': typeof CareerRoute
   '/contact': typeof ContactRoute
   '/get-quote': typeof GetQuoteRoute
@@ -371,6 +386,7 @@ export interface FileRoutesByTo {
   '/sustainability': typeof SustainabilityRoute
   '/vendors': typeof VendorsRoute
   '/what-we-do': typeof WhatWeDoRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/cms/$slug': typeof CmsSlugRoute
   '/explore/$section': typeof ExploreSectionRoute
   '/investor-relations/analyst-coverage': typeof InvestorRelationsAnalystCoverageRoute
@@ -404,6 +420,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/blog': typeof BlogRoute
   '/career': typeof CareerRoute
   '/contact': typeof ContactRoute
   '/get-quote': typeof GetQuoteRoute
@@ -420,6 +437,7 @@ export interface FileRoutesById {
   '/sustainability': typeof SustainabilityRoute
   '/vendors': typeof VendorsRoute
   '/what-we-do': typeof WhatWeDoRoute
+  '/blog_/$slug': typeof BlogSlugRoute
   '/cms/$slug': typeof CmsSlugRoute
   '/explore/$section': typeof ExploreSectionRoute
   '/investor-relations_/analyst-coverage': typeof InvestorRelationsAnalystCoverageRoute
@@ -454,6 +472,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/blog'
     | '/career'
     | '/contact'
     | '/get-quote'
@@ -470,6 +489,7 @@ export interface FileRouteTypes {
     | '/sustainability'
     | '/vendors'
     | '/what-we-do'
+    | '/blog/$slug'
     | '/cms/$slug'
     | '/explore/$section'
     | '/investor-relations/analyst-coverage'
@@ -502,6 +522,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/blog'
     | '/career'
     | '/contact'
     | '/get-quote'
@@ -518,6 +539,7 @@ export interface FileRouteTypes {
     | '/sustainability'
     | '/vendors'
     | '/what-we-do'
+    | '/blog/$slug'
     | '/cms/$slug'
     | '/explore/$section'
     | '/investor-relations/analyst-coverage'
@@ -550,6 +572,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/blog'
     | '/career'
     | '/contact'
     | '/get-quote'
@@ -566,6 +589,7 @@ export interface FileRouteTypes {
     | '/sustainability'
     | '/vendors'
     | '/what-we-do'
+    | '/blog_/$slug'
     | '/cms/$slug'
     | '/explore/$section'
     | '/investor-relations_/analyst-coverage'
@@ -599,6 +623,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  BlogRoute: typeof BlogRoute
   CareerRoute: typeof CareerRoute
   ContactRoute: typeof ContactRoute
   GetQuoteRoute: typeof GetQuoteRoute
@@ -615,6 +640,7 @@ export interface RootRouteChildren {
   SustainabilityRoute: typeof SustainabilityRoute
   VendorsRoute: typeof VendorsRoute
   WhatWeDoRoute: typeof WhatWeDoRoute
+  BlogSlugRoute: typeof BlogSlugRoute
   CmsSlugRoute: typeof CmsSlugRoute
   ExploreSectionRoute: typeof ExploreSectionRoute
   InvestorRelationsAnalystCoverageRoute: typeof InvestorRelationsAnalystCoverageRoute
@@ -757,6 +783,13 @@ declare module '@tanstack/react-router' {
       path: '/career'
       fullPath: '/career'
       preLoaderRoute: typeof CareerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog': {
+      id: '/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -927,6 +960,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CmsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog_/$slug': {
+      id: '/blog_/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/what-we-do_/products-and-services_/hsaw-pipes': {
       id: '/what-we-do_/products-and-services_/hsaw-pipes'
       path: '/what-we-do/products-and-services/hsaw-pipes'
@@ -975,6 +1015,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  BlogRoute: BlogRoute,
   CareerRoute: CareerRoute,
   ContactRoute: ContactRoute,
   GetQuoteRoute: GetQuoteRoute,
@@ -991,6 +1032,7 @@ const rootRouteChildren: RootRouteChildren = {
   SustainabilityRoute: SustainabilityRoute,
   VendorsRoute: VendorsRoute,
   WhatWeDoRoute: WhatWeDoRoute,
+  BlogSlugRoute: BlogSlugRoute,
   CmsSlugRoute: CmsSlugRoute,
   ExploreSectionRoute: ExploreSectionRoute,
   InvestorRelationsAnalystCoverageRoute: InvestorRelationsAnalystCoverageRoute,
