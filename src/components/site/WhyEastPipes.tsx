@@ -1,6 +1,7 @@
 import { Crosshair, Settings, ShieldCheck, TrendingUp } from "lucide-react";
 import manufacturing from "@/assets/hero-manufacturing.png";
 import { useLanguage } from "@/hooks/use-language";
+import { useHomeContent, pick } from "@/hooks/use-home-content";
 import { tr } from "@/lib/i18n";
 
 const pillars = [
@@ -29,6 +30,14 @@ const pillars = [
 export function WhyEastPipes() {
   const { lang } = useLanguage();
   const T = (en: string) => tr(en, lang);
+  const home = useHomeContent();
+  const eyebrow = pick(home?.whyEyebrow, T("Why East Pipes"));
+  const heading = pick(home?.whyHeading, T("Four pillars behind every pipe we ship."));
+  const mergedPillars = pillars.map((p, idx) => ({
+    ...p,
+    title: pick(home?.whyPillars?.[idx]?.title, T(p.title)),
+    desc: pick(home?.whyPillars?.[idx]?.desc, T(p.desc)),
+  }));
   return (
     <section className="relative py-32 bg-ink text-white overflow-hidden">
       <img
@@ -41,21 +50,21 @@ export function WhyEastPipes() {
       <div className="relative container-wide">
         <div className="max-w-2xl">
           <span className="text-xs uppercase tracking-[0.3em] text-brand font-medium">
-            {T("Why East Pipes")}
+            {eyebrow}
           </span>
           <h2 className="mt-5 text-4xl md:text-5xl font-semibold leading-[1.05] text-balance">
-            {T("Four pillars behind every pipe we ship.")}
+            {heading}
           </h2>
         </div>
 
         <div className="mt-20 grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
-          {pillars.map((p) => (
-            <div key={T(p.title)} className="group">
+          {mergedPillars.map((p) => (
+            <div key={p.title} className="group">
               <div className="h-14 w-14 rounded-md border border-white/15 bg-white/5 flex items-center justify-center group-hover:border-brand transition">
                 <p.icon className="h-6 w-6 text-brand" />
               </div>
-              <h3 className="mt-6 text-xl font-semibold">{T(p.title)}</h3>
-              <p className="mt-3 text-white/65 leading-relaxed">{T(p.desc)}</p>
+              <h3 className="mt-6 text-xl font-semibold">{p.title}</h3>
+              <p className="mt-3 text-white/65 leading-relaxed">{p.desc}</p>
             </div>
           ))}
         </div>

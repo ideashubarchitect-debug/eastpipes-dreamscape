@@ -1,10 +1,17 @@
 import { useState } from "react";
 import { useLanguage } from "@/hooks/use-language";
+import { useHomeContent, pick } from "@/hooks/use-home-content";
 import { tr } from "@/lib/i18n";
 
 export function Newsletter() {
   const { lang } = useLanguage();
   const T = (en: string) => tr(en, lang);
+  const home = useHomeContent();
+  const heading = pick(home?.newsletterHeading, T("Get news & updates from East Pipes"));
+  const body = pick(
+    home?.newsletterBody,
+    T("Project announcements, plant news and engineering insights — delivered occasionally, never spammy."),
+  );
   const [email, setEmail] = useState("");
   const [done, setDone] = useState(false);
 
@@ -12,14 +19,8 @@ export function Newsletter() {
     <section className="bg-ink text-white border-t border-white/10">
       <div className="container-wide py-16 grid gap-8 md:grid-cols-2 md:items-center">
         <div>
-          <h3 className="text-2xl md:text-3xl font-semibold tracking-tight">
-            {T("Get news & updates from East Pipes")}
-          </h3>
-          <p className="mt-3 text-white/65 max-w-xl">
-            {T(
-              "Project announcements, plant news and engineering insights — delivered occasionally, never spammy.",
-            )}
-          </p>
+          <h3 className="text-2xl md:text-3xl font-semibold tracking-tight">{heading}</h3>
+          <p className="mt-3 text-white/65 max-w-xl">{body}</p>
         </div>
         <form
           onSubmit={(e) => {

@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/hooks/use-language";
+import { useHomeContent, pick } from "@/hooks/use-home-content";
 import { tr } from "@/lib/i18n";
 
 const sectors = [
@@ -33,32 +34,43 @@ const sectors = [
 export function Sectors() {
   const { lang } = useLanguage();
   const T = (en: string) => tr(en, lang);
+  const home = useHomeContent();
+  const eyebrow = pick(home?.sectorsEyebrow, T("A network in motion"));
+  const heading = pick(
+    home?.sectorsHeading,
+    T("East Pipes is enabled by an ecosystem of sectors, mills and partners."),
+  );
+  const mergedSectors = sectors.map((s, idx) => ({
+    ...s,
+    name: pick(home?.sectorsItems?.[idx]?.name, T(s.name)),
+    desc: pick(home?.sectorsItems?.[idx]?.desc, T(s.desc)),
+  }));
   return (
     <section className="py-32 bg-background">
       <div className="container-wide">
         <span className="text-xs uppercase tracking-[0.3em] text-brand font-medium">
-          {T("A network in motion")}
+          {eyebrow}
         </span>
         <h2 className="mt-4 max-w-3xl text-3xl md:text-5xl font-semibold leading-[1.05] text-ink text-balance">
-          {T("East Pipes is enabled by an ecosystem of sectors, mills and partners.")}
+          {heading}
         </h2>
 
         <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {sectors.map((s) => (
+          {mergedSectors.map((s) => (
             <Link
-              key={T(s.name)}
+              key={s.name}
               to="/products"
               className="group relative block aspect-[3/4] overflow-hidden bg-ink"
             >
               <img
                 src={s.image}
-                alt={T(s.name)}
+                alt={s.name}
                 className="absolute inset-0 h-full w-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
               <div className="relative h-full p-6 flex flex-col justify-end text-white">
-                <h3 className="text-xl font-semibold">{T(s.name)}</h3>
-                <p className="mt-2 text-sm text-white/75 leading-relaxed">{T(s.desc)}</p>
+                <h3 className="text-xl font-semibold">{s.name}</h3>
+                <p className="mt-2 text-sm text-white/75 leading-relaxed">{s.desc}</p>
                 <ArrowUpRight className="mt-4 h-5 w-5 text-white/70 group-hover:text-brand transition" />
               </div>
             </Link>

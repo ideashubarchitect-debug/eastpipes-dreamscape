@@ -5,6 +5,7 @@ import facility from "@/assets/facility-flag.jpg";
 import lab from "@/assets/lab-quality.jpg";
 import spiral from "@/assets/spiral-mill.jpg";
 import { useLanguage } from "@/hooks/use-language";
+import { useHomeContent, pick } from "@/hooks/use-home-content";
 import { tr } from "@/lib/i18n";
 
 const tabs = [
@@ -38,8 +39,20 @@ const stats = [
 export function ThisIsEastPipes() {
   const { lang } = useLanguage();
   const T = (en: string) => tr(en, lang);
+  const home = useHomeContent();
   const [active, setActive] = useState<(typeof tabs)[number]["key"]>("about");
-  const current = tabs.find((t) => t.key === active)!;
+  const mergedTabs = tabs.map((tb, idx) => ({
+    key: tb.key,
+    image: tb.image,
+    label: pick(home?.aboutTabs?.[idx]?.label, T(tb.label)),
+    body: pick(home?.aboutTabs?.[idx]?.body, T(tb.body)),
+  }));
+  const mergedStats = stats.map((st, idx) => ({
+    v: pick(home?.aboutStats?.[idx]?.value, st.v),
+    l: pick(home?.aboutStats?.[idx]?.label, T(st.l)),
+  }));
+  const current = mergedTabs.find((x) => x.key === active)!;
+  const aboutEyebrow = pick(home?.aboutEyebrow, T("This is East Pipes"));
 
   return (
     <section className="relative bg-ink text-white py-32 overflow-hidden">
@@ -54,14 +67,14 @@ export function ThisIsEastPipes() {
 
       <div className="relative container-wide">
         <span className="text-xs uppercase tracking-[0.3em] text-brand font-medium">
-          {T("This is East Pipes")}
+          {aboutEyebrow}
         </span>
 
         <div className="mt-16 grid gap-16 lg:grid-cols-12">
           {/* Tabs */}
           <div className="lg:col-span-3">
             <ul className="space-y-1">
-              {tabs.map((t) => {
+              {mergedTabs.map((t) => {
                 const isActive = t.key === active;
                 return (
                   <li key={t.key}>
@@ -79,7 +92,7 @@ export function ThisIsEastPipes() {
                           isActive ? "text-brand" : "text-white/60 group-hover:text-white"
                         }`}
                       >
-                        {T(t.label)}
+                        {t.label}
                       </span>
                     </button>
                   </li>
@@ -94,7 +107,7 @@ export function ThisIsEastPipes() {
               <img
                 key={current.key}
                 src={current.image}
-                alt={T(current.label)}
+                alt={current.label}
                 className="absolute inset-0 h-full w-full object-cover animate-fade-up"
               />
               <div className="absolute inset-0 ring-1 ring-white/10" />
@@ -104,20 +117,20 @@ export function ThisIsEastPipes() {
           {/* Stats + body */}
           <div className="lg:col-span-4">
             <div className="border-t border-brand/60 pt-6 grid grid-cols-2 gap-x-6 gap-y-10">
-              {stats.map((s) => (
-                <div key={T(s.l)}>
+              {mergedStats.map((s) => (
+                <div key={s.l}>
                   <div className="text-3xl md:text-4xl font-semibold text-brand tracking-tight">
                     {s.v}
                   </div>
                   <div className="mt-2 text-[11px] uppercase tracking-widest text-white/60">
-                    {T(s.l)}
+                    {s.l}
                   </div>
                 </div>
               ))}
             </div>
 
             <p key={current.key} className="mt-10 text-white/75 leading-relaxed animate-fade-up">
-              {T(current.body)}
+              {current.body}
             </p>
 
             <Link

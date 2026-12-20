@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import lab from "@/assets/lab-quality.jpg";
 import pipeInterior from "@/assets/pipe-interior.jpg";
 import { useLanguage } from "@/hooks/use-language";
+import { useHomeContent, pick } from "@/hooks/use-home-content";
 import { tr } from "@/lib/i18n";
 
 const blocks = [
@@ -27,6 +28,12 @@ const blocks = [
 export function Spotlight() {
   const { lang } = useLanguage();
   const T = (en: string) => tr(en, lang);
+  const home = useHomeContent();
+  const b = blocks.map((d, idx) => ({
+    eyebrow: pick(home?.spotlightBlocks?.[idx]?.eyebrow, T(d.eyebrow)),
+    title: pick(home?.spotlightBlocks?.[idx]?.title, T(d.title)),
+    body: pick(home?.spotlightBlocks?.[idx]?.body, T(d.body)),
+  }));
   return (
     <>
       {/* light block */}
@@ -35,19 +42,19 @@ export function Spotlight() {
           <div className="relative aspect-[4/3] overflow-hidden">
             <img
               src={blocks[0].image}
-              alt={T(blocks[0].title)}
+              alt={b[0].title}
               className="h-full w-full object-cover"
             />
           </div>
           <div>
             <span className="text-xs uppercase tracking-[0.3em] text-brand font-medium">
-              {T(blocks[0].eyebrow)}
+              {b[0].eyebrow}
             </span>
             <h3 className="mt-5 text-3xl md:text-5xl font-semibold leading-[1.05] text-ink text-balance">
-              {T(blocks[0].title)}
+              {b[0].title}
             </h3>
             <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
-              {T(blocks[0].body)}
+              {b[0].body}
             </p>
             <Link
               to="/sustainability/quality-hse-policy"
@@ -66,18 +73,18 @@ export function Spotlight() {
           <div className="md:order-2 relative aspect-[4/3] overflow-hidden">
             <img
               src={blocks[1].image}
-              alt={T(blocks[1].title)}
+              alt={b[1].title}
               className="h-full w-full object-cover"
             />
           </div>
           <div>
             <span className="text-xs uppercase tracking-[0.3em] text-brand font-medium">
-              {T(blocks[1].eyebrow)}
+              {b[1].eyebrow}
             </span>
             <h3 className="mt-5 text-3xl md:text-5xl font-semibold leading-[1.05] text-balance">
-              {T(blocks[1].title)}
+              {b[1].title}
             </h3>
-            <p className="mt-6 text-lg text-white/70 leading-relaxed">{T(blocks[1].body)}</p>
+            <p className="mt-6 text-lg text-white/70 leading-relaxed">{b[1].body}</p>
             <Link
               to="/what-we-do/products-and-services"
               className="mt-8 inline-flex items-center gap-2 rounded-full bg-white text-ink px-6 py-3 text-sm font-medium hover:bg-brand hover:text-white transition"

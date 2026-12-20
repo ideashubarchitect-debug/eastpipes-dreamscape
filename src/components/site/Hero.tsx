@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, type LinkProps } from "@tanstack/react-router";
 import { useLanguage } from "@/hooks/use-language";
+import { useHomeContent, pick } from "@/hooks/use-home-content";
 import { ArrowRight } from "lucide-react";
 import banner from "@/assets/hero-banner.png";
 import facility from "@/assets/hero-facility.png";
@@ -61,7 +62,12 @@ const slides: Slide[] = [
 export function Hero() {
   const [i, setI] = useState(0);
   const { lang, t } = useLanguage();
+  const home = useHomeContent();
   const slide = slides[i];
+  const cms = home?.heroSlides?.[i];
+  const eyebrow = pick(cms?.eyebrow, slide.eyebrow[lang]);
+  const title = pick(cms?.title, slide.title[lang]);
+  const sub = pick(cms?.sub, slide.sub[lang]);
 
   useEffect(() => {
     const t = setInterval(() => setI((p) => (p + 1) % slides.length), 7000);
@@ -90,13 +96,13 @@ export function Hero() {
       <div className="relative z-10 h-full container-wide flex flex-col justify-end pt-44 pb-20 md:pb-24">
         <div key={i} className="max-w-3xl animate-fade-up">
           <span className="inline-block text-xs md:text-sm uppercase tracking-[0.3em] text-brand font-medium mb-5">
-            {slide.eyebrow[lang]}
+            {eyebrow}
           </span>
           <h1 className="text-white text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold leading-[1] text-balance">
-            {slide.title[lang]}
+            {title}
           </h1>
           <p className="mt-6 text-white/80 text-base md:text-lg max-w-xl leading-relaxed">
-            {slide.sub[lang]}
+            {sub}
           </p>
           <Link
             to={slide.cta.to}
