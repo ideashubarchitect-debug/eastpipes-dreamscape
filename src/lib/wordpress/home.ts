@@ -42,12 +42,10 @@ const s = (v: unknown): string => (typeof v === "string" ? v.trim() : "");
 const rows = (v: unknown): Record<string, unknown>[] =>
   Array.isArray(v) ? (v as Record<string, unknown>[]) : [];
 
-type RawPage = { acf?: Record<string, unknown> };
-
 export const getHomeContent = createServerFn({ method: "GET" }).handler(
   async (): Promise<HomeContent | null> => {
-    const arr = await wpFetch<RawPage[]>("/wp/v2/pages", { slug: "home" });
-    const acf = arr?.[0]?.acf;
+    // Custom route (not /wp/v2) so it isn't served from the host's REST cache.
+    const acf = await wpFetch<Record<string, unknown>>("/eastpipes/v1/home");
     if (!acf) return null;
 
     return {
