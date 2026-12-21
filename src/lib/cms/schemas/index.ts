@@ -22,6 +22,7 @@ import {
   strategy,
 } from "@/lib/cms/schemas/our-story";
 
+import { career, contact, getQuote, media, vendors } from "@/lib/cms/schemas/company";
 import {
   analystCoverage,
   disclaimer,
@@ -41,6 +42,12 @@ import {
 } from "@/lib/cms/schemas/sustainability";
 
 export const ALL_SCHEMAS: PageSchema[] = [
+  // Company pages
+  contact,
+  career,
+  getQuote,
+  media,
+  vendors,
   // Investor Relations
   investorRelations,
   stockInformation,

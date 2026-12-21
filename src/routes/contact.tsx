@@ -1,12 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Anchor, Mail, MapPin, Phone, Send, ArrowUpRight } from "lucide-react";
-import { SOCIALS } from "@/lib/social";
 import { InfoPage, Section } from "@/components/site/InfoPage";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Reveal } from "@/components/site/Reveal";
 import { EP_MEDIA } from "@/lib/media";
 import { LOCATIONS } from "@/lib/locations";
+import { useCms } from "@/hooks/use-cms";
+import { useSocials } from "@/hooks/use-socials";
+import { contact } from "@/lib/cms/schemas/company";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -25,19 +27,23 @@ export const Route = createFileRoute("/contact")({
 const field =
   "w-full rounded-lg border border-input bg-background px-4 py-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20";
 
-const departments = [
-  { dept: "Sales & Enquiries", email: "sales@eastpipes.com" },
-  { dept: "General Information", email: "info@eastpipes.com" },
-  { dept: "Investor Relations", email: "IR@eastpipes.com" },
-  { dept: "Careers", email: "careers@eastpipes.com" },
-];
+/** "+966 13 8616801" -> "tel:+966138616801" */
+const telHref = (n: string) => `tel:${n.replace(/[^+\d]/g, "")}`;
 
 function Contact() {
   const [sent, setSent] = useState(false);
+  const c = useCms(contact);
+  const socials = useSocials();
+  const addressLines = c
+    .s("visit_address")
+    .split("\n")
+    .map((l) => l.trim())
+    .filter(Boolean);
+
   return (
     <InfoPage
       image={EP_MEDIA.glance1}
-      eyebrow="Contact Us"
+      eyebrow={c.s("hero_eyebrow")}
       title="Let's build together."
       sub="Whether it's a project enquiry, a partnership or an investor question, our team is ready to help."
     >
@@ -46,41 +52,39 @@ function Contact() {
           <Reveal>
             <div className="lift flex h-full flex-col gap-3 rounded-2xl border border-border bg-card p-7">
               <Phone className="h-7 w-7 text-brand" />
-              <div className="font-semibold text-foreground">Call us</div>
+              <div className="font-semibold text-foreground">{c.s("call_title")}</div>
               <div className="text-muted-foreground">
-                <a href="tel:+966138616801" className="block hover:text-brand">
-                  +966 13 8616801
-                </a>
-                <a href="tel:+966138616808" className="block hover:text-brand">
-                  +966 13 8616808
-                </a>
+                {c.rows("phones").map((p, i) => (
+                  <a key={`${p.text}-${i}`} href={telHref(p.text)} className="block hover:text-brand">
+                    {p.text}
+                  </a>
+                ))}
               </div>
             </div>
           </Reveal>
           <Reveal delay={1}>
             <div className="lift flex h-full flex-col gap-3 rounded-2xl border border-border bg-card p-7">
               <Mail className="h-7 w-7 text-brand" />
-              <div className="font-semibold text-foreground">Email us</div>
+              <div className="font-semibold text-foreground">{c.s("email_title")}</div>
               <div className="text-muted-foreground">
-                <a href="mailto:sales@eastpipes.com" className="block hover:text-brand">
-                  sales@eastpipes.com
-                </a>
-                <a href="mailto:info@eastpipes.com" className="block hover:text-brand">
-                  info@eastpipes.com
-                </a>
+                {c.rows("emails").map((e, i) => (
+                  <a key={`${e.text}-${i}`} href={`mailto:${e.text}`} className="block hover:text-brand">
+                    {e.text}
+                  </a>
+                ))}
               </div>
             </div>
           </Reveal>
           <Reveal delay={2}>
             <div className="lift flex h-full flex-col gap-3 rounded-2xl border border-border bg-card p-7">
               <MapPin className="h-7 w-7 text-brand" />
-              <div className="font-semibold text-foreground">Visit us</div>
+              <div className="font-semibold text-foreground">{c.s("visit_title")}</div>
               <p className="text-muted-foreground">
-                P.O. Box 12943, Postal Code 31483
-                <br />
-                Street No 89, 2nd Industrial City
-                <br />
-                Dammam, Kingdom of Saudi Arabia
+                {addressLines.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
               </p>
             </div>
           </Reveal>
@@ -91,11 +95,11 @@ function Contact() {
       <Section tone="muted">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-7">
-            <SectionHeading eyebrow="Department-wise Email" title="Reach the right team." />
+            <SectionHeading eyebrow={c.s("dept_eyebrow")} title={c.s("dept_title")} />
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              {departments.map((d) => (
+              {c.rows("departments").map((d, i) => (
                 <a
-                  key={d.dept}
+                  key={`${d.dept}-${i}`}
                   href={`mailto:${d.email}`}
                   className="lift flex items-center justify-between gap-4 rounded-xl border border-border bg-card p-5"
                 >
@@ -109,20 +113,17 @@ function Contact() {
             </div>
           </div>
           <div className="lg:col-span-5">
-            <SectionHeading eyebrow="Logistics & Social" title="Find & follow us." />
+            <SectionHeading eyebrow={c.s("social_eyebrow")} title={c.s("social_title")} />
             <div className="mt-8 flex items-start gap-4 rounded-xl border border-border bg-card p-5">
               <Anchor className="h-6 w-6 shrink-0 text-brand" />
-              <p className="text-sm text-muted-foreground">
-                Near King Abdulaziz Port (Dammam) &amp; Jubail Commercial Port — excellent access to
-                regional and export routes.
-              </p>
+              <p className="text-sm text-muted-foreground">{c.s("logistics_text")}</p>
             </div>
             <div className="mt-4 flex gap-3">
-              {SOCIALS.map((s) => {
+              {socials.map((s) => {
                 const Icon = s.icon;
                 return (
                   <a
-                    key={s.label}
+                    key={s.label + s.href}
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -141,9 +142,9 @@ function Contact() {
       {/* Our locations */}
       <Section>
         <SectionHeading
-          eyebrow="Our Locations"
-          title="Find us on the map."
-          intro="Our head office and manufacturing plants in Dammam. Select any location to open it directly in Google Maps."
+          eyebrow={c.s("locations_eyebrow")}
+          title={c.s("locations_title")}
+          intro={c.s("locations_intro")}
         />
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {LOCATIONS.map((loc, i) => (
@@ -178,7 +179,7 @@ function Contact() {
                     ))}
                   </p>
                   <span className="mt-auto inline-flex items-center gap-1.5 pt-2 text-sm font-medium text-brand">
-                    Open in Google Maps
+                    {c.s("locations_cta")}
                   </span>
                 </div>
               </a>
@@ -198,26 +199,22 @@ function Contact() {
               }}
               className="rounded-2xl border border-border bg-card p-8"
             >
-              <h3 className="text-xl font-semibold text-foreground">Send us a message</h3>
+              <h3 className="text-xl font-semibold text-foreground">{c.s("form_title")}</h3>
               <div className="mt-6 space-y-4">
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <input required placeholder="Full name" className={field} />
-                  <input required type="email" placeholder="Email" className={field} />
+                  <input required placeholder={c.s("ph_name")} className={field} />
+                  <input required type="email" placeholder={c.s("ph_email")} className={field} />
                 </div>
-                <input placeholder="Company / organisation" className={field} />
-                <textarea required rows={5} placeholder="How can we help?" className={field} />
+                <input placeholder={c.s("ph_company")} className={field} />
+                <textarea required rows={5} placeholder={c.s("ph_message")} className={field} />
                 <button
                   type="submit"
                   className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-medium text-brand-foreground transition hover:bg-brand/90"
                 >
-                  {sent ? "Thank you — we'll be in touch" : "Send message"}
+                  {sent ? c.s("submitted") : c.s("submit")}
                   <Send className="h-4 w-4" />
                 </button>
-                {sent && (
-                  <p className="text-sm text-muted-foreground">
-                    Demo form — connect to your CRM or email service to receive submissions.
-                  </p>
-                )}
+                {sent && <p className="text-sm text-muted-foreground">{c.s("submitted_note")}</p>}
               </div>
             </form>
           </Reveal>
@@ -237,7 +234,7 @@ function Contact() {
                 rel="noreferrer"
                 className="flex items-center justify-between gap-2 border-t border-border bg-card px-5 py-4 text-sm font-medium text-foreground transition hover:text-brand"
               >
-                Open Head Office in Google Maps
+                {c.s("map_cta")}
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>

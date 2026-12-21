@@ -1,10 +1,10 @@
 import { Link, type LinkProps } from "@tanstack/react-router";
 import { ExternalLink } from "lucide-react";
 import logo from "@/assets/east-pipes-logo.png";
-import { SOCIALS } from "@/lib/social";
 import { SAUDI_EXCHANGE } from "@/lib/news";
 import { useLanguage } from "@/hooks/use-language";
 import { useSiteContent } from "@/hooks/use-site-content";
+import { useSocials } from "@/hooks/use-socials";
 
 type FooterLink = { en: string; ar: string; to: LinkProps["to"] };
 
@@ -67,6 +67,7 @@ export function Footer() {
   const { t } = useLanguage();
   // CMS overrides (WordPress "Site Settings"); fall back to built-in copy.
   const site = useSiteContent();
+  const socials = useSocials();
   return (
     <footer className="bg-ink text-white">
       <div className="container-wide pt-20 pb-10">
@@ -126,7 +127,7 @@ export function Footer() {
             {t("Follow East Pipes", "تابعوا أنابيب الشرق")}
           </div>
           <div className="flex items-center gap-2">
-            {SOCIALS.map(({ label, href, icon: Icon }) => (
+            {socials.map(({ label, href, icon: Icon }) => (
               <a
                 key={label}
                 href={href}

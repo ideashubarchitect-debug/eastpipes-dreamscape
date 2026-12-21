@@ -5,6 +5,8 @@ import { InfoPage, Section } from "@/components/site/InfoPage";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Reveal } from "@/components/site/Reveal";
 import { EP_MEDIA } from "@/lib/media";
+import { useCms } from "@/hooks/use-cms";
+import { vendors } from "@/lib/cms/schemas/company";
 import { submitVendorApplication } from "@/lib/vendor-submit";
 import {
   vendorSchema,
@@ -31,6 +33,7 @@ const field =
   "w-full rounded-lg border border-input bg-background px-4 py-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20";
 const label = "mb-1.5 block text-sm font-medium text-foreground";
 const req = <span className="text-brand">*</span>;
+const whyIcons = [Handshake, ClipboardList, FileText];
 
 // Field labels, validation and email-body construction live in
 // src/lib/vendor-form.ts (shared with the server handler). The internal approval
@@ -50,6 +53,7 @@ function openMailto(data: VendorFormData) {
 function Vendors() {
   const [status, setStatus] = useState<SubmitStatus>("idle");
   const [relatedParty, setRelatedParty] = useState("No");
+  const c = useCms(vendors);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -77,28 +81,19 @@ function Vendors() {
   return (
     <InfoPage
       image={EP_MEDIA.whatWeDo2}
-      eyebrow="Vendors"
+      eyebrow={c.s("hero_eyebrow")}
       title="Partner with East Pipes."
       sub="We work with suppliers who share our commitment to quality, safety and reliable delivery. Complete the vendor approval form below to register your company with our procurement team."
-      stats={[
-        { value: "Transparent", label: "Procurement" },
-        { value: "Local content", label: "Prioritised" },
-        { value: "API · ISO", label: "Quality-driven" },
-        { value: "Long-term", label: "Partnerships" },
-      ]}
+      stats={c.rows("hero_stats")}
     >
       {/* Why partner */}
       <Section>
-        <SectionHeading eyebrow="Why Partner With Us" title="A dependable, growing customer." />
+        <SectionHeading eyebrow={c.s("why_eyebrow")} title={c.s("why_title")} />
         <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {[
-            { icon: Handshake, t: "Long-term relationships", d: "We value reliable partners and build lasting supply relationships." },
-            { icon: ClipboardList, t: "Clear, fair process", d: "Transparent procurement aligned to quality and compliance standards." },
-            { icon: FileText, t: "Local content focus", d: "Active supporter of the Kingdom's local-content programmes." },
-          ].map((b, i) => {
-            const Icon = b.icon;
+          {c.rows("why").map((b, i) => {
+            const Icon = whyIcons[i % whyIcons.length];
             return (
-              <Reveal key={b.t} delay={((i % 3) + 1) as 1 | 2 | 3}>
+              <Reveal key={`${b.t}-${i}`} delay={((i % 3) + 1) as 1 | 2 | 3}>
                 <div className="lift h-full rounded-2xl border border-border bg-card p-8">
                   <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand/10 text-brand">
                     <Icon className="h-5 w-5" />
@@ -115,9 +110,9 @@ function Vendors() {
       {/* Vendor approval form */}
       <Section tone="muted">
         <SectionHeading
-          eyebrow="Vendor Approval"
-          title="Register as a supplier."
-          intro="Complete the form below (Vendor Approval for Spares, Consumables and Lab Items — EPC/PROC/F/09). On submission it is sent to our procurement team for review."
+          eyebrow={c.s("form_eyebrow")}
+          title={c.s("form_title")}
+          intro={c.s("form_intro")}
         />
 
         <Reveal>
@@ -126,7 +121,7 @@ function Vendors() {
             className="mx-auto mt-12 max-w-3xl rounded-2xl border border-border bg-card p-6 md:p-10"
           >
             <h3 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">
-              General Information
+              {c.s("form_heading")}
             </h3>
 
             <div className="mt-6 space-y-5">
@@ -244,23 +239,19 @@ function Vendors() {
                 className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-medium text-brand-foreground transition hover:bg-brand/90 disabled:opacity-60"
               >
                 {status === "submitting"
-                  ? "Submitting…"
+                  ? c.s("submitting")
                   : status === "sent"
-                    ? "Submitted — thank you"
-                    : "Submit to procurement"}
+                    ? c.s("submitted")
+                    : c.s("submit")}
                 <Send className="h-4 w-4" />
               </button>
 
               {status === "sent" && (
-                <p className="text-sm text-muted-foreground">
-                  Thank you — your details have been sent to our procurement team. We'll be in
-                  touch.
-                </p>
+                <p className="text-sm text-muted-foreground">{c.s("sent_note")}</p>
               )}
               {status === "mailto" && (
                 <p className="text-sm text-muted-foreground">
-                  Your email client should open with the completed details addressed to our
-                  procurement team. If it doesn't, please email {VENDOR_SUBMISSION_EMAIL} directly.
+                  {c.s("mailto_prefix")} {VENDOR_SUBMISSION_EMAIL} {c.s("mailto_suffix")}
                 </p>
               )}
             </div>
