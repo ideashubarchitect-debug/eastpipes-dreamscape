@@ -21,7 +21,7 @@
  * call returns null so callers fall back to the site's built-in content.
  */
 
-const REQUEST_TIMEOUT_MS = 6000;
+const REQUEST_TIMEOUT_MS = 5000;
 
 // Live headless CMS on Kloudbean. Used when WP_URL is not set, so the feed
 // works without deployment config (WP_URL still takes precedence). Published
@@ -101,13 +101,31 @@ export async function wpFetch<T>(
     ...(opts.auth ? authHeader(user, appPassword) : {}),
   };
 
-  for (const url of [prettyUrl(base, route, params), restRouteUrl(base, route, params)]) {
-    try {
-      const res = await fetch(url, { headers, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
-      if (res.ok) return (await res.json()) as T;
-    } catch {
-      // try the next URL form
-    }
+  try {
+    const res = await fetch(prettyUrl(base, route, params), {
+      headers,
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    });
+    if (res.ok) return (await res.json()) as T;
+    // Only a "not found" means pretty permalinks may be off — then try the
+    // ?rest_route= form. Timeouts/outages return immediately so a down CMS
+    // can't double the page's waiting time.
+    if (res.status !== 404) return null;
+  } catch {
+    return null;
   }
-  return null;
+  try {
+    const res = await fetch(restRouteUrl(base, route, params), {
+      headers,
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    });
+    return res.ok ? ((await res.json()) as T) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** The WordPress base URL the site is using (for the status page). */
+export function wpBaseUrl(): string {
+  return config().base ?? "";
 }

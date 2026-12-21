@@ -24,6 +24,7 @@ import { Route as InvestorRelationsRouteImport } from './routes/investor-relatio
 import { Route as GovernanceRouteImport } from './routes/governance'
 import { Route as GetQuoteRouteImport } from './routes/get-quote'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CmsStatusRouteImport } from './routes/cms-status'
 import { Route as CareerRouteImport } from './routes/career'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as AboutRouteImport } from './routes/about'
@@ -131,6 +132,11 @@ const GetQuoteRoute = GetQuoteRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CmsStatusRoute = CmsStatusRouteImport.update({
+  id: '/cms-status',
+  path: '/cms-status',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CareerRoute = CareerRouteImport.update({
@@ -321,6 +327,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/blog': typeof BlogRoute
   '/career': typeof CareerRoute
+  '/cms-status': typeof CmsStatusRoute
   '/contact': typeof ContactRoute
   '/get-quote': typeof GetQuoteRoute
   '/governance': typeof GovernanceRoute
@@ -371,6 +378,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/blog': typeof BlogRoute
   '/career': typeof CareerRoute
+  '/cms-status': typeof CmsStatusRoute
   '/contact': typeof ContactRoute
   '/get-quote': typeof GetQuoteRoute
   '/governance': typeof GovernanceRoute
@@ -422,6 +430,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/blog': typeof BlogRoute
   '/career': typeof CareerRoute
+  '/cms-status': typeof CmsStatusRoute
   '/contact': typeof ContactRoute
   '/get-quote': typeof GetQuoteRoute
   '/governance': typeof GovernanceRoute
@@ -474,6 +483,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/blog'
     | '/career'
+    | '/cms-status'
     | '/contact'
     | '/get-quote'
     | '/governance'
@@ -524,6 +534,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/blog'
     | '/career'
+    | '/cms-status'
     | '/contact'
     | '/get-quote'
     | '/governance'
@@ -574,6 +585,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/blog'
     | '/career'
+    | '/cms-status'
     | '/contact'
     | '/get-quote'
     | '/governance'
@@ -625,6 +637,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   BlogRoute: typeof BlogRoute
   CareerRoute: typeof CareerRoute
+  CmsStatusRoute: typeof CmsStatusRoute
   ContactRoute: typeof ContactRoute
   GetQuoteRoute: typeof GetQuoteRoute
   GovernanceRoute: typeof GovernanceRoute
@@ -776,6 +789,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cms-status': {
+      id: '/cms-status'
+      path: '/cms-status'
+      fullPath: '/cms-status'
+      preLoaderRoute: typeof CmsStatusRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/career': {
@@ -1017,6 +1037,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   BlogRoute: BlogRoute,
   CareerRoute: CareerRoute,
+  CmsStatusRoute: CmsStatusRoute,
   ContactRoute: ContactRoute,
   GetQuoteRoute: GetQuoteRoute,
   GovernanceRoute: GovernanceRoute,

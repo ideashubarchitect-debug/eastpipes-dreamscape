@@ -4,6 +4,8 @@ import { LISTING, formatNumber, ANALYST, SHOW_ANALYST_RATING } from "@/lib/marke
 import { useStockQuote } from "@/hooks/use-stock-quote";
 import { useLanguage } from "@/hooks/use-language";
 import { tr } from "@/lib/i18n";
+import { useCms } from "@/hooks/use-cms";
+import { siteSettings } from "@/lib/cms/schemas/site";
 
 /**
  * Slim, always-on scrolling market ticker line ("ticker tape").
@@ -13,6 +15,10 @@ export function TickerTape() {
   const quote = useStockQuote();
   const { lang } = useLanguage();
   const T = (en: string) => tr(en, lang);
+  // Fixed facts in the ticker are edited in WordPress → Site Settings → Header.
+  const facts: { label: string; strong?: boolean; value?: string; up?: boolean }[] = useCms(siteSettings)
+    .rows("ticker")
+    .map((r) => ({ label: r.text }));
   const up = (quote?.change ?? 0) >= 0;
   const Trend = up ? TrendingUp : TrendingDown;
 
@@ -28,13 +34,11 @@ export function TickerTape() {
           },
         ]
       : []),
-    { label: T("Annual capacity 500,000 MT") },
-    { label: T(">50% Saudi market share") },
-    { label: "API 5L · ISO 9001 · ISO 45001 · ISO 14001" },
+    ...facts.slice(0, 3),
     ...(SHOW_ANALYST_RATING
       ? [{ label: `${ANALYST.firm}: ${ANALYST.rating} · Target ${ANALYST.target}` }]
       : []),
-    { label: T("Supplying Saudi Aramco & SWCC") },
+    ...facts.slice(3),
   ];
 
   const Row = () => (

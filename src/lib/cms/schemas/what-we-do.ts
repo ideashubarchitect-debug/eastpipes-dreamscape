@@ -1,4 +1,5 @@
-import { defineSchema, rows, txt } from "@/lib/cms/define";
+import { defineSchema, img, rows, sub, txt } from "@/lib/cms/define";
+import { EP_MEDIA } from "@/lib/media";
 
 /** /what-we-do */
 export const whatWeDo = defineSchema("what-we-do", {
@@ -24,19 +25,22 @@ export const whatWeDo = defineSchema("what-we-do", {
   eco_link: txt("Product ecosystem · card link label", "Learn more"),
   eco_cards: rows(
     "Product ecosystem · cards",
-    { tag: "Tag", title: "Title", desc: "Description" },
+    { image: sub.img("Image"), tag: "Tag", title: "Title", desc: "Description" },
     [
       {
+        image: EP_MEDIA.hsaw,
         tag: "HSAW Pipes",
         title: "Helical submerged-arc welded pipes",
         desc: "Four high-capacity lines producing up to 500,000 MT/year — OD 20–100 inches, wall up to 25.4 mm — for water, oil and gas, to API 5L, ASTM, AWWA, EN, ISO and Saudi Aramco standards.",
       },
       {
+        image: EP_MEDIA.doubleJointing,
         tag: "Double Jointing",
         title: "Extended double-jointed pipes",
         desc: "Merging pipe lengths into double joints of up to 26 metres, reducing field joints, installation time and overall project cost — with comprehensive NDT at every stage.",
       },
       {
+        image: EP_MEDIA.coating,
         tag: "Pipe Coating",
         title: "Protective coatings & linings",
         desc: "3LPE, 3LPP, FBE, DFBE, ARO and rough coating up to 4.5M m²/year, OD 2–120 inches, engineered for the harshest and most corrosive environments.",
@@ -73,6 +77,10 @@ export const whatWeDo = defineSchema("what-we-do", {
     ],
     "table",
   ),
+}, {
+  heading: "The pipes that move the world's energy and water.",
+  sub: "From a single integrated complex in Saudi Arabia, we engineer steel pipe systems trusted by the most demanding operators on earth.",
+  image: EP_MEDIA.whatWeDo1,
 });
 
 /** /what-we-do/products-and-services */
@@ -147,6 +155,10 @@ export const productsAndServices = defineSchema("what-we-do-products-and-service
   cta_title: txt("Closing CTA · title", "Need a specific specification?"),
   cta_body: txt("Closing CTA · text", "Our engineers produce to API 5L X-80 — among the highest grades available."),
   cta_button: txt("Closing CTA · button label", "Talk to our team"),
+}, {
+  heading: "Pipes engineered for the world.",
+  sub: "Comprehensive, end-to-end piping solutions — manufacturing, double jointing and coating — produced to the most demanding international standards.",
+  image: EP_MEDIA.hsawAlt,
 });
 
 /** /what-we-do/products-and-services/double-jointing */
@@ -170,6 +182,7 @@ export const doubleJointing = defineSchema("what-we-do-products-and-services-dou
     "Overview · text",
     "East Pipes offers a Double Jointing solution as a cost-effective way to minimise the number of joints and reduce transportation costs — verifying the quality of every double-joint with sophisticated, state-of-the-art non-destructive testing facilities.",
   ),
+  overview_image: img("Overview · Image", EP_MEDIA.doubleJointing),
   callout_value: txt("Overview · highlight value", "Up to 26 m"),
   callout_label: txt("Overview · highlight label", "Double-jointed pipe length"),
   benefits_eyebrow: txt("Benefits · eyebrow", "Why Double Jointing"),
@@ -221,6 +234,10 @@ export const doubleJointing = defineSchema("what-we-do-products-and-services-dou
     ],
     "table",
   ),
+}, {
+  heading: "Double Jointing (DJ)",
+  sub: "Merging individual pipe lengths into extended double-jointed pipes of up to 26 metres.",
+  image: EP_MEDIA.doubleJointing,
 });
 
 /** /what-we-do/products-and-services/coating */
@@ -327,6 +344,10 @@ export const coating = defineSchema("what-we-do-products-and-services-coating", 
     ],
     "table",
   ),
+}, {
+  heading: "Pipe Coating",
+  sub: "A full range of protective coatings for pipes of all sizes, including those for the harshest and most corrosive environments.",
+  image: EP_MEDIA.coating,
 });
 
 /** /what-we-do/products-and-services/hsaw-pipes */
@@ -381,6 +402,7 @@ export const hsawPipes = defineSchema("what-we-do-products-and-services-hsaw-pip
     { title: "Title", text: "Text" },
     [],
   ),
+  edge_image: img("HSAW edge · Image", EP_MEDIA.hsawAlt),
   edge_eyebrow: txt("HSAW edge · eyebrow", "The HSAW Edge"),
   edge_title: txt("HSAW edge · title", "Engineered to outperform."),
   edge_points: rows(
@@ -425,35 +447,47 @@ export const hsawPipes = defineSchema("what-we-do-products-and-services-hsaw-pip
   ),
   link_dj: txt("Links · Double Jointing button", "Double Jointing"),
   link_coating: txt("Links · Coating button", "Coating"),
+}, {
+  heading: "HSAW Pipes",
+  sub: "Helical Submerged Arc Welded steel pipes for water, oil and gas — engineered to the world's most demanding standards.",
+  image: EP_MEDIA.hsaw,
 });
 
 /** /what-we-do/products-and-services/ancillary-services */
 export const ancillary = defineSchema("what-we-do-products-and-services-ancillary-services", {
   hero_eyebrow: txt("Hero · eyebrow", "Products & Services"),
   services: rows(
-    "Services (image and icon stay with each position)",
-    { tag: "Tag", title: "Title", body: "Text" },
+    "Services · Services [Service]",
+    { image: sub.img("Image"), tag: "Tag", title: "Title", body: "Text" },
     [
       {
+        image: EP_MEDIA.ancillary,
         tag: "Laboratory Services",
         title: "ISO 17025-certified testing.",
         body: "A fully equipped laboratory with ISO 17025 certification for pipe and coating. We provide testing services for product development and quality assurance, promoting confidence through rigorous conformity assessment of materials, dimensions and coating performance.",
       },
       {
+        image: EP_MEDIA.techSupport,
         tag: "Technical Support",
         title: "Expertise on call.",
         body: "East Pipes has taken a leadership role in the pipes market by providing technical service support to customers through our qualified and experienced staff — from specification through to delivery, including API 5L X-80 grade.",
       },
       {
+        image: EP_MEDIA.costSavings,
         tag: "Cost-Effective Solutions",
         title: "Competitive by design.",
         body: "Saving costs at East Pipes is based on two major components: the cost price of the pipe and overall operational effectiveness — making the production line as effective as possible while protecting quality and margin.",
       },
       {
+        image: EP_MEDIA.whatWeDo1,
         tag: "Yard Management System",
         title: "Total visibility & control.",
         body: "East Pipes applies a sophisticated yard management system to gain visibility and control, manage network operations more efficiently, and collaborate effectively with trading partners for timely, accurate order fulfilment.",
       },
     ],
   ),
+}, {
+  heading: "Ancillary Services",
+  sub: "Value-added services that complement our manufacturing and support customers from specification to delivery.",
+  image: EP_MEDIA.ancillary,
 });

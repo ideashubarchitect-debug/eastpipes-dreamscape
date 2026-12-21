@@ -1,4 +1,5 @@
-import { defineSchema, rows, txt } from "@/lib/cms/define";
+import { defineSchema, img, rows, txt } from "@/lib/cms/define";
+import { EP_MEDIA } from "@/lib/media";
 
 /**
  * Investor Relations pages. Live market data (share price, volume…) and the
@@ -18,8 +19,8 @@ export const investorRelations = defineSchema(
       "Listing band · text",
       "East Pipes is listed on the Saudi Exchange (Tadawul) under symbol 1321. Our share price is public and updated through the trading day.",
     ),
-    chart_title: txt("Share price chart · title", "12-month share price"),
-    chart_unit: txt("Share price chart · unit label", "SAR per share"),
+    chart_title: txt("Listing band · Chart title", "12-month share price"),
+    chart_unit: txt("Listing band · Chart unit label", "SAR per share"),
     case_eyebrow: txt("Investment case · eyebrow", "The Investment Case"),
     case_title: txt("Investment case · title", "Why East Pipes"),
     case_intro: txt(
@@ -47,6 +48,7 @@ export const investorRelations = defineSchema(
         { title: "Trusted by the largest buyers", desc: "An API-approved direct manufacturer supplying Saudi Aramco and SWCC — able to fulfil large orders without subcontracting." },
       ],
     ),
+    story_image: img("Growth story · Background image", "asset:spiral-mill.jpg"),
     story_eyebrow: txt("Growth story · eyebrow", "Our Growth Story"),
     story_title: txt("Growth story · title", "From one complex to global pipelines."),
     story_body: txt(
@@ -67,6 +69,7 @@ export const investorRelations = defineSchema(
   {
     heading: "Building the arteries of nations.",
     sub: "A market-leading, publicly listed manufacturer at the heart of the Kingdom's water, energy and infrastructure ambitions — and a compelling long-term opportunity.",
+    image: EP_MEDIA.ipo,
   },
 );
 
@@ -118,6 +121,7 @@ export const stockInformation = defineSchema(
       [{ label: "Exchange" }, { label: "Ticker symbol" }, { label: "Sector" }, { label: "Currency" }],
       "table",
     ),
+    banner_image: img("Banner · Background image", EP_MEDIA.ipo),
     banner_eyebrow: txt("Banner · eyebrow", "Official Disclosures"),
     banner_title: txt("Banner · title", "Every announcement, as filed on Tadawul."),
     banner_body: txt(
@@ -132,6 +136,7 @@ export const stockInformation = defineSchema(
   {
     heading: "Transparent by listing.",
     sub: "Live share price and performance for East Pipes Integrated Company on the Saudi Exchange (Tadawul: 1321).",
+    image: EP_MEDIA.ipo,
   },
 );
 
@@ -163,6 +168,7 @@ export const irResources = defineSchema(
       ],
       "table",
     ),
+    banner_image: img("Banner · Background image", EP_MEDIA.story1),
     banner_eyebrow: txt("Banner · eyebrow", "Investor Enquiries"),
     banner_title: txt("Banner · title", "Need something specific?"),
     banner_body: txt("Banner · text", "Our IR team is happy to help — reach us at IR@eastpipes.com."),
@@ -171,6 +177,7 @@ export const irResources = defineSchema(
   {
     heading: "Everything in one place.",
     sub: "Official financial results by fiscal year and governance information for investors and analysts.",
+    image: EP_MEDIA.glance2,
   },
 );
 
@@ -196,6 +203,7 @@ export const analystCoverage = defineSchema(
         { t: "Proven delivery", d: "An API-approved manufacturer trusted by Saudi Aramco and SWCC." },
       ],
     ),
+    banner_image: img("Banner · Background image", EP_MEDIA.story2),
     banner_eyebrow: txt("Banner · eyebrow", "The Opportunity"),
     banner_title: txt("Banner · title", "A listed leader, built for the long term."),
     banner_body: txt(
@@ -207,6 +215,7 @@ export const analystCoverage = defineSchema(
   {
     heading: "The street is positive.",
     sub: "Independent research coverage reflecting confidence in East Pipes' market position and growth prospects.",
+    image: EP_MEDIA.ipo,
   },
 );
 
@@ -226,9 +235,9 @@ export const faqs = defineSchema(
       ],
       "table",
     ),
-    faq_label: txt("Question groups · eyebrow", "FAQ"),
+    faq_label: txt("Questions · Small heading above each group", "FAQ"),
     questions: rows(
-      "Questions (questions with the same Group name are shown together, in this order)",
+      "Questions · Questions (questions with the same Group name are shown together, in this order) [Question]",
       { group: "Group", q: "Question", a: "Answer" },
       [
         { group: "The Company", q: "Where is East Pipes listed and what is the ticker?", a: "East Pipes Integrated Company for Industry is listed on the Saudi Exchange (Tadawul) under symbol 1321." },
@@ -240,6 +249,7 @@ export const faqs = defineSchema(
         { group: "Investor Contact", q: "Where can I find financial reports?", a: "Reports, presentations and results are available in the IR Resources section." },
       ],
     ),
+    banner_image: img("Banner · Background image", EP_MEDIA.story1),
     banner_eyebrow: txt("Banner · eyebrow", "Still Have Questions?"),
     banner_title: txt("Banner · title", "Talk to our IR team."),
     banner_body: txt("Banner · text", "Reach our Investor Relations team directly at IR@eastpipes.com."),
@@ -248,6 +258,7 @@ export const faqs = defineSchema(
   {
     heading: "Answers for investors.",
     sub: "The questions investors and analysts ask most — about the company, our operations and how to reach us.",
+    image: EP_MEDIA.glance2,
   },
 );
 
@@ -289,6 +300,7 @@ export const nominations = defineSchema(
     contact_eyebrow: txt("Contact · eyebrow", "Get in Touch"),
     contact_title: txt("Contact · title", "Board Nominations & IR."),
     contact_label: txt("Contact · email card label", "Email us"),
+    banner_image: img("Banner · Background image", EP_MEDIA.story2),
     banner_eyebrow: txt("Banner · eyebrow", "Governance"),
     banner_title: txt("Banner · title", "Independent, accountable, transparent."),
     banner_body: txt(
@@ -300,6 +312,7 @@ export const nominations = defineSchema(
   {
     heading: "Board nominations 2025–2029.",
     sub: "Following its public listing on the Saudi Exchange, East Pipes initiated Board of Directors nominations for the 2025–2029 term.",
+    image: EP_MEDIA.glance1,
   },
 );
 
@@ -309,7 +322,7 @@ export const disclaimer = defineSchema(
   {
     hero_eyebrow: txt("Hero · eyebrow", "Investor Relations · Disclaimer"),
     points: rows(
-      "Disclaimer points",
+      "Disclaimer · Points [Point]",
       { t: "Title", d: "Text" },
       [
         { t: "Information only", d: "Content in the Investor Relations section is for general information only and does not constitute an offer, invitation or recommendation to buy, sell or subscribe for any securities, nor investment advice." },
@@ -319,12 +332,13 @@ export const disclaimer = defineSchema(
       ],
     ),
     footnote: txt(
-      "Closing note",
+      "Disclaimer · Closing note",
       "By using this website you acknowledge and accept the terms of this disclaimer. For official disclosures, please refer to the Saudi Exchange (Tadawul) under symbol 1321.",
     ),
   },
   {
     heading: "Important information.",
     sub: "Please read the following before relying on any investor materials presented on this website.",
+    image: EP_MEDIA.story2,
   },
 );

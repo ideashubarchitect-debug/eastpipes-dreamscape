@@ -4,13 +4,16 @@ import type { DisclosureLang, DisclosureSummary } from "@/lib/disclosures";
 import { categoryLabel, formatDisplayDate } from "@/lib/news";
 import { useLanguage } from "@/hooks/use-language";
 import { DisclosureCard, DisclosureVisual } from "./DisclosureCard";
+import { useCms } from "@/hooks/use-cms";
+import { home } from "@/lib/cms/schemas/site";
 
 /**
  * Homepage news block — the four most recent official disclosures
  * (no sample stories). Data comes from the home route loader.
  */
 export function LatestNews({ items }: { items: Record<DisclosureLang, DisclosureSummary[]> }) {
-  const { lang, t } = useLanguage();
+  const { lang } = useLanguage();
+  const c = useCms(home);
   const [featured, ...rest] = items[lang].slice(0, 4);
   if (!featured) return null;
 
@@ -20,20 +23,17 @@ export function LatestNews({ items }: { items: Record<DisclosureLang, Disclosure
         <div className="flex items-end justify-between gap-8 mb-12">
           <div>
             <h2 className="text-3xl md:text-5xl font-semibold tracking-tight text-ink">
-              {t("Latest News", "آخر الأخبار")}
+              {c.s("latest_title")}
             </h2>
             <p className="mt-3 text-muted-foreground">
-              {t(
-                "Official announcements from East Pipes on the Saudi Exchange (Tadawul: 1321).",
-                "الإعلانات الرسمية لأنابيب الشرق على السوق المالية السعودية (تداول: 1321).",
-              )}
+              {c.s("latest_intro")}
             </p>
           </div>
           <Link
             to="/news"
             className="hidden md:inline-flex items-center rounded-full border border-ink/20 px-6 py-3 text-sm font-medium hover:bg-ink hover:text-white transition"
           >
-            {t("Explore more", "المزيد")}
+            {c.s("latest_link")}
           </Link>
         </div>
 
@@ -73,7 +73,7 @@ export function LatestNews({ items }: { items: Record<DisclosureLang, Disclosure
           to="/news"
           className="mt-10 inline-flex md:hidden items-center rounded-full border border-ink/20 px-6 py-3 text-sm font-medium hover:bg-ink hover:text-white transition"
         >
-          {t("Explore more", "المزيد")}
+          {c.s("latest_link")}
         </Link>
       </div>
     </section>

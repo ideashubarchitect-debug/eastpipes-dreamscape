@@ -1,27 +1,26 @@
-import { useQuery } from "@tanstack/react-query";
 import { useRouterState } from "@tanstack/react-router";
-import { getRouteContent, type RouteHero } from "@/lib/wordpress/route-content";
+import { usePageFields } from "@/hooks/use-page-fields";
+import { useLanguage } from "@/hooks/use-language";
+import { pathToSlug } from "@/lib/cms/slug";
+import { cmsText } from "@/lib/wordpress/page-fields";
 
-/** "/our-story/ceo-message" -> "our-story-ceo-message"; "/" -> "home". */
-function pathToSlug(pathname: string): string {
-  const p = pathname.replace(/^\/+|\/+$/g, "");
-  return p === "" ? "home" : p.replace(/\//g, "-");
-}
+export type RouteHero = { heading: string; subheading: string; image: string };
 
 /**
- * Hero overrides for the current route from its WordPress page. Returns null
- * while loading or when the page has no CMS entry, so callers keep their
- * built-in hero. Shared by PageHero, so every interior page's heading /
- * subheading / image becomes editable from the backend.
+ * The current page's top banner from WordPress ("Top banner" tab): heading,
+ * sub-heading and background image. Empty values mean "use the built-in one".
+ * Shared by PageHero, so every interior page's banner is editable.
  */
 export function useRouteHero(): RouteHero | null {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const slug = pathToSlug(pathname);
-  const { data } = useQuery({
-    queryKey: ["route-hero", slug],
-    queryFn: () => getRouteContent({ data: slug }),
-    staleTime: 5 * 60 * 1000,
-    refetchOnWindowFocus: false,
-  });
-  return data ?? null;
+  const fields = usePageFields(pathToSlug(pathname));
+  const { lang } = useLanguage();
+  if (!fields) return null;
+  const pick = (name: string) =>
+    (lang === "ar" && cmsText(fields, `${name}_ar`)) || cmsText(fields, name);
+  return {
+    heading: pick("hero_heading"),
+    subheading: pick("hero_subheading"),
+    image: cmsText(fields, "hero_image"),
+  };
 }

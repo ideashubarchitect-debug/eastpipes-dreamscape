@@ -55,7 +55,7 @@ function DoubleJointing() {
           <Reveal>
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
               <img
-                src={EP_MEDIA.doubleJointing}
+                src={c.img("overview_image")}
                 alt="Double jointing line"
                 loading="lazy"
                 className="absolute inset-0 h-full w-full object-cover"

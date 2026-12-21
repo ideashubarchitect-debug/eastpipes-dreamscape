@@ -9,10 +9,6 @@ import { AnimatedValue } from "@/components/site/AnimatedValue";
 import { MajorProjects } from "@/components/site/MajorProjects";
 import { listContracts } from "@/lib/disclosures";
 import hero from "@/assets/welding-sparks.jpg";
-import p1 from "@/assets/hero-facility.png";
-import p2 from "@/assets/spiral-mill.jpg";
-import p3 from "@/assets/pipe-interior.jpg";
-import p4 from "@/assets/hero-banner.png";
 
 import { useCms } from "@/hooks/use-cms";
 import { ourProjects } from "@/lib/cms/schemas/our-projects";
@@ -32,7 +28,6 @@ export const Route = createFileRoute("/our-projects")({
   component: Projects,
 });
 
-const caseImages = [p1, p2, p3, p4];
 
 function Projects() {
   const contracts = Route.useLoaderData();
@@ -83,7 +78,7 @@ function Projects() {
                   <article className="group overflow-hidden rounded-2xl border border-border bg-card">
                     <div className="relative aspect-[16/9] overflow-hidden bg-ink">
                       <img
-                        src={caseImages[i % caseImages.length]}
+                        src={p.image}
                         alt={p.title}
                         className="absolute inset-0 h-full w-full object-cover opacity-85 transition duration-700 group-hover:scale-105"
                       />

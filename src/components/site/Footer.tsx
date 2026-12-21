@@ -3,7 +3,8 @@ import { ExternalLink } from "lucide-react";
 import logo from "@/assets/east-pipes-logo.png";
 import { SAUDI_EXCHANGE } from "@/lib/news";
 import { useLanguage } from "@/hooks/use-language";
-import { useSiteContent } from "@/hooks/use-site-content";
+import { useCms } from "@/hooks/use-cms";
+import { siteSettings } from "@/lib/cms/schemas/site";
 import { useSocials } from "@/hooks/use-socials";
 
 type FooterLink = { en: string; ar: string; to: LinkProps["to"] };
@@ -65,8 +66,8 @@ const cols: { en: string; ar: string; links: FooterLink[] }[] = [
 
 export function Footer() {
   const { t } = useLanguage();
-  // CMS overrides (WordPress "Site Settings"); fall back to built-in copy.
-  const site = useSiteContent();
+  // Editable in WordPress → Pages → Site Settings → Footer.
+  const site = useCms(siteSettings);
   const socials = useSocials();
   return (
     <footer className="bg-ink text-white">
@@ -75,20 +76,16 @@ export function Footer() {
           <div className="md:col-span-4">
             <img src={logo} alt="East Pipes" className="h-10 w-auto brightness-0 invert mb-6" />
             <p className="max-w-md text-white/65 leading-relaxed">
-              {site.footerTagline ||
-                t(
-                  "Engineering strength. Building tomorrow. World-class steel pipe solutions powering industries across 50+ countries.",
-                  "هندسة القوة وبناء المستقبل. حلول أنابيب فولاذية عالمية المستوى تخدم الصناعات في أكثر من 50 دولة.",
-                )}
+              {site.s("footer_tagline")}
             </p>
             <div className="mt-8">
               <div className="text-xs uppercase tracking-[0.3em] text-white/45 mb-3">
-                {t("Headquarters", "المقر الرئيسي")}
+                {site.s("hq_title")}
               </div>
               <p className="text-white/75 leading-relaxed">
-                {site.hqLine1 || t("Second Industrial City", "المدينة الصناعية الثانية")}
+                {site.s("hq_line1")}
                 <br />
-                {site.hqLine2 || t("Dammam, Kingdom of Saudi Arabia", "الدمام، المملكة العربية السعودية")}
+                {site.s("hq_line2")}
               </p>
             </div>
             <a
@@ -97,7 +94,7 @@ export function Footer() {
               rel="noopener noreferrer"
               className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-white/80 transition hover:text-brand"
             >
-              {t("Saudi Exchange (Tadawul): 1321", "السوق المالية السعودية (تداول): 1321")}
+              {site.s("exchange_label")}
               <ExternalLink className="h-4 w-4" />
             </a>
           </div>
@@ -124,7 +121,7 @@ export function Footer() {
 
         <div className="mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div className="text-xs uppercase tracking-[0.25em] text-white/45">
-            {t("Follow East Pipes", "تابعوا أنابيب الشرق")}
+            {site.s("follow_label")}
           </div>
           <div className="flex items-center gap-2">
             {socials.map(({ label, href, icon: Icon }) => (
@@ -147,15 +144,7 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="container-wide py-5 text-xs text-white/45">
           © {new Date().getFullYear()}{" "}
-          {site.companyLegalName
-            ? t(
-                `${site.companyLegalName}. All rights reserved.`,
-                `${site.companyLegalName}. جميع الحقوق محفوظة.`,
-              )
-            : t(
-                "East Pipes Integrated Company for Industry. All rights reserved.",
-                "شركة أنابيب الشرق المتكاملة للصناعة. جميع الحقوق محفوظة.",
-              )}
+          {site.s("copyright")}
         </div>
       </div>
     </footer>

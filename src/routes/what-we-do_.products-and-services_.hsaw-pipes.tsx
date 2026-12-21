@@ -139,7 +139,7 @@ function HsawPipes() {
           <Reveal>
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
               <img
-                src={EP_MEDIA.hsawAlt}
+                src={c.img("edge_image")}
                 alt="HSAW pipe production"
                 loading="lazy"
                 className="absolute inset-0 h-full w-full object-cover"

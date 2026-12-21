@@ -20,13 +20,8 @@ export const Route = createFileRoute("/what-we-do_/products-and-services_/ancill
   component: Ancillary,
 });
 
-// Icons and images stay with each position; the text comes from the CMS.
-const visuals = [
-  { icon: FlaskConical, img: EP_MEDIA.ancillary },
-  { icon: Headset, img: EP_MEDIA.techSupport },
-  { icon: PiggyBank, img: EP_MEDIA.costSavings },
-  { icon: Boxes, img: EP_MEDIA.whatWeDo1 },
-];
+// Icons stay with each position; text and images come from the CMS.
+const icons = [FlaskConical, Headset, PiggyBank, Boxes];
 
 function Ancillary() {
   const c = useCms(ancillary);
@@ -40,8 +35,7 @@ function Ancillary() {
       <Section>
         <div className="space-y-16">
           {c.rows("services").map((s, idx) => {
-            const v = visuals[idx % visuals.length];
-            const Icon = v.icon;
+            const Icon = icons[idx % icons.length];
             const reverse = idx % 2 === 1;
             return (
               <Reveal key={`${s.tag}-${idx}`}>
@@ -49,7 +43,7 @@ function Ancillary() {
                   <div className={reverse ? "lg:order-2" : ""}>
                     <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-ink">
                       <img
-                        src={v.img}
+                        src={s.image}
                         alt={s.tag}
                         loading="lazy"
                         className="absolute inset-0 h-full w-full object-cover"

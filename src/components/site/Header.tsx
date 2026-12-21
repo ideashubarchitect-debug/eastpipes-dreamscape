@@ -7,6 +7,8 @@ import { StockTicker } from "./StockTicker";
 import { TickerTape } from "./TickerTape";
 import { MEGA_MENU, SIMPLE_NAV, UTILITY_NAV, exploreSlug } from "@/lib/nav";
 import { useLanguage } from "@/hooks/use-language";
+import { useCms } from "@/hooks/use-cms";
+import { siteSettings } from "@/lib/cms/schemas/site";
 import { SearchDialog } from "./SearchDialog";
 import { tr } from "@/lib/i18n";
 
@@ -20,6 +22,7 @@ export function Header({ overlay = true }: { overlay?: boolean }) {
   const [mobileOpen, setMobileOpen] = useState<string | null>(null);
   const { lang, toggle: toggleLang, switchLabel } = useLanguage();
   const T = (en: string) => tr(en, lang);
+  const site = useCms(siteSettings);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -46,7 +49,7 @@ export function Header({ overlay = true }: { overlay?: boolean }) {
             <StockTicker variant="bar" />
           ) : (
             <span className="text-white/50 normal-case tracking-normal text-xs">
-              {T("Listed on the Saudi Exchange (Tadawul) · 1321")}
+              {site.s("utility_text")}
             </span>
           )}
           <div className="flex items-center gap-6">
@@ -127,7 +130,7 @@ export function Header({ overlay = true }: { overlay?: boolean }) {
             onMouseEnter={() => setActive(null)}
             className="group inline-flex items-center gap-1.5 rounded-full bg-brand px-5 py-2.5 text-sm font-medium text-brand-foreground transition hover:bg-brand/90"
           >
-            {T("Connect with our team")}
+            {site.s("header_cta_label")}
             <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100" />
           </Link>
         </div>
@@ -266,7 +269,7 @@ export function Header({ overlay = true }: { overlay?: boolean }) {
               onClick={() => setOpen(false)}
               className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-full bg-brand text-brand-foreground px-5 py-2.5 text-sm font-medium"
             >
-              {T("Connect with our team")} <ArrowUpRight className="h-4 w-4" />
+              {site.s("header_cta_label")} <ArrowUpRight className="h-4 w-4" />
             </Link>
             <button
               onClick={toggleLang}

@@ -1,4 +1,5 @@
-import { defineSchema, rows, txt } from "@/lib/cms/define";
+import { defineSchema, plain, rows, sub, txt } from "@/lib/cms/define";
+import { EP_MEDIA } from "@/lib/media";
 
 /** /contact */
 export const contact = defineSchema(
@@ -8,14 +9,14 @@ export const contact = defineSchema(
     call_title: txt("Call card · title", "Call us"),
     phones: rows(
       "Call card · phone numbers",
-      { text: "Phone number" },
+      { text: sub.plain("Phone number") },
       [{ text: "+966 13 8616801" }, { text: "+966 13 8616808" }],
       "table",
     ),
     email_title: txt("Email card · title", "Email us"),
     emails: rows(
       "Email card · addresses",
-      { text: "Email address" },
+      { text: sub.plain("Email address") },
       [{ text: "sales@eastpipes.com" }, { text: "info@eastpipes.com" }],
       "table",
     ),
@@ -28,7 +29,7 @@ export const contact = defineSchema(
     dept_title: txt("Departments · title", "Reach the right team."),
     departments: rows(
       "Departments · list",
-      { dept: "Department", email: "Email" },
+      { dept: "Department", email: sub.plain("Email") },
       [
         { dept: "Sales & Enquiries", email: "sales@eastpipes.com" },
         { dept: "General Information", email: "info@eastpipes.com" },
@@ -61,11 +62,12 @@ export const contact = defineSchema(
       "Message form · note after sending",
       "Demo form — connect to your CRM or email service to receive submissions.",
     ),
-    map_cta: txt("Head office map · link", "Open Head Office in Google Maps"),
+    map_cta: txt("Locations · Head office map link", "Open Head Office in Google Maps"),
   },
   {
     heading: "Let's build together.",
     sub: "Whether it's a project enquiry, a partnership or an investor question, our team is ready to help.",
+    image: EP_MEDIA.glance1,
   },
 );
 
@@ -75,11 +77,11 @@ export const career = defineSchema(
   {
     hero_eyebrow: txt("Hero · eyebrow", "Careers"),
     intro: txt(
-      "Intro paragraph",
+      "Introduction · Paragraph",
       "East Pipes invests in its people through continuous training, a strong safety culture and clear development pathways. We bring together engineers, operators and specialists who take pride in manufacturing excellence.",
     ),
     benefits: rows(
-      "Benefit cards",
+      "Introduction · Benefit cards [Benefit]",
       { t: "Title", d: "Description" },
       [
         { t: "Training & development", d: "Regular internal and external programmes to grow your technical and professional skills." },
@@ -130,7 +132,7 @@ export const career = defineSchema(
       "Thank you for applying. Our HR team will review your details and contact you if there's a match.",
     ),
     nationalities: rows(
-      "Nationality options",
+      "Form options · Nationality options [Country]",
       { text: "Country" },
       [
         { text: "Saudi Arabia" },
@@ -151,7 +153,7 @@ export const career = defineSchema(
       "table",
     ),
     qualifications: rows(
-      "Qualification options",
+      "Form options · Qualification options [Qualification]",
       { text: "Qualification" },
       [
         { text: "High School" },
@@ -166,6 +168,7 @@ export const career = defineSchema(
   {
     heading: "Build your career with us",
     sub: "Our people are our greatest asset. Join a team engineering the arteries of the Kingdom's growth.",
+    image: "asset:welding-sparks.jpg",
   },
 );
 
@@ -199,7 +202,7 @@ export const getQuote = defineSchema(
     submit: txt("Form · submit button", "Request quote"),
     submitted: txt("Form · button after sending", "Thank you — we'll be in touch"),
     note_prefix: txt("Form · note · start", "Your request will be routed to"),
-    note_email: txt("Form · note · email", "sales@eastpipes.com"),
+    note_email: plain("Form · note · email", "sales@eastpipes.com"),
     note_suffix: txt(
       "Form · note · end",
       ". This is a demo form — connect it to your CRM or email service to receive enquiries automatically.",
@@ -208,6 +211,7 @@ export const getQuote = defineSchema(
   {
     heading: "Request a quote",
     sub: "Tell us about your project and our engineers will respond with the right piping solution.",
+    image: "asset:pipe-interior.jpg",
   },
 );
 
@@ -259,6 +263,7 @@ export const media = defineSchema(
   {
     heading: "News, stories and momentum.",
     sub: "Press releases, company news, media resources and our upcoming events — the running record of East Pipes.",
+    image: EP_MEDIA.story1,
   },
 );
 
@@ -316,5 +321,6 @@ export const vendors = defineSchema(
   {
     heading: "Partner with East Pipes.",
     sub: "We work with suppliers who share our commitment to quality, safety and reliable delivery. Complete the vendor approval form below to register your company with our procurement team.",
+    image: EP_MEDIA.whatWeDo2,
   },
 );

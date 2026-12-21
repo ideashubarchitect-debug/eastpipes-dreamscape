@@ -9,6 +9,7 @@ import {
 } from "@tanstack/react-router";
 
 import { LanguageProvider } from "@/hooks/use-language";
+import { prefetchCms } from "@/lib/cms/prefetch";
 import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
@@ -69,6 +70,12 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  // Load the WordPress content for the page being opened (and the global
+  // header/footer settings) before rendering — on the server for the first
+  // visit, in the browser on navigation. Never fails the page.
+  beforeLoad: async ({ context, location }) => {
+    await prefetchCms(context.queryClient, location.pathname);
+  },
   head: () => ({
     meta: [
       { charSet: "utf-8" },

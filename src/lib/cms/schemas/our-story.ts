@@ -1,5 +1,5 @@
-import { defineSchema, rows, txt } from "@/lib/cms/define";
-import { CEO } from "@/lib/media";
+import { defineSchema, img, plain, rows, sub, txt } from "@/lib/cms/define";
+import { CEO, EP_MEDIA } from "@/lib/media";
 
 const CDN = "https://www.eastpipes.com/wp-content/uploads";
 
@@ -21,6 +21,7 @@ export const atAGlance = defineSchema(
     ),
     who_eyebrow: txt("Who we are · eyebrow", "Who We Are"),
     who_title: txt("Who we are · title", "Integrated pipe solutions from a single facility."),
+    who_image: img("Who we are · Image", EP_MEDIA.glance2),
     who_body: txt(
       "Who we are · text",
       "With over a decade of engineering excellence and a production capacity of up to 500,000 metric tons per annum, East Pipes is one of the largest and most fully integrated pipe manufacturers in the region. Our 223,000 m² campus houses three core production units, enabling comprehensive end-to-end piping solutions.",
@@ -62,6 +63,7 @@ export const atAGlance = defineSchema(
   {
     heading: "At a Glance",
     sub: "A state-of-the-art manufacturer of Helical Submerged Arc Welded (HSAW) pipes, founded in 2010 in the Second Industrial City of Dammam, Kingdom of Saudi Arabia.",
+    image: EP_MEDIA.glance1,
   },
 );
 
@@ -71,16 +73,17 @@ export const ceoMessage = defineSchema(
   {
     hero_eyebrow: txt("Hero · eyebrow", "Our Story"),
     quote: txt(
-      "Opening quote",
+      "Opening quote · Quote",
       "“Since its inception in 2010, East Pipes has adopted a customer-centric model to become the preferred pipe solutions supplier in the Kingdom and the wider region.”",
     ),
+    ceo_photo: img("CEO · Photo", EP_MEDIA.ceo),
     ceo_name: txt("CEO · name", CEO.name),
     ceo_role: txt("CEO · role", CEO.role),
     ceo_note: txt("CEO · recognition line", CEO.recognition),
-    ceo_note_url: txt("CEO · recognition link (URL)", CEO.recognitionUrl),
+    ceo_note_url: plain("CEO · recognition link (URL)", CEO.recognitionUrl),
     ceo_org: txt("CEO · organisation line", "East Pipes Integrated Company"),
     paragraphs: rows(
-      "Message paragraphs (the last paragraph is shown larger)",
+      "Message · Paragraphs (the last one is shown larger) [Paragraph]",
       { text: "Paragraph" },
       [
         { text: "Today's world is fast-paced and rapidly evolving. The Kingdom's market continues to transform in response to national initiatives under Vision 2030, as well as new infrastructure growth opportunities and advanced manufacturing trends that place innovation, excellence and sustainability at the forefront." },
@@ -105,7 +108,7 @@ export const ceoMessage = defineSchema(
     ),
     proof_button: txt("Proof points · button label", "Explore our strategy"),
   },
-  { heading: "Message from the CEO", sub: "" },
+  { heading: "Message from the CEO", sub: "", image: EP_MEDIA.glance1 },
 );
 
 /** /our-story/mission-and-vision */
@@ -138,7 +141,7 @@ export const missionVision = defineSchema(
       ],
     ),
   },
-  { heading: "Mission, Vision & Values", sub: "" },
+  { heading: "Mission, Vision & Values", sub: "", image: "asset:lab-quality.jpg" },
 );
 
 /** /our-story/our-milestone */
@@ -164,6 +167,7 @@ export const milestones = defineSchema(
   {
     heading: "Our Milestone",
     sub: "From our founding in 2010 to becoming a publicly listed regional leader.",
+    image: "asset:spiral-mill.jpg",
   },
 );
 
@@ -179,7 +183,7 @@ export const strategy = defineSchema(
       "East Pipes' strategy rests on maintaining its competitive features — manufacturing capacity, business development and price competitiveness — through the following pillars.",
     ),
     pillars: rows(
-      "Strategy pillars",
+      "Approach · Strategy pillars [Pillar]",
       { tag: "Tag", title: "Title", body: "Text" },
       [
         {
@@ -218,11 +222,12 @@ export const strategy = defineSchema(
       ],
       "table",
     ),
-    button: txt("Button label", "Company governance"),
+    button: txt("Quality foundation · Button label", "Company governance"),
   },
   {
     heading: "Our Strategy",
     sub: "Preserving and strengthening our competitive advantage through manufacturing leadership, disciplined cost management and proactive business development.",
+    image: EP_MEDIA.whatWeDo1,
   },
 );
 
@@ -232,7 +237,7 @@ export const governance = defineSchema(
   {
     hero_eyebrow: txt("Hero · eyebrow", "Governance"),
     trust: rows(
-      "Trust strip (icons stay with each position)",
+      "Trust strip · Items (icons stay with each position) [Item]",
       { text: "Text" },
       [
         { text: "Listed on Tadawul (1321)" },
@@ -291,7 +296,7 @@ export const governance = defineSchema(
     esg_eyebrow: txt("ESG · eyebrow", "ESG Commitments"),
     esg_title: txt("ESG · title", "Building responsibly, for the long term."),
     esg: rows(
-      "ESG · pillars (one point per line)",
+      "ESG · Pillars (one point per line) [Pillar]",
       { letter: "Letter", title: "Title", points: "Points (one per line)" },
       [
         { letter: "E", title: "Environment", points: "Emissions reduction roadmap\nWater recycling & efficiency\nResponsible steel sourcing" },
@@ -304,6 +309,7 @@ export const governance = defineSchema(
   {
     heading: "Institutional-grade trust, by design.",
     sub: "As a publicly listed company, accountability and transparency are built into how we operate — from boardroom to shop floor.",
+    image: "asset:facility-flag.jpg",
   },
 );
 
@@ -334,8 +340,8 @@ export const boardOfDirectors = defineSchema(
     members_eyebrow: txt("Members · eyebrow", "Meet the Board"),
     members_title: txt("Members · title", "The Board of Directors."),
     members: rows(
-      "Members (photo URL travels with each person)",
-      { name: "Name", role: "Role", tag: "Tag", img: "Photo URL" },
+      "Members · Board members [Member]",
+      { img: sub.img("Photo"), name: "Name", role: "Role", tag: "Tag" },
       [
         { name: "Vipul Shiv Sahai Mathur", role: "Chairman", tag: "Non-Executive", img: `${CDN}/2025/11/vipul.webp` },
         { name: "Yazeed Abdulrahman Nasser Altoaimi", role: "Vice Chairman", tag: "Non-Executive", img: `${CDN}/2025/11/yazed.webp` },
@@ -347,6 +353,7 @@ export const boardOfDirectors = defineSchema(
         { name: "Viswanathan Hariharan Kollengode", role: "Board Member", tag: "Non-Executive", img: `${CDN}/2025/11/khv-267x300.webp` },
       ],
     ),
+    gov_image: img("Governance banner · Background image", EP_MEDIA.story2),
     gov_eyebrow: txt("Governance banner · eyebrow", "Corporate Governance"),
     gov_title: txt("Governance banner · title", "Governance that earns confidence."),
     gov_body: txt(
@@ -383,6 +390,7 @@ export const boardOfDirectors = defineSchema(
   {
     heading: "Stewardship you can trust.",
     sub: "An experienced board guiding East Pipes through its 2025–2029 term following the company's public listing on the Saudi Exchange.",
+    image: EP_MEDIA.glance1,
   },
 );
 
@@ -413,8 +421,8 @@ export const executiveLeadership = defineSchema(
     team_eyebrow: txt("Team · eyebrow", "Meet the Team"),
     team_title: txt("Team · title", "Executive Leadership."),
     team: rows(
-      "Team (photo URL travels with each person; the note/link is optional)",
-      { name: "Name", role: "Role", img: "Photo URL", note: "Note (optional)", note_url: "Note link (optional)" },
+      "Team · Team members (the note and its link are optional) [Team member]",
+      { img: sub.img("Photo"), name: "Name", role: "Role", note: "Note (optional)", note_url: sub.plain("Note link (optional)") },
       [
         { name: CEO.name, role: CEO.role, img: `${CDN}/2025/11/Darweesh-1.webp`, note: CEO.recognition, note_url: CEO.recognitionUrl },
         { name: "Mr. Sanjay K Shrivastava", role: "VP Operation", img: `${CDN}/2021/12/01-2Sanjay-Shrivastava-VP-Operations-1024x1024.jpg`, note: "", note_url: "" },
@@ -424,6 +432,7 @@ export const executiveLeadership = defineSchema(
         { name: "Mr. Santosh Dhimate", role: "Head SCM", img: `${CDN}/2021/12/01-2-Santosh-Dhimate-Supply-Chain-Head-400x400.jpg`, note: "", note_url: "" },
       ],
     ),
+    op_image: img("Operations banner · Background image", EP_MEDIA.whatWeDo1),
     op_eyebrow: txt("Operations banner · eyebrow", "How We Operate"),
     op_title: txt("Operations banner · title", "Strategy, executed daily."),
     op_body: txt(
@@ -442,10 +451,11 @@ export const executiveLeadership = defineSchema(
         { k: "People & capability", v: "Developing a 480-strong workforce through continuous training." },
       ],
     ),
-    button: txt("Button label", "Meet the Board of Directors"),
+    button: txt("Leadership focus · Button label", "Meet the Board of Directors"),
   },
   {
     heading: "Leading day-to-day excellence.",
     sub: "An experienced management team translating strategy into manufacturing excellence, quality and growth.",
+    image: EP_MEDIA.glance2,
   },
 );

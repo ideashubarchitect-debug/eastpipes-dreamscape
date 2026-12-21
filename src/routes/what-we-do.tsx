@@ -24,12 +24,8 @@ export const Route = createFileRoute("/what-we-do")({
   component: Solutions,
 });
 
-// Visuals stay with their position; the text comes from the CMS.
-const ecosystemVisuals = [
-  { img: EP_MEDIA.hsaw, icon: Layers },
-  { img: EP_MEDIA.doubleJointing, icon: Factory },
-  { img: EP_MEDIA.coating, icon: FlaskConical },
-];
+// Icons stay with their position; text and images come from the CMS.
+const ecosystemIcons = [Layers, Factory, FlaskConical];
 const sectorIcons = [Layers, Factory, Ship, FlaskConical];
 
 function Solutions() {
@@ -76,14 +72,13 @@ function Solutions() {
             />
             <div className="mt-14 grid gap-6 md:grid-cols-3">
               {c.rows("eco_cards").map((e, i) => {
-                const v = ecosystemVisuals[i % ecosystemVisuals.length];
-                const Icon = v.icon;
+                const Icon = ecosystemIcons[i % ecosystemIcons.length];
                 return (
                   <Reveal key={`${e.tag}-${i}`} delay={((i % 3) + 1) as 1 | 2 | 3}>
                     <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card">
                       <div className="relative aspect-[16/10] overflow-hidden bg-ink">
                         <img
-                          src={v.img}
+                          src={e.image}
                           alt={e.title}
                           className="absolute inset-0 h-full w-full object-cover opacity-80 transition duration-700 group-hover:scale-105 group-hover:opacity-70"
                         />

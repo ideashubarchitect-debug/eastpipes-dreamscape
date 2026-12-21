@@ -1,4 +1,5 @@
-import { defineSchema, rows, txt } from "@/lib/cms/define";
+import { defineSchema, img, rows, sub, txt } from "@/lib/cms/define";
+import { EP_MEDIA } from "@/lib/media";
 
 /** /our-projects */
 export const ourProjects = defineSchema(
@@ -6,7 +7,7 @@ export const ourProjects = defineSchema(
   {
     hero_eyebrow: txt("Hero · eyebrow", "Projects & Impact"),
     impact: rows(
-      "Impact stats",
+      "Impact numbers · Numbers [Number]",
       { value: "Value", label: "Label" },
       [
         { value: "75+", label: "Projects completed" },
@@ -23,10 +24,11 @@ export const ourProjects = defineSchema(
       "A selection of the energy, water and infrastructure programmes we are proud to have supplied.",
     ),
     cases: rows(
-      "Case studies (image stays with each position)",
-      { sector: "Sector", location: "Location", title: "Title", desc: "Description", metric: "Metric" },
+      "Case studies · Case studies [Case study]",
+      { image: sub.img("Image"), sector: "Sector", location: "Location", title: "Title", desc: "Description", metric: "Metric" },
       [
         {
+          image: "asset:hero-facility.png",
           sector: "Water Transmission",
           location: "Kingdom of Saudi Arabia",
           title: "Potable water distribution networks",
@@ -34,6 +36,7 @@ export const ourProjects = defineSchema(
           metric: 'HSAW · up to 100" dia',
         },
         {
+          image: "asset:spiral-mill.jpg",
           sector: "Oil & Gas",
           location: "Eastern Province, KSA",
           title: "Hydrocarbon transmission pipelines",
@@ -41,6 +44,7 @@ export const ourProjects = defineSchema(
           metric: "API 5L up to X-80",
         },
         {
+          image: "asset:pipe-interior.jpg",
           sector: "Irrigation",
           location: "Kingdom of Saudi Arabia",
           title: "Irrigation infrastructure",
@@ -48,6 +52,7 @@ export const ourProjects = defineSchema(
           metric: "Coated HSAW",
         },
         {
+          image: "asset:hero-banner.png",
           sector: "Coating",
           location: "Dammam, KSA",
           title: "Corrosion protection at scale",
@@ -66,6 +71,7 @@ export const ourProjects = defineSchema(
   {
     heading: "Execution you can measure in kilometres.",
     sub: "Behind every statistic is critical infrastructure delivered on time, to specification, in some of the most demanding environments on earth.",
+    image: "asset:welding-sparks.jpg",
   },
 );
 
@@ -115,6 +121,7 @@ export const oilAndGas = defineSchema(
         { t: "API approved", d: "An API-approved direct manufacturer trusted by major operators." },
       ],
     ),
+    banner_image: img("Banner · Background image", EP_MEDIA.story2),
     banner_eyebrow: txt("Banner · eyebrow", "Proven at Scale"),
     banner_title: txt("Banner · title", "Trusted by the largest operators."),
     banner_body: txt(
@@ -139,6 +146,7 @@ export const oilAndGas = defineSchema(
   {
     heading: "Pipe that moves the Kingdom's energy.",
     sub: "High-pressure HSAW line pipe up to API 5L grade X-80, engineered for the most demanding hydrocarbon transmission projects.",
+    image: EP_MEDIA.whatWeDo1,
   },
 );
 
@@ -188,6 +196,7 @@ export const potableWater = defineSchema(
         { t: "Double jointing", d: "Joints up to 26 m to cut field welds and speed installation." },
       ],
     ),
+    banner_image: img("Banner · Background image", EP_MEDIA.story1),
     banner_eyebrow: txt("Banner · eyebrow", "National Impact"),
     banner_title: txt("Banner · title", "Water security, engineered."),
     banner_body: txt(
@@ -212,5 +221,6 @@ export const potableWater = defineSchema(
   {
     heading: "Carrying water to communities.",
     sub: "Large-diameter HSAW pipe for the strategic water networks and irrigation systems that serve the Kingdom.",
+    image: EP_MEDIA.glance2,
   },
 );

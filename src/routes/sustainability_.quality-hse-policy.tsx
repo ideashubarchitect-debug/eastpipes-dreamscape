@@ -78,7 +78,7 @@ function Qhse() {
 
       {/* Lab parallax */}
       <Parallax
-        image={EP_MEDIA.story2}
+        image={c.img("lab_image")}
         eyebrow={c.s("lab_eyebrow")}
         title={c.s("lab_title")}
         body={c.s("lab_body")}
@@ -93,7 +93,7 @@ function Qhse() {
           </div>
           <Reveal>
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-ink">
-              <img src={EP_MEDIA.ancillary} alt="Laboratory testing" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+              <img src={c.img("improve_image")} alt="Laboratory testing" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
             </div>
           </Reveal>
         </div>

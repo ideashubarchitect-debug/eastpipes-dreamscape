@@ -77,7 +77,7 @@ function Bod() {
 
       {/* Parallax governance statement */}
       <Parallax
-        image={EP_MEDIA.story2}
+        image={c.img("gov_image")}
         eyebrow={c.s("gov_eyebrow")}
         title={c.s("gov_title")}
         body={c.s("gov_body")}

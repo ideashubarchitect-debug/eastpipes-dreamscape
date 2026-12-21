@@ -41,7 +41,7 @@ function Glance() {
           </div>
           <Reveal>
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-ink">
-              <img src={EP_MEDIA.glance2} alt="East Pipes facility" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+              <img src={c.img("who_image")} alt="East Pipes facility" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
             </div>
           </Reveal>
         </div>

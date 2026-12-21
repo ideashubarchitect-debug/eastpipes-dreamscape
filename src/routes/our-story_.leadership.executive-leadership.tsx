@@ -84,7 +84,7 @@ function Exec() {
       </Section>
 
       <Parallax
-        image={EP_MEDIA.whatWeDo1}
+        image={c.img("op_image")}
         eyebrow={c.s("op_eyebrow")}
         title={c.s("op_title")}
         body={c.s("op_body")}

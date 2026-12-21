@@ -43,7 +43,7 @@ function CeoMessage() {
             <div className="lift media-zoom group relative overflow-hidden rounded-3xl bg-ink">
               <div className="aspect-[4/5]">
                 <img
-                  src={EP_MEDIA.ceo}
+                  src={c.img("ceo_photo")}
                   alt={c.s("ceo_name")}
                   className="absolute inset-0 h-full w-full object-cover object-top"
                 />

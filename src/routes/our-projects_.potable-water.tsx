@@ -84,7 +84,7 @@ function PotableWater() {
 
       {/* Parallax */}
       <Parallax
-        image={EP_MEDIA.story1}
+        image={c.img("banner_image")}
         eyebrow={c.s("banner_eyebrow")}
         title={c.s("banner_title")}
         body={c.s("banner_body")}

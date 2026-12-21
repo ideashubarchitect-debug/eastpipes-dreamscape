@@ -1,4 +1,5 @@
-import { defineSchema, rows, txt } from "@/lib/cms/define";
+import { defineSchema, img, rows, txt } from "@/lib/cms/define";
+import { EP_MEDIA } from "@/lib/media";
 
 /** /sustainability */
 export const sustainability = defineSchema(
@@ -31,6 +32,7 @@ export const sustainability = defineSchema(
   {
     heading: "Building the future without compromising it.",
     sub: "Sustainability is engineered into our operations — from the energy we use to the water we recycle and the steel we recover.",
+    image: EP_MEDIA.sustainability,
   },
 );
 
@@ -69,6 +71,7 @@ export const ourApproach = defineSchema(
         { tag: "Governance", title: "Operating responsibly", points: "Robust corporate governance\nTransparent disclosure as a listed company\nStrong risk and compliance controls" },
       ],
     ),
+    banner_image: img("Banner · Background image", EP_MEDIA.story2),
     banner_eyebrow: txt("Banner · eyebrow", "Vision 2030"),
     banner_title: txt("Banner · title", "Enabling a sustainable Kingdom."),
     banner_body: txt(
@@ -103,6 +106,7 @@ export const ourApproach = defineSchema(
   {
     heading: "Building the future, responsibly.",
     sub: "Sustainability is engineered into how we operate — protecting the environment, investing in our people, and upholding the governance expected of a listed company.",
+    image: EP_MEDIA.sustainability,
   },
 );
 
@@ -142,6 +146,7 @@ export const csr = defineSchema(
         { t: "Local content", d: "An active supporter of the Kingdom's local-content programmes and Vision 2030." },
       ],
     ),
+    banner_image: img("Banner · Background image", EP_MEDIA.story1),
     banner_eyebrow: txt("Banner · eyebrow", "Our People"),
     banner_title: txt("Banner · title", "A team that builds nations."),
     banner_body: txt(
@@ -153,6 +158,7 @@ export const csr = defineSchema(
   {
     heading: "Investing in our people and communities.",
     sub: "Our workforce is our greatest asset — and we are committed to contributing meaningfully to the communities and the Kingdom we are part of.",
+    image: EP_MEDIA.glance2,
   },
 );
 
@@ -192,6 +198,7 @@ export const energyManagement = defineSchema(
         { t: "Resource recovery", d: "Maximising steel yield and minimising material and energy waste." },
       ],
     ),
+    banner_image: img("Banner · Background image", EP_MEDIA.whatWeDo2),
     banner_eyebrow: txt("Banner · eyebrow", "Continuous Improvement"),
     banner_title: txt("Banner · title", "Measured, monitored, improved."),
     banner_body: txt(
@@ -202,6 +209,7 @@ export const energyManagement = defineSchema(
   {
     heading: "Energy, managed responsibly.",
     sub: "We continually invest in efficient equipment and disciplined monitoring to reduce energy intensity across our manufacturing campus.",
+    image: EP_MEDIA.story2,
   },
 );
 
@@ -247,12 +255,14 @@ export const qhse = defineSchema(
       ],
       "table",
     ),
+    lab_image: img("Laboratory banner · Background image", EP_MEDIA.story2),
     lab_eyebrow: txt("Laboratory banner · eyebrow", "Laboratory Services"),
     lab_title: txt("Laboratory banner · title", "Verified, to the highest standards."),
     lab_body: txt(
       "Laboratory banner · text",
       "Our fully equipped, ISO 17025-certified laboratory tests pipe and coating products — evaluating material properties, dimensional tolerances and coating performance.",
     ),
+    improve_image: img("Continuous improvement · Image", EP_MEDIA.ancillary),
     improve_eyebrow: txt("Continuous improvement · eyebrow", "Continuous Improvement"),
     improve_title: txt("Continuous improvement · title", "Audited and accountable."),
     improve_body: txt(
@@ -263,5 +273,6 @@ export const qhse = defineSchema(
   {
     heading: "Quality, Health, Safety & Environment.",
     sub: "An uncompromising commitment to manufacturing excellence, safety and environmental responsibility — independently certified to international standards.",
+    image: EP_MEDIA.glance1,
   },
 );

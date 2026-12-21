@@ -20,7 +20,6 @@ import { StockChart } from "@/components/site/StockChart";
 import { LISTING, IR_EMAIL, ANALYST, SHOW_ANALYST_RATING, formatNumber } from "@/lib/market";
 import { useStockQuote } from "@/hooks/use-stock-quote";
 import { EP_MEDIA } from "@/lib/media";
-import story from "@/assets/spiral-mill.jpg";
 import { listDisclosures } from "@/lib/disclosures";
 import { SAUDI_EXCHANGE, categoryLabel, formatDisplayDate } from "@/lib/news";
 import { useLanguage } from "@/hooks/use-language";
@@ -298,7 +297,7 @@ function Investors() {
 
         {/* Editorial growth story */}
         <StorySection
-          image={story}
+          image={c.img("story_image")}
           eyebrow={c.s("story_eyebrow")}
           title={c.s("story_title")}
           body={c.s("story_body")}
