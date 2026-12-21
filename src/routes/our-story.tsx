@@ -8,6 +8,7 @@ import { StorySection } from "@/components/site/StorySection";
 import { Parallax, SplitFeature } from "@/components/site/Parallax";
 import { Reveal } from "@/components/site/Reveal";
 import { Counter } from "@/components/site/Counter";
+import { AnimatedValue } from "@/components/site/AnimatedValue";
 import { EP_MEDIA } from "@/lib/media";
 import { usePageFields } from "@/hooks/use-page-fields";
 import { cmsStr, cmsRows, rowStr } from "@/lib/wordpress/page-fields";
@@ -151,7 +152,7 @@ function OurStory() {
                 return (
                   <Reveal key={s.label} delay={((i % 4) + 1) as 1 | 2 | 3 | 4}>
                     <div className="text-5xl font-semibold tabular-nums text-white md:text-6xl">
-                      {value ? value : <Counter to={s.to} suffix={s.suffix} />}
+                      {value ? <AnimatedValue value={value} /> : <Counter to={s.to} suffix={s.suffix} />}
                     </div>
                     <div className="mt-3 text-sm uppercase tracking-widest text-white/55">
                       {label}

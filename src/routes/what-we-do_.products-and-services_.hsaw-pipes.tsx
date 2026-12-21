@@ -13,10 +13,12 @@ import {
 import { InfoPage, Section, SpecTable } from "@/components/site/InfoPage";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Reveal } from "@/components/site/Reveal";
-import { Counter } from "@/components/site/Counter";
+import { AnimatedValue } from "@/components/site/AnimatedValue";
 import { EP_MEDIA } from "@/lib/media";
 import { MajorProjects } from "@/components/site/MajorProjects";
 import { listContracts } from "@/lib/disclosures";
+import { useCms } from "@/hooks/use-cms";
+import { hsawPipes } from "@/lib/cms/schemas/what-we-do";
 
 export const Route = createFileRoute("/what-we-do_/products-and-services_/hsaw-pipes")({
   head: () => ({
@@ -33,90 +35,45 @@ export const Route = createFileRoute("/what-we-do_/products-and-services_/hsaw-p
   component: HsawPipes,
 });
 
-/**
- * Basic handling / installation guidance (EPIC feedback V2, item 5).
- * Layout is ready; the section stays hidden until East Pipes provides the
- * approved technical text, e.g. { title: "Storage & stacking", text: "…" }.
- */
-const HANDLING: { title: string; text: string }[] = [];
-
-const specKpis = [
-  { icon: Ruler, value: "20–100", unit: '"', label: "Outer diameter" },
-  { icon: Layers3, value: "1", unit: '" max', label: "Wall thickness" },
-  { icon: Gauge, value: "8–18", unit: " m", label: "Pipe length" },
-  { icon: Factory, value: "4", unit: " lines", label: "Production lines" },
-];
-
-const applications = [
-  {
-    icon: Droplets,
-    name: "Water",
-    desc: "Potable water distribution and bulk transmission networks across the Kingdom.",
-  },
-  {
-    icon: Flame,
-    name: "Oil & Gas",
-    desc: "High-pressure transmission pipelines up to API 5L grade X-80.",
-  },
-  {
-    icon: Factory,
-    name: "Industrial",
-    desc: "Structural and process piping engineered to demanding project specifications.",
-  },
-];
-
-const advantages = [
-  "Dual overlapping inner and outer spiral welds that significantly enhance rigidity and pressure-bearing capacity.",
-  "Submerged arc welding process delivering superior impact toughness and structural integrity.",
-  "Flexible diameter production from a single strip width, reducing material waste.",
-  "Tight dimensional tolerances achieved without post-weld sizing or straightening.",
-];
-
-const standards = ["API 5L (to X-80)", "API Spec Q1", "ASTM", "AWWA", "EN", "ISO", "Saudi Aramco"];
+const kpiIcons = [Ruler, Layers3, Gauge, Factory];
+const appIcons = [Droplets, Flame, Factory];
 
 function HsawPipes() {
   const contracts = Route.useLoaderData();
+  const c = useCms(hsawPipes);
+  const handling = c.rows("handling");
   return (
     <InfoPage
       image={EP_MEDIA.hsaw}
-      eyebrow="Products & Services"
+      eyebrow={c.s("hero_eyebrow")}
       title="HSAW Pipes"
       sub="Helical Submerged Arc Welded steel pipes for water, oil and gas — engineered to the world's most demanding standards."
-      cta={{ label: "Request a quote", to: "/get-quote" }}
-      stats={[
-        { value: "500K MT", label: "Annual capacity" },
-        { value: "4", label: "Production lines" },
-        { value: '100"', label: "Max diameter" },
-        { value: "X-80", label: "API 5L grade" },
-      ]}
+      cta={{ label: c.s("hero_cta"), to: "/get-quote" }}
+      stats={c.rows("hero_stats")}
     >
       {/* Intro + KPI cards */}
       <Section>
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
           <div>
-            <SectionHeading eyebrow="Overview" title="500,000 MT a year, across four lines." />
+            <SectionHeading eyebrow={c.s("overview_eyebrow")} title={c.s("overview_title")} />
             <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-              The factory has an annual production capacity of 500,000 metric tons across four
-              production lines capable of producing steel pipes for water, oil and gas applications,
-              powered by state-of-the-art capabilities to meet our customers' expectations. East
-              Pipes is American Petroleum Institute (API) approved to produce high-grade steel
-              pipes.
+              {c.s("overview_body")}
             </p>
             <div className="mt-8 flex items-center gap-3 rounded-xl border border-border bg-secondary p-5">
               <Award className="h-8 w-8 shrink-0 text-brand" />
               <div>
                 <div className="text-2xl font-semibold text-foreground">
-                  <Counter to={500} suffix="K MT" /> / year
+                  <AnimatedValue value={c.s("callout_value")} />
                 </div>
-                <div className="text-sm text-muted-foreground">Annual HSAW production capacity</div>
+                <div className="text-sm text-muted-foreground">{c.s("callout_label")}</div>
               </div>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-4">
-            {specKpis.map((k, i) => {
-              const Icon = k.icon;
+            {c.rows("kpis").map((k, i) => {
+              const Icon = kpiIcons[i % kpiIcons.length];
               return (
-                <Reveal key={k.label} delay={((i % 4) + 1) as 1 | 2 | 3 | 4}>
+                <Reveal key={`${k.label}-${i}`} delay={((i % 4) + 1) as 1 | 2 | 3 | 4}>
                   <div className="h-full rounded-2xl border border-border bg-card p-6">
                     <Icon className="h-6 w-6 text-brand" />
                     <div className="mt-4 text-2xl font-semibold tabular-nums text-foreground">
@@ -134,15 +91,12 @@ function HsawPipes() {
 
       {/* Applications */}
       <Section tone="muted">
-        <SectionHeading
-          eyebrow="Applications"
-          title="Built for the Kingdom's critical infrastructure."
-        />
+        <SectionHeading eyebrow={c.s("apps_eyebrow")} title={c.s("apps_title")} />
         <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {applications.map((a, i) => {
-            const Icon = a.icon;
+          {c.rows("apps").map((a, i) => {
+            const Icon = appIcons[i % appIcons.length];
             return (
-              <Reveal key={a.name} delay={((i % 3) + 1) as 1 | 2 | 3}>
+              <Reveal key={`${a.name}-${i}`} delay={((i % 3) + 1) as 1 | 2 | 3}>
                 <div className="h-full rounded-2xl border border-border bg-card p-8">
                   <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand/10 text-brand">
                     <Icon className="h-5 w-5" />
@@ -161,15 +115,12 @@ function HsawPipes() {
         <MajorProjects contracts={contracts} tone="dark" limit={6} />
       </Section>
       {/* Handling & installation guidance — renders once East Pipes provides it */}
-      {HANDLING.length > 0 && (
+      {handling.length > 0 && (
         <Section tone="muted">
-          <SectionHeading
-            eyebrow="Handling & Installation"
-            title="Getting the best from HSAW pipe."
-          />
+          <SectionHeading eyebrow={c.s("handling_eyebrow")} title={c.s("handling_title")} />
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {HANDLING.map((h, i) => (
-              <Reveal key={h.title} delay={((i % 3) + 1) as 1 | 2 | 3}>
+            {handling.map((h, i) => (
+              <Reveal key={`${h.title}-${i}`} delay={((i % 3) + 1) as 1 | 2 | 3}>
                 <div className="h-full rounded-2xl border border-border bg-card p-7">
                   <div className="text-xs font-medium uppercase tracking-widest text-brand">
                     {String(i + 1).padStart(2, "0")}
@@ -196,9 +147,9 @@ function HsawPipes() {
             </div>
           </Reveal>
           <div>
-            <SectionHeading tone="dark" eyebrow="The HSAW Edge" title="Engineered to outperform." />
+            <SectionHeading tone="dark" eyebrow={c.s("edge_eyebrow")} title={c.s("edge_title")} />
             <ul className="mt-8 space-y-4">
-              {advantages.map((a, i) => (
+              {c.rows("edge_points").map((a, i) => (
                 <Reveal
                   key={i}
                   as="li"
@@ -206,7 +157,7 @@ function HsawPipes() {
                   className="flex gap-3"
                 >
                   <Check className="mt-1 h-5 w-5 shrink-0 text-brand" />
-                  <span className="text-white/80">{a}</span>
+                  <span className="text-white/80">{a.text}</span>
                 </Reveal>
               ))}
             </ul>
@@ -218,28 +169,20 @@ function HsawPipes() {
       <Section>
         <div className="grid gap-12 lg:grid-cols-2 lg:items-start">
           <div>
-            <SectionHeading eyebrow="Specifications" title="Full HSAW range." />
+            <SectionHeading eyebrow={c.s("specs_eyebrow")} title={c.s("specs_title")} />
             <div className="mt-8">
-              <SpecTable
-                rows={[
-                  ["Outer diameter", "20 – 100 inches"],
-                  ["Wall thickness", "Up to 25.4 mm (1 inch)"],
-                  ["Pipe length", "8 – 18 metres"],
-                  ["Annual capacity", "Up to 500,000 metric tons"],
-                  ["Grade", "API 5L up to X-80"],
-                ]}
-              />
+              <SpecTable rows={c.rows("specs").map((r) => [r.k, r.v] as [string, string])} />
             </div>
           </div>
           <div>
-            <SectionHeading eyebrow="Standards" title="Certified & compliant." />
+            <SectionHeading eyebrow={c.s("standards_eyebrow")} title={c.s("standards_title")} />
             <div className="mt-8 flex flex-wrap gap-3">
-              {standards.map((s) => (
+              {c.rows("standards").map((s, i) => (
                 <span
-                  key={s}
+                  key={`${s.text}-${i}`}
                   className="rounded-full border border-border bg-secondary px-4 py-2 text-sm font-medium text-foreground"
                 >
-                  {s}
+                  {s.text}
                 </span>
               ))}
             </div>
@@ -248,13 +191,13 @@ function HsawPipes() {
                 to="/what-we-do/products-and-services/double-jointing"
                 className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium text-white transition hover:bg-brand"
               >
-                Double Jointing <ArrowUpRight className="h-4 w-4" />
+                {c.s("link_dj")} <ArrowUpRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/what-we-do/products-and-services/coating"
                 className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-medium text-ink transition hover:border-brand hover:text-brand"
               >
-                Coating <ArrowUpRight className="h-4 w-4" />
+                {c.s("link_coating")} <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
           </div>

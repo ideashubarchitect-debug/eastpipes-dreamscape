@@ -10,12 +10,21 @@ import { wpFetch } from "@/lib/wordpress/client";
 type JsonValue = string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
 export type PageFields = Record<string, JsonValue>;
 
+// Short server-side cache so a burst of page views doesn't hammer WordPress;
+// admin edits still show up within a minute.
+const TTL_MS = 60_000;
+const cache = new Map<string, { at: number; value: PageFields | null }>();
+
 export const getPageFields = createServerFn({ method: "GET" })
   .validator((slug: unknown) => String(slug ?? ""))
   .handler(async ({ data: slug }): Promise<PageFields | null> => {
     if (!slug) return null;
+    const hit = cache.get(slug);
+    if (hit && Date.now() - hit.at < TTL_MS) return hit.value;
     const d = await wpFetch<PageFields>("/eastpipes/v1/page", { slug });
-    return d ?? null;
+    const value = d ?? null;
+    cache.set(slug, { at: Date.now(), value });
+    return value;
   });
 
 /** CMS string for `key`, or the fallback when empty/missing. */

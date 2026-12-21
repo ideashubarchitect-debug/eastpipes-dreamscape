@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "sync:disclosures": "node scripts/sync-disclosures.ts"
+    "sync:disclosures": "node scripts/sync-disclosures.ts",
+    "gen:cms": "node scripts/gen-cms-schema.ts"
   },
   "dependencies": {
     "@cloudflare/vite-plugin": "^1.25.5",
