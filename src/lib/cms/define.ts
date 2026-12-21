@@ -41,17 +41,26 @@ export const rows = <S extends Record<string, string>>(
   layout: "block" | "table" = "block",
 ): RowsField<S> => ({ kind: "rows", label, subs, def, layout });
 
+/**
+ * The page's hero heading / subheading exactly as shown on the live page.
+ * The backend uses it to correct an earlier approximate seed — only when an
+ * editor hasn't changed the value yet. Use "" for "this page has no subheading".
+ */
+export type HeroText = { heading?: string; sub?: string };
+
 export type PageSchema<F extends Record<string, SchemaField> = Record<string, SchemaField>> = {
   /** Flattened route slug of the mirrored WordPress page, e.g. "our-story-our-strategy". */
   slug: string;
   fields: F;
+  hero?: HeroText;
 };
 
 export function defineSchema<F extends Record<string, SchemaField>>(
   slug: string,
   fields: F,
+  hero?: HeroText,
 ): PageSchema<F> {
-  return { slug, fields };
+  return { slug, fields, hero };
 }
 
 /* ---- Type helpers used by useCms ---- */

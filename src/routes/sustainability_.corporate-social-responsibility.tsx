@@ -5,6 +5,8 @@ import { SectionHeading } from "@/components/site/SectionHeading";
 import { Parallax } from "@/components/site/Parallax";
 import { Reveal } from "@/components/site/Reveal";
 import { EP_MEDIA } from "@/lib/media";
+import { useCms } from "@/hooks/use-cms";
+import { csr } from "@/lib/cms/schemas/sustainability";
 
 export const Route = createFileRoute("/sustainability_/corporate-social-responsibility")({
   head: () => ({
@@ -20,54 +22,37 @@ export const Route = createFileRoute("/sustainability_/corporate-social-responsi
   component: Csr,
 });
 
-const pillars = [
-  { icon: GraduationCap, t: "People & training", d: "Regular internal and external training programmes that grow technical skills and uphold safety." },
-  { icon: Users, t: "Local talent", d: "Developing a 480-strong workforce and supporting Saudization and local capability." },
-  { icon: HeartHandshake, t: "Community", d: "Contributing meaningfully to the communities in which we operate." },
-  { icon: ShieldCheck, t: "Local content", d: "An active supporter of the Kingdom's local-content programmes and Vision 2030." },
-];
+const icons = [GraduationCap, Users, HeartHandshake, ShieldCheck];
 
 function Csr() {
+  const c = useCms(csr);
   return (
     <InfoPage
       image={EP_MEDIA.glance2}
-      eyebrow="Sustainability · Social"
+      eyebrow={c.s("hero_eyebrow")}
       title="Investing in our people and communities."
       sub="Our workforce is our greatest asset — and we are committed to contributing meaningfully to the communities and the Kingdom we are part of."
-      stats={[
-        { value: "480+", label: "Workforce" },
-        { value: "Local content", label: "Prioritised" },
-        { value: "Training", label: "Continuous" },
-        { value: "Vision 2030", label: "Aligned" },
-      ]}
+      stats={c.rows("hero_stats")}
     >
       <Section>
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-7">
             <div className="accent-bar" />
-            <p className="lede text-balance font-medium text-foreground">
-              Our workforce is our greatest asset. East Pipes invests in regular training
-              programmes — both internal and through external providers — to develop skills, uphold
-              safety and keep pace with industry developments.
-            </p>
+            <p className="lede text-balance font-medium text-foreground">{c.s("lede_main")}</p>
           </div>
           <div className="lg:col-span-5">
-            <p className="text-lg leading-relaxed text-muted-foreground">
-              As a leading Saudi manufacturer, we actively support the Kingdom's local-content
-              programmes and contribute to national industrial development — reinforcing our role
-              in the communities we serve.
-            </p>
+            <p className="text-lg leading-relaxed text-muted-foreground">{c.s("lede_secondary")}</p>
           </div>
         </div>
       </Section>
 
       <Section tone="muted">
-        <SectionHeading eyebrow="Our Commitments" title="People, talent and community." />
+        <SectionHeading eyebrow={c.s("commitments_eyebrow")} title={c.s("commitments_title")} />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {pillars.map((p, i) => {
-            const Icon = p.icon;
+          {c.rows("commitments").map((p, i) => {
+            const Icon = icons[i % icons.length];
             return (
-              <Reveal key={p.t} delay={((i % 4) + 1) as 1 | 2 | 3 | 4}>
+              <Reveal key={`${p.t}-${i}`} delay={((i % 4) + 1) as 1 | 2 | 3 | 4}>
                 <div className="lift h-full rounded-2xl border border-border bg-card p-7">
                   <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand/10 text-brand">
                     <Icon className="h-5 w-5" />
@@ -83,10 +68,10 @@ function Csr() {
 
       <Parallax
         image={EP_MEDIA.story1}
-        eyebrow="Our People"
-        title="A team that builds nations."
-        body="From engineers to operators, our people take pride in manufacturing the infrastructure that powers the Kingdom."
-        cta={{ label: "Join our team", to: "/career" }}
+        eyebrow={c.s("banner_eyebrow")}
+        title={c.s("banner_title")}
+        body={c.s("banner_body")}
+        cta={{ label: c.s("banner_button"), to: "/career" }}
       />
     </InfoPage>
   );

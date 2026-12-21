@@ -49,12 +49,14 @@ const pages = ALL_SCHEMAS.map((schema: any) => {
     }
     const subs = Object.entries(f.subs).map(([sname, slabel]) => {
       if (!/^[a-z][a-z0-9_]*$/.test(sname)) throw new Error(`${schema.slug}.${name}: bad sub "${sname}"`);
-      const longest = Math.max(0, ...f.def.map((r: any) => String(r[sname] ?? "").length));
-      return { name: sname, label: slabel, type: longest > LONG ? "textarea" : "text" };
+      const values = f.def.map((r: any) => String(r[sname] ?? ""));
+      const longest = Math.max(0, ...values.map((v: string) => v.length));
+      const multiline = values.some((v: string) => v.includes("\n"));
+      return { name: sname, label: slabel, type: longest > LONG || multiline ? "textarea" : "text" };
     });
     return { kind: "rows", name, label: f.label, layout: f.layout, subs, def: f.def };
   });
-  return { slug: schema.slug, fields };
+  return { slug: schema.slug, hero: schema.hero ?? null, fields };
 });
 
 mkdirSync(dirname(out), { recursive: true });

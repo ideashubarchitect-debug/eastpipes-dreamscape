@@ -11,12 +11,51 @@ import {
   productsAndServices,
   whatWeDo,
 } from "@/lib/cms/schemas/what-we-do";
+import {
+  atAGlance,
+  boardOfDirectors,
+  ceoMessage,
+  executiveLeadership,
+  governance,
+  milestones,
+  missionVision,
+  strategy,
+} from "@/lib/cms/schemas/our-story";
+
+import { oilAndGas, ourProjects, potableWater } from "@/lib/cms/schemas/our-projects";
+import {
+  csr,
+  energyManagement,
+  ourApproach,
+  qhse,
+  sustainability,
+} from "@/lib/cms/schemas/sustainability";
 
 export const ALL_SCHEMAS: PageSchema[] = [
+  // Our Projects
+  ourProjects,
+  oilAndGas,
+  potableWater,
+  // Sustainability
+  sustainability,
+  ourApproach,
+  csr,
+  energyManagement,
+  qhse,
+  // What We Do
   whatWeDo,
   productsAndServices,
   hsawPipes,
   doubleJointing,
   coating,
   ancillary,
+  // Our Story
+  atAGlance,
+  ceoMessage,
+  missionVision,
+  milestones,
+  strategy,
+  governance,
+  boardOfDirectors,
+  executiveLeadership,
 ];
