@@ -6,6 +6,8 @@ import { Parallax } from "@/components/site/Parallax";
 import { Reveal } from "@/components/site/Reveal";
 import { NOMINATIONS_EMAIL } from "@/lib/market";
 import { EP_MEDIA } from "@/lib/media";
+import { useCms } from "@/hooks/use-cms";
+import { nominations } from "@/lib/cms/schemas/investor-relations";
 
 export const Route = createFileRoute("/investor-relations_/nominations")({
   head: () => ({
@@ -21,52 +23,37 @@ export const Route = createFileRoute("/investor-relations_/nominations")({
   component: Nominations,
 });
 
-const steps = [
-  { icon: FileSignature, t: "Eligibility & forms", d: "Review the nomination requirements and complete the official forms." },
-  { icon: CalendarClock, t: "Submission window", d: "Submit candidacy within the announced nomination period." },
-  { icon: CheckCircle2, t: "Review & disclosure", d: "Candidacies are reviewed and disclosed in line with regulations." },
-];
+const stepIcons = [FileSignature, CalendarClock, CheckCircle2];
 
 function Nominations() {
+  const c = useCms(nominations);
   return (
     <InfoPage
       image={EP_MEDIA.glance1}
-      eyebrow="Investor Relations · Nominations"
+      eyebrow={c.s("hero_eyebrow")}
       title="Board nominations 2025–2029."
       sub="Following its public listing on the Saudi Exchange, East Pipes initiated Board of Directors nominations for the 2025–2029 term."
-      stats={[
-        { value: "2025–2029", label: "Board term" },
-        { value: "Tadawul 1321", label: "Listed" },
-        { value: "Governance", label: "CMA-aligned" },
-        { value: "Open", label: "Process" },
-      ]}
+      stats={c.rows("hero_stats")}
     >
       <Section>
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-7">
             <div className="accent-bar" />
-            <p className="lede text-balance font-medium text-foreground">
-              As a publicly listed company, East Pipes follows a transparent, regulated process for
-              nominating and electing its Board of Directors.
-            </p>
+            <p className="lede text-balance font-medium text-foreground">{c.s("lede_main")}</p>
           </div>
           <div className="lg:col-span-5">
-            <p className="text-lg leading-relaxed text-muted-foreground">
-              Shareholders and prospective candidates can find nomination requirements, forms and
-              timelines through the company's official disclosures. For queries, please contact our
-              Board Nominations &amp; Investor Relations team.
-            </p>
+            <p className="text-lg leading-relaxed text-muted-foreground">{c.s("lede_secondary")}</p>
           </div>
         </div>
       </Section>
 
       <Section tone="muted">
-        <SectionHeading eyebrow="The Process" title="How nominations work." />
+        <SectionHeading eyebrow={c.s("process_eyebrow")} title={c.s("process_title")} />
         <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {steps.map((s, i) => {
-            const Icon = s.icon;
+          {c.rows("steps").map((s, i) => {
+            const Icon = stepIcons[i % stepIcons.length];
             return (
-              <Reveal key={s.t} delay={((i % 3) + 1) as 1 | 2 | 3}>
+              <Reveal key={`${s.t}-${i}`} delay={((i % 3) + 1) as 1 | 2 | 3}>
                 <div className="lift h-full rounded-2xl border border-border bg-card p-8">
                   <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand/10 text-brand">
                     <Icon className="h-5 w-5" />
@@ -86,7 +73,11 @@ function Nominations() {
           <div className="absolute inset-0 bg-grid-dark opacity-40" />
           <div className="relative flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
             <div>
-              <SectionHeading tone="dark" eyebrow="Get in Touch" title="Board Nominations & IR." />
+              <SectionHeading
+                tone="dark"
+                eyebrow={c.s("contact_eyebrow")}
+                title={c.s("contact_title")}
+              />
             </div>
             <a
               href={`mailto:${NOMINATIONS_EMAIL}`}
@@ -94,7 +85,7 @@ function Nominations() {
             >
               <Mail className="h-7 w-7 text-brand" />
               <div>
-                <div className="text-sm text-white/55">Email us</div>
+                <div className="text-sm text-white/55">{c.s("contact_label")}</div>
                 <div className="font-medium text-white">{NOMINATIONS_EMAIL}</div>
               </div>
             </a>
@@ -104,10 +95,10 @@ function Nominations() {
 
       <Parallax
         image={EP_MEDIA.story2}
-        eyebrow="Governance"
-        title="Independent, accountable, transparent."
-        body="A governance framework built to the standards expected of a listed enterprise."
-        cta={{ label: "Company governance", to: "/our-story/company-governance" }}
+        eyebrow={c.s("banner_eyebrow")}
+        title={c.s("banner_title")}
+        body={c.s("banner_body")}
+        cta={{ label: c.s("banner_button"), to: "/our-story/company-governance" }}
       />
     </InfoPage>
   );

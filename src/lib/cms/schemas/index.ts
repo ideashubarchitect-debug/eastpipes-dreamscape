@@ -22,6 +22,15 @@ import {
   strategy,
 } from "@/lib/cms/schemas/our-story";
 
+import {
+  analystCoverage,
+  disclaimer,
+  faqs,
+  investorRelations,
+  irResources,
+  nominations,
+  stockInformation,
+} from "@/lib/cms/schemas/investor-relations";
 import { oilAndGas, ourProjects, potableWater } from "@/lib/cms/schemas/our-projects";
 import {
   csr,
@@ -32,6 +41,14 @@ import {
 } from "@/lib/cms/schemas/sustainability";
 
 export const ALL_SCHEMAS: PageSchema[] = [
+  // Investor Relations
+  investorRelations,
+  stockInformation,
+  irResources,
+  analystCoverage,
+  faqs,
+  nominations,
+  disclaimer,
   // Our Projects
   ourProjects,
   oilAndGas,

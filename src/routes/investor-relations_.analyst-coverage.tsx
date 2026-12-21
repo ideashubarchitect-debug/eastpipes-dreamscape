@@ -1,11 +1,13 @@
-import { createFileRoute, Link, redirect } from "@tanstack/react-router";
-import { ArrowUpRight, TrendingUp, Target, BadgeCheck } from "lucide-react";
+import { createFileRoute, redirect } from "@tanstack/react-router";
+import { TrendingUp, Target, BadgeCheck } from "lucide-react";
 import { InfoPage, Section } from "@/components/site/InfoPage";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Parallax } from "@/components/site/Parallax";
 import { Reveal } from "@/components/site/Reveal";
 import { ANALYST, SHOW_ANALYST_RATING } from "@/lib/market";
 import { EP_MEDIA } from "@/lib/media";
+import { useCms } from "@/hooks/use-cms";
+import { analystCoverage } from "@/lib/cms/schemas/investor-relations";
 
 export const Route = createFileRoute("/investor-relations_/analyst-coverage")({
   // Hidden until East Pipes IR/Legal approve publishing the rating.
@@ -25,17 +27,15 @@ export const Route = createFileRoute("/investor-relations_/analyst-coverage")({
   component: AnalystCoverage,
 });
 
-const drivers = [
-  { icon: TrendingUp, t: "Market leadership", d: "Over 50% of the Saudi HSAW market across the past three years." },
-  { icon: Target, t: "Scale & capacity", d: "500,000 MT annual capacity across four integrated production lines." },
-  { icon: BadgeCheck, t: "Proven delivery", d: "An API-approved manufacturer trusted by Saudi Aramco and SWCC." },
-];
+const driverIcons = [TrendingUp, Target, BadgeCheck];
 
 function AnalystCoverage() {
+  const c = useCms(analystCoverage);
+  // The rating itself (firm, target, upside) is approved data and stays in code.
   return (
     <InfoPage
       image={EP_MEDIA.ipo}
-      eyebrow="Investor Relations · Analyst Coverage"
+      eyebrow={c.s("hero_eyebrow")}
       title="The street is positive."
       sub="Independent research coverage reflecting confidence in East Pipes' market position and growth prospects."
       stats={[
@@ -48,9 +48,9 @@ function AnalystCoverage() {
       <Section>
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
           <SectionHeading
-            eyebrow="Initiating Coverage"
-            title="A confident outlook."
-            intro="East Pipes has received initiating analyst coverage, underlining the strength of its market leadership, scale and execution track record."
+            eyebrow={c.s("intro_eyebrow")}
+            title={c.s("intro_title")}
+            intro={c.s("intro_body")}
           />
           <Reveal>
             <div className="rounded-2xl border border-border bg-card p-8">
@@ -80,12 +80,12 @@ function AnalystCoverage() {
       </Section>
 
       <Section tone="muted">
-        <SectionHeading eyebrow="What Underpins the View" title="The investment thesis." />
+        <SectionHeading eyebrow={c.s("thesis_eyebrow")} title={c.s("thesis_title")} />
         <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {drivers.map((d, i) => {
-            const Icon = d.icon;
+          {c.rows("drivers").map((d, i) => {
+            const Icon = driverIcons[i % driverIcons.length];
             return (
-              <Reveal key={d.t} delay={((i % 3) + 1) as 1 | 2 | 3}>
+              <Reveal key={`${d.t}-${i}`} delay={((i % 3) + 1) as 1 | 2 | 3}>
                 <div className="lift h-full rounded-2xl border border-border bg-card p-8">
                   <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand/10 text-brand">
                     <Icon className="h-5 w-5" />
@@ -101,10 +101,10 @@ function AnalystCoverage() {
 
       <Parallax
         image={EP_MEDIA.story2}
-        eyebrow="The Opportunity"
-        title="A listed leader, built for the long term."
-        body="Explore the full East Pipes investment case and connect with our investor relations team."
-        cta={{ label: "Investor relations hub", to: "/investor-relations" }}
+        eyebrow={c.s("banner_eyebrow")}
+        title={c.s("banner_title")}
+        body={c.s("banner_body")}
+        cta={{ label: c.s("banner_button"), to: "/investor-relations" }}
       />
     </InfoPage>
   );

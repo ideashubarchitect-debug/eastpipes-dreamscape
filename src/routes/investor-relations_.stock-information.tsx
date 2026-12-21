@@ -9,18 +9,26 @@ import { LISTING, ANALYST, SHOW_ANALYST_RATING, formatNumber } from "@/lib/marke
 import { useStockQuote } from "@/hooks/use-stock-quote";
 import { EP_MEDIA } from "@/lib/media";
 import { SAUDI_EXCHANGE } from "@/lib/news";
+import { useCms } from "@/hooks/use-cms";
+import { stockInformation } from "@/lib/cms/schemas/investor-relations";
 
 function StockBody() {
   const quote = useStockQuote();
+  const c = useCms(stockInformation);
   const up = (quote?.change ?? 0) >= 0;
   const Trend = up ? TrendingUp : TrendingDown;
+
+  // Metric/fact labels are editable; the values always come from the live feed / listing data.
+  const metricLabels = c.rows("metrics").map((m) => m.label);
+  const factLabels = c.rows("facts").map((f) => f.label);
+
   return (
     <>
       <Section>
         <SectionHeading
-          eyebrow="Live Market Data"
-          title="Share price & performance."
-          intro={`Listed on the ${LISTING.exchange} under symbol ${LISTING.ticker}. ${
+          eyebrow={c.s("live_eyebrow")}
+          title={c.s("live_title")}
+          intro={`${c.s("live_intro")} ${
             quote ? `${quote.updatedAt} · Source: ${quote.source}.` : "Live price currently unavailable."
           }`}
         />
@@ -39,10 +47,10 @@ function StockBody() {
                           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                           <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
                         </span>
-                        Live
+                        {c.s("live_label")}
                       </>
                     ) : (
-                      "Unavailable"
+                      c.s("unavailable_label")
                     )}
                   </span>
                 </div>
@@ -65,39 +73,39 @@ function StockBody() {
                       rel="noopener noreferrer"
                       className="text-brand"
                     >
-                      View on Saudi Exchange ↗
+                      {c.s("unavailable_link")}
                     </a>
                   )}
                 </div>
               </div>
               <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/10 pt-6 text-sm">
                 {[
-                  ["Open", formatNumber(quote?.open)],
-                  ["Prev close", formatNumber(quote?.prevClose)],
-                  ["Day high", formatNumber(quote?.high)],
-                  ["Day low", formatNumber(quote?.low)],
-                  ["Volume", formatNumber(quote?.volume, 0)],
+                  [metricLabels[0] ?? "Open", formatNumber(quote?.open)],
+                  [metricLabels[1] ?? "Prev close", formatNumber(quote?.prevClose)],
+                  [metricLabels[2] ?? "Day high", formatNumber(quote?.high)],
+                  [metricLabels[3] ?? "Day low", formatNumber(quote?.low)],
+                  [metricLabels[4] ?? "Volume", formatNumber(quote?.volume, 0)],
                   [
-                    "Market cap",
+                    metricLabels[5] ?? "Market cap",
                     quote?.marketCap != null ? `SAR ${formatNumber(quote.marketCap)}B` : "—",
                   ],
                 ]
                   // With a live quote, hide fields the source does not provide.
                   .filter(([, v]) => !quote || v !== "—")
                   .map(([k, v]) => (
-                  <div key={k}>
-                    <dt className="text-white/45">{k}</dt>
-                    <dd className="mt-0.5 font-medium tabular-nums text-white">{v}</dd>
-                  </div>
-                ))}
+                    <div key={k}>
+                      <dt className="text-white/45">{k}</dt>
+                      <dd className="mt-0.5 font-medium tabular-nums text-white">{v}</dd>
+                    </div>
+                  ))}
               </dl>
             </div>
           </Reveal>
           <Reveal delay={1} className="lg:col-span-2">
             <div className="h-full rounded-2xl border border-border bg-card p-6 md:p-8">
               <div className="mb-4 flex items-center justify-between">
-                <span className="text-sm font-medium text-foreground">12-month performance</span>
-                <span className="text-xs uppercase tracking-widest text-muted-foreground">{LISTING.currency} per share</span>
+                <span className="text-sm font-medium text-foreground">{c.s("chart_title")}</span>
+                <span className="text-xs uppercase tracking-widest text-muted-foreground">{c.s("chart_unit")}</span>
               </div>
               <StockChart />
             </div>
@@ -107,13 +115,13 @@ function StockBody() {
 
       {/* Listing facts */}
       <Section tone="muted">
-        <SectionHeading eyebrow="Listing Details" title="The essentials." />
+        <SectionHeading eyebrow={c.s("facts_eyebrow")} title={c.s("facts_title")} />
         <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
           {[
-            ["Exchange", LISTING.exchange],
-            ["Ticker symbol", LISTING.ticker],
-            ["Sector", LISTING.sector],
-            ["Currency", LISTING.currency],
+            [factLabels[0] ?? "Exchange", LISTING.exchange],
+            [factLabels[1] ?? "Ticker symbol", LISTING.ticker],
+            [factLabels[2] ?? "Sector", LISTING.sector],
+            [factLabels[3] ?? "Currency", LISTING.currency],
           ].map(([k, v]) => (
             <div key={k} className="bg-card p-7">
               <div className="text-xs uppercase tracking-widest text-muted-foreground">{k}</div>
@@ -134,28 +142,43 @@ function StockBody() {
       ) : (
         <Parallax
           image={EP_MEDIA.ipo}
-          eyebrow="Official Disclosures"
-          title="Every announcement, as filed on Tadawul."
-          body="Results, dividends, contracts and general assembly announcements from East Pipes."
-          cta={{ label: "Latest disclosures", to: "/news" }}
+          eyebrow={c.s("banner_eyebrow")}
+          title={c.s("banner_title")}
+          body={c.s("banner_body")}
+          cta={{ label: c.s("banner_button"), to: "/news" }}
         />
       )}
 
       <Section>
         <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-secondary p-10 md:flex-row md:items-center md:p-14">
           <div>
-            <h2 className="text-2xl font-semibold text-foreground md:text-3xl">Explore the investment story.</h2>
-            <p className="mt-2 text-muted-foreground">Market leadership, scale and a confident outlook.</p>
+            <h2 className="text-2xl font-semibold text-foreground md:text-3xl">{c.s("cta_title")}</h2>
+            <p className="mt-2 text-muted-foreground">{c.s("cta_body")}</p>
           </div>
           <Link
             to="/investor-relations"
             className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium text-white transition hover:bg-brand"
           >
-            Investor relations hub <ArrowUpRight className="h-4 w-4" />
+            {c.s("cta_button")} <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>
       </Section>
     </>
+  );
+}
+
+function StockInformation() {
+  const c = useCms(stockInformation);
+  return (
+    <InfoPage
+      image={EP_MEDIA.ipo}
+      eyebrow={c.s("hero_eyebrow")}
+      title="Transparent by listing."
+      sub="Live share price and performance for East Pipes Integrated Company on the Saudi Exchange (Tadawul: 1321)."
+      stats={c.rows("hero_stats")}
+    >
+      <StockBody />
+    </InfoPage>
   );
 }
 
@@ -169,20 +192,5 @@ export const Route = createFileRoute("/investor-relations_/stock-information")({
       },
     ],
   }),
-  component: () => (
-    <InfoPage
-      image={EP_MEDIA.ipo}
-      eyebrow="Investor Relations · Stock Information"
-      title="Transparent by listing."
-      sub="Live share price and performance for East Pipes Integrated Company on the Saudi Exchange (Tadawul: 1321)."
-      stats={[
-        { value: "Tadawul", label: "Exchange" },
-        { value: "1321", label: "Ticker" },
-        { value: "SAR", label: "Currency" },
-        { value: "Materials", label: "Sector" },
-      ]}
-    >
-      <StockBody />
-    </InfoPage>
-  ),
+  component: StockInformation,
 });

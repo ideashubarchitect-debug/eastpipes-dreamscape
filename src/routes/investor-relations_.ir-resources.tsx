@@ -4,12 +4,13 @@ import { InfoPage, Section } from "@/components/site/InfoPage";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Parallax } from "@/components/site/Parallax";
 import { Reveal } from "@/components/site/Reveal";
-import { IR_EMAIL } from "@/lib/market";
 import { EP_MEDIA } from "@/lib/media";
 import { listDisclosures } from "@/lib/disclosures";
 import { financialReports } from "@/lib/disclosures/reports";
 import { SAUDI_EXCHANGE, formatDisplayDate } from "@/lib/news";
 import { useLanguage } from "@/hooks/use-language";
+import { useCms } from "@/hooks/use-cms";
+import { irResources } from "@/lib/cms/schemas/investor-relations";
 
 export const Route = createFileRoute("/investor-relations_/ir-resources")({
   head: () => ({
@@ -26,31 +27,32 @@ export const Route = createFileRoute("/investor-relations_/ir-resources")({
   component: IrResources,
 });
 
-// Governance items link to the pages that exist on this site. PDF documents
-// can be added here once East Pipes provides the files.
-const GOVERNANCE: { label: string; to: LinkProps["to"] }[] = [
-  { label: "Company Governance", to: "/our-story/company-governance" },
-  { label: "Board of Directors", to: "/our-story/leadership/bod" },
-  { label: "Quality & HSE Policy", to: "/sustainability/quality-hse-policy" },
-  { label: "Board Nominations", to: "/investor-relations/nominations" },
+// Governance items link to the pages that exist on this site (destinations stay
+// fixed, the labels come from the CMS). PDF documents can be added once East
+// Pipes provides the files.
+const GOVERNANCE_TARGETS: LinkProps["to"][] = [
+  "/our-story/company-governance",
+  "/our-story/leadership/bod",
+  "/sustainability/quality-hse-policy",
+  "/investor-relations/nominations",
 ];
 
 function IrResources() {
   const data = Route.useLoaderData();
   const { lang, t } = useLanguage();
   const years = financialReports(data[lang], lang);
+  const c = useCms(irResources);
+  const heroStats = c.rows("hero_stats").map((s, i) =>
+    i === 2 ? { ...s, href: SAUDI_EXCHANGE.profile } : s,
+  );
 
   return (
     <InfoPage
       image={EP_MEDIA.glance2}
-      eyebrow="Investor Relations · Resources"
+      eyebrow={c.s("hero_eyebrow")}
       title="Everything in one place."
       sub="Official financial results by fiscal year and governance information for investors and analysts."
-      stats={[
-        { value: "Results", label: "By fiscal year" },
-        { value: "Governance", label: "& policies" },
-        { value: "Tadawul 1321", label: "Disclosures", href: SAUDI_EXCHANGE.profile },
-      ]}
+      stats={heroStats}
     >
       <Section>
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
@@ -121,13 +123,13 @@ function IrResources() {
             <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand/10 text-brand">
               <ScrollText className="h-5 w-5" />
             </span>
-            <SectionHeading eyebrow="Library" title="Governance & Policies" />
+            <SectionHeading eyebrow={c.s("gov_eyebrow")} title={c.s("gov_title")} />
           </div>
           <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {GOVERNANCE.map((g, i) => (
-              <Reveal key={g.label} delay={((i % 4) + 1) as 1 | 2 | 3 | 4}>
+            {c.rows("gov_links").map((g, i) => (
+              <Reveal key={`${g.label}-${i}`} delay={((i % 4) + 1) as 1 | 2 | 3 | 4}>
                 <Link
-                  to={g.to}
+                  to={GOVERNANCE_TARGETS[i % GOVERNANCE_TARGETS.length]}
                   className="group lift flex h-full items-center justify-between gap-4 rounded-xl border border-border bg-card p-6 transition hover:border-brand/50"
                 >
                   <span className="flex items-center gap-3">
@@ -144,10 +146,10 @@ function IrResources() {
 
       <Parallax
         image={EP_MEDIA.story1}
-        eyebrow="Investor Enquiries"
-        title="Need something specific?"
-        body={`Our IR team is happy to help — reach us at ${IR_EMAIL}.`}
-        cta={{ label: "Contact investor relations", to: "/investor-relations" }}
+        eyebrow={c.s("banner_eyebrow")}
+        title={c.s("banner_title")}
+        body={c.s("banner_body")}
+        cta={{ label: c.s("banner_button"), to: "/investor-relations" }}
       />
     </InfoPage>
   );

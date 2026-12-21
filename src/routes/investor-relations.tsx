@@ -15,7 +15,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { StorySection } from "@/components/site/StorySection";
 import { Reveal } from "@/components/site/Reveal";
-import { Counter } from "@/components/site/Counter";
+import { AnimatedValue } from "@/components/site/AnimatedValue";
 import { StockChart } from "@/components/site/StockChart";
 import { LISTING, IR_EMAIL, ANALYST, SHOW_ANALYST_RATING, formatNumber } from "@/lib/market";
 import { useStockQuote } from "@/hooks/use-stock-quote";
@@ -24,6 +24,8 @@ import story from "@/assets/spiral-mill.jpg";
 import { listDisclosures } from "@/lib/disclosures";
 import { SAUDI_EXCHANGE, categoryLabel, formatDisplayDate } from "@/lib/news";
 import { useLanguage } from "@/hooks/use-language";
+import { useCms } from "@/hooks/use-cms";
+import { investorRelations } from "@/lib/cms/schemas/investor-relations";
 
 export const Route = createFileRoute("/investor-relations")({
   head: () => ({
@@ -40,68 +42,7 @@ export const Route = createFileRoute("/investor-relations")({
   component: Investors,
 });
 
-type CaseItem = {
-  to: number;
-  prefix?: string;
-  suffix: string;
-  decimals?: number;
-  headline: string;
-  label: string;
-};
-
-const investmentCase: CaseItem[] = [
-  {
-    to: 50,
-    prefix: "",
-    suffix: "%+",
-    headline: "Market leadership",
-    label: "Share of the Saudi HSAW market over the past three years",
-  },
-  {
-    to: 500,
-    suffix: "K MT",
-    headline: "Scale & capacity",
-    label: "Annual HSAW production across four lines",
-  },
-  {
-    to: 2,
-    suffix: "M+ MT",
-    headline: "Proven delivery",
-    label: "HSAW pipe supplied to date across 75+ projects",
-  },
-  SHOW_ANALYST_RATING
-    ? {
-        to: 30,
-        suffix: "%",
-        prefix: "~",
-        headline: "Analyst upside",
-        label: `${ANALYST.firm} ${ANALYST.rating}, target price ${ANALYST.target}`,
-      }
-    : {
-        to: 50,
-        suffix: "+",
-        headline: "Global reach",
-        label: "Countries supplied with East Pipes products",
-      },
-];
-
-const reasons = [
-  {
-    icon: ShieldCheck,
-    title: "A resilient, listed business",
-    desc: "Publicly traded on the Saudi Exchange (Tadawul: 1321), with robust corporate governance and a strong delivery track record.",
-  },
-  {
-    icon: Globe2,
-    title: "Leveraged to Vision 2030",
-    desc: "Directly exposed to the Kingdom's water, oil and gas infrastructure build-out, and a beneficiary of local-content programmes.",
-  },
-  {
-    icon: TrendingUp,
-    title: "Trusted by the largest buyers",
-    desc: "An API-approved direct manufacturer supplying Saudi Aramco and SWCC — able to fulfil large orders without subcontracting.",
-  },
-];
+const reasonIcons = [ShieldCheck, Globe2, TrendingUp];
 
 function Investors() {
   const disclosures = Route.useLoaderData();
@@ -110,6 +51,17 @@ function Investors() {
   const quote = useStockQuote();
   const up = (quote?.change ?? 0) >= 0;
   const Trend = up ? TrendingUp : TrendingDown;
+  const c = useCms(investorRelations);
+  // The 4th figure shows the approved analyst upside only when that rating is cleared for display.
+  const caseItems = c.rows("case_items").map((it, i) =>
+    SHOW_ANALYST_RATING && i === 3
+      ? {
+          value: "~30%",
+          headline: "Analyst upside",
+          label: `${ANALYST.firm} ${ANALYST.rating}, target price ${ANALYST.target}`,
+        }
+      : it,
+  );
 
   return (
     <div className="bg-background">
@@ -117,7 +69,7 @@ function Investors() {
       <main className="brand-theme">
         <PageHero
           image={EP_MEDIA.ipo}
-          eyebrow={`Invest in East Pipes · ${LISTING.exchangeShort} ${LISTING.ticker}`}
+          eyebrow={c.s("hero_eyebrow")}
           title="Building the arteries of nations."
           sub="A market-leading, publicly listed manufacturer at the heart of the Kingdom's water, energy and infrastructure ambitions — and a compelling long-term opportunity."
         >
@@ -125,7 +77,7 @@ function Investors() {
             href="/contact"
             className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-medium text-brand-foreground transition hover:bg-brand/90"
           >
-            Connect with our team <ArrowUpRight className="h-4 w-4" />
+            {c.s("hero_cta")} <ArrowUpRight className="h-4 w-4" />
           </a>
         </PageHero>
 
@@ -133,14 +85,11 @@ function Investors() {
         <section className="border-b border-border py-16 md:py-20">
           <div className="container-wide grid items-center gap-10 lg:grid-cols-5">
             <div className="lg:col-span-2">
-              <span className="eyebrow text-brand">Publicly Listed</span>
+              <span className="eyebrow text-brand">{c.s("listing_eyebrow")}</span>
               <h2 className="display-caps mt-4 text-3xl text-foreground md:text-4xl">
-                Transparent by listing.
+                {c.s("listing_title")}
               </h2>
-              <p className="mt-5 leading-relaxed text-muted-foreground">
-                East Pipes is listed on the {LISTING.exchange} under symbol {LISTING.ticker}. Our
-                share price is public and updated through the trading day.
-              </p>
+              <p className="mt-5 leading-relaxed text-muted-foreground">{c.s("listing_body")}</p>
               <p className="mt-2 text-xs text-muted-foreground">
                 {quote
                   ? `${quote.updatedAt} · Source: ${quote.source}`
@@ -181,9 +130,9 @@ function Investors() {
             <Reveal className="lg:col-span-3">
               <div className="rounded-2xl border border-border bg-card p-6 md:p-8">
                 <div className="mb-4 flex items-center justify-between">
-                  <span className="text-sm font-medium text-foreground">12-month share price</span>
+                  <span className="text-sm font-medium text-foreground">{c.s("chart_title")}</span>
                   <span className="text-xs uppercase tracking-widest text-muted-foreground">
-                    {LISTING.currency} per share
+                    {c.s("chart_unit")}
                   </span>
                 </div>
                 <StockChart />
@@ -257,24 +206,19 @@ function Investors() {
           <div className="container-wide">
             <SectionHeading
               tone="dark"
-              eyebrow="The Investment Case"
-              title="Why East Pipes"
-              intro="A focused, integrated business with the scale, market position and growth runway to compound value over the long term."
+              eyebrow={c.s("case_eyebrow")}
+              title={c.s("case_title")}
+              intro={c.s("case_intro")}
             />
             <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
-              {investmentCase.map((c, i) => (
-                <Reveal key={c.headline} delay={((i % 4) + 1) as 1 | 2 | 3 | 4} className="bg-ink">
+              {caseItems.map((it, i) => (
+                <Reveal key={`${it.headline}-${i}`} delay={((i % 4) + 1) as 1 | 2 | 3 | 4} className="bg-ink">
                   <div className="p-8">
                     <div className="text-4xl font-semibold tabular-nums text-white">
-                      <Counter
-                        to={c.to}
-                        prefix={c.prefix}
-                        suffix={c.suffix}
-                        decimals={c.decimals ?? 0}
-                      />
+                      <AnimatedValue value={it.value} />
                     </div>
-                    <div className="mt-4 text-sm font-semibold text-brand">{c.headline}</div>
-                    <div className="mt-1 text-sm leading-relaxed text-white/60">{c.label}</div>
+                    <div className="mt-4 text-sm font-semibold text-brand">{it.headline}</div>
+                    <div className="mt-1 text-sm leading-relaxed text-white/60">{it.label}</div>
                   </div>
                 </Reveal>
               ))}
@@ -285,12 +229,12 @@ function Investors() {
         {/* Reasons */}
         <section className="py-24 md:py-32">
           <div className="container-wide">
-            <SectionHeading eyebrow="What Sets Us Apart" title="A business built to be trusted." />
+            <SectionHeading eyebrow={c.s("reasons_eyebrow")} title={c.s("reasons_title")} />
             <div className="mt-14 grid gap-6 md:grid-cols-3">
-              {reasons.map((r, i) => {
-                const Icon = r.icon;
+              {c.rows("reasons").map((r, i) => {
+                const Icon = reasonIcons[i % reasonIcons.length];
                 return (
-                  <Reveal key={r.title} delay={((i % 3) + 1) as 1 | 2 | 3}>
+                  <Reveal key={`${r.title}-${i}`} delay={((i % 3) + 1) as 1 | 2 | 3}>
                     <div className="h-full rounded-2xl border border-border bg-card p-8">
                       <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand/10 text-brand">
                         <Icon className="h-5 w-5" />
@@ -355,10 +299,10 @@ function Investors() {
         {/* Editorial growth story */}
         <StorySection
           image={story}
-          eyebrow="Our Growth Story"
-          title="From one complex to global pipelines."
-          body="Explore how an integrated manufacturing platform in Saudi Arabia delivers critical infrastructure across more than 50 countries."
-          cta={{ label: "See our projects", to: "/projects" }}
+          eyebrow={c.s("story_eyebrow")}
+          title={c.s("story_title")}
+          body={c.s("story_body")}
+          cta={{ label: c.s("story_button"), to: "/projects" }}
         />
 
         {/* Connect */}
@@ -370,9 +314,9 @@ function Investors() {
                 <div>
                   <SectionHeading
                     tone="dark"
-                    eyebrow="Investor Enquiries"
-                    title="Let's talk."
-                    intro="Institutional investors, analysts and shareholders are welcome to reach out for a briefing or to arrange a meeting with our team."
+                    eyebrow={c.s("connect_eyebrow")}
+                    title={c.s("connect_title")}
+                    intro={c.s("connect_intro")}
                   />
                 </div>
                 <div className="flex flex-col gap-4">
@@ -383,7 +327,7 @@ function Investors() {
                     <div className="flex items-center gap-4">
                       <Mail className="h-6 w-6 text-brand" />
                       <div>
-                        <div className="text-sm text-white/55">Email us</div>
+                        <div className="text-sm text-white/55">{c.s("email_label")}</div>
                         <div className="font-medium text-white">{IR_EMAIL}</div>
                       </div>
                     </div>
@@ -396,8 +340,8 @@ function Investors() {
                     <div className="flex items-center gap-4">
                       <CalendarClock className="h-6 w-6 text-brand" />
                       <div>
-                        <div className="text-sm text-white/55">Request a meeting</div>
-                        <div className="font-medium text-white">Schedule an investor call</div>
+                        <div className="text-sm text-white/55">{c.s("meeting_label")}</div>
+                        <div className="font-medium text-white">{c.s("meeting_value")}</div>
                       </div>
                     </div>
                     <ArrowUpRight className="h-5 w-5 text-white/40 transition group-hover:text-white" />
