@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useRouteHero } from "@/hooks/use-route-hero";
 
 type PageHeroProps = {
   image: string;
@@ -25,10 +26,15 @@ export function PageHero({
   children,
   stats,
 }: PageHeroProps) {
+  // CMS overrides for this route (WordPress "Page Content"); fall back to props.
+  const cms = useRouteHero();
+  const heroImage = cms?.image || image;
+  const heroTitle = cms?.heading || title;
+  const heroSub = cms?.subheading || sub;
   return (
     <section className="relative flex min-h-[92svh] w-full flex-col justify-end overflow-hidden bg-ink">
       <img
-        src={image}
+        src={heroImage}
         alt=""
         className="absolute inset-0 h-full w-full scale-105 object-cover opacity-80 animate-ken-burns"
       />
@@ -49,14 +55,14 @@ export function PageHero({
             <span className="h-px w-8 bg-brand" />
             {eyebrow}
           </span>
-          <h1 className="display-caps text-display mt-6 text-balance text-white">{title}</h1>
-          {sub && (
+          <h1 className="display-caps text-display mt-6 text-balance text-white">{heroTitle}</h1>
+          {heroSub && (
             <p
               className={`mt-7 text-lg leading-relaxed text-white/80 md:text-xl ${
                 align === "center" ? "mx-auto max-w-2xl" : "max-w-2xl"
               }`}
             >
-              {sub}
+              {heroSub}
             </p>
           )}
           {children && <div className="mt-9">{children}</div>}
